@@ -53,10 +53,19 @@ export async function previewRender(
   return res.json();
 }
 
+export type PrinterOption = { id: string; name: string; kind: string };
+
+export async function fetchPrinters(): Promise<PrinterOption[]> {
+  const res = await fetch(`${base}/api/v1/printers`);
+  if (!res.ok) throw new Error("printers failed");
+  return res.json();
+}
+
 export async function createPrintJob(
   templateId: string,
   data: Record<string, unknown>,
-  idempotencyKey?: string
+  idempotencyKey?: string,
+  printerId?: string
 ): Promise<PrintJobSummary> {
   const res = await fetch(`${base}/api/v1/print-jobs`, {
     method: "POST",
@@ -65,6 +74,7 @@ export async function createPrintJob(
       template_id: templateId,
       data,
       idempotency_key: idempotencyKey,
+      printer_id: printerId,
     }),
   });
   if (!res.ok) throw new Error("print job failed");

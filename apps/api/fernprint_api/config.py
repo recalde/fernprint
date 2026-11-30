@@ -25,6 +25,22 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("templates_dir", "TEMPLATES_DIR"),
     )
     default_printer_id: str = "virtual:default"
+    x3_mac: str = Field(
+        default="05:04:00:00:CF:D6",
+        validation_alias=AliasChoices("x3_mac", "FERNPRINT_X3_MAC"),
+    )
+    x3_ssh_target: str = Field(
+        default="living-room",
+        validation_alias=AliasChoices("x3_ssh_target", "FERNPRINT_X3_SSH_TARGET"),
+    )
+    x3_remote_dir: str = Field(
+        default="~/ThermalPrinterX3",
+        validation_alias=AliasChoices("x3_remote_dir", "FERNPRINT_X3_REMOTE_DIR"),
+    )
+    x3_ssh_identity: str = Field(
+        default="",
+        validation_alias=AliasChoices("x3_ssh_identity", "FERNPRINT_X3_SSH_IDENTITY"),
+    )
     host: str = "0.0.0.0"
     port: int = 8000
     media_profile: str = "80mm_continuous_adhesive"

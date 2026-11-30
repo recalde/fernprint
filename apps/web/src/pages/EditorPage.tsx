@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import {
   createPrintJob,
+  fetchPrinters,
+  PrinterOption,
   fetchTemplate,
   previewRender,
   TemplateDetail,
@@ -71,6 +73,14 @@ export default function EditorPage() {
   const [data, setData] = useState<Record<string, unknown>>({});
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
+  const [printers, setPrinters] = useState<PrinterOption[]>([]);
+  const [printerId, setPrinterId] = useState("virtual:default");
+
+  useEffect(() => {
+    fetchPrinters()
+      .then(setPrinters)
+      .catch(() => setPrinters([{ id: "virtual:default", name: "Virtual printer", kind: "virtual" }]));
+  }, []);
 
   useEffect(() => {
     fetchTemplate(templateId).then((d) => {
@@ -110,15 +120,25 @@ export default function EditorPage() {
               setData((prev) => ({ ...prev, [k]: v }))
             )
           )}
+          <label>
+            Printer
+            <select value={printerId} onChange={(e) => setPrinterId(e.target.value)}>
+              {printers.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </label>
           <button
             type="button"
             onClick={async () => {
               setStatus("Printing…");
-              const job = await createPrintJob(templateId, data);
-              setStatus(`Job ${job.id} → ${job.state}`);
+              const job = await createPrintJob(templateId, data, undefined, printerId);
+              setStatus(`Job ${job.id} → ${job.state}${job.error ? ` (${job.error})` : ""}`);
             }}
           >
-            Print (virtual)
+            Print
           </button>
           {status && <p className="muted">{status}</p>}
         </div>

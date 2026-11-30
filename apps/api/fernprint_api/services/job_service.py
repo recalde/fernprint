@@ -6,7 +6,8 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from fernprint_printer_drivers.virtual import VIRTUAL_PRINTER_ID, VirtualPrinterDriver
+from fernprint_printer_drivers.orgbro import X3_PRINTER_ID, OrgbroX3Driver
+from fernprint_printer_drivers.virtual import VirtualPrinterDriver
 
 from fernprint_api.config import settings
 from fernprint_api.models import PrintJob, PrintJobState
@@ -55,8 +56,49 @@ async def create_print_job(
     await session.commit()
     await session.refresh(job)
 
-    await _execute_virtual(session, job, artifact.print_path)
+    if job.printer_id == X3_PRINTER_ID:
+        await _execute_x3(session, job, artifact.print_path)
+    else:
+        await _execute_virtual(session, job, artifact.print_path)
     return job
+
+
+def list_printers() -> list[dict[str, str]]:
+    printers = [{"id": "virtual:default", "name": "Virtual printer", "kind": "virtual"}]
+    driver = OrgbroX3Driver(
+        ssh_target=settings.x3_ssh_target,
+        mac=settings.x3_mac,
+        remote_dir=settings.x3_remote_dir,
+        identity=settings.x3_ssh_identity or None,
+    )
+    if X3_PRINTER_ID in driver.discover():
+        printers.append(
+            {"id": X3_PRINTER_ID, "name": "ORGBRO X3 (Lyre)", "kind": "orgbro-x3"}
+        )
+    return printers
+
+
+async def _execute_x3(session: AsyncSession, job: PrintJob, print_path: str) -> None:
+    driver = OrgbroX3Driver(
+        ssh_target=settings.x3_ssh_target,
+        mac=settings.x3_mac,
+        remote_dir=settings.x3_remote_dir,
+        identity=settings.x3_ssh_identity or None,
+    )
+    job.state = PrintJobState.SENDING.value
+    await session.commit()
+    outcome = driver.print_raster(job.printer_id, Path(print_path), job.copy_count)
+    if outcome.success:
+        job.state = PrintJobState.SENT.value
+        job.error = None
+    elif outcome.message.startswith("uncertain"):
+        job.state = PrintJobState.UNCERTAIN.value
+        job.error = outcome.message
+    else:
+        job.state = PrintJobState.FAILED.value
+        job.error = outcome.message
+    await session.commit()
+    await session.refresh(job)
 
 
 async def _execute_virtual(session: AsyncSession, job: PrintJob, print_path: str) -> None:
