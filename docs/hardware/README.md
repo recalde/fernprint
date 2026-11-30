@@ -97,6 +97,21 @@ within ~3 m of the machine’s Bluetooth radio.
 | ORGBRO X3 MAC | **Unknown** |
 | Firmware | **Not queried** (no connection) |
 
+### Lyre session — 2026-11-30 (operator present, discoverable mode)
+
+| Item | Result |
+|------|--------|
+| FernPrint API `:8050` | **ok** — `GET /api/v1/health` → `{"status":"ok"}`; artifact `805f6bec-f611-42bb-8b31-34ebe9265fc9` preview 200 |
+| Compose | `fernprint` container **healthy** on devlab |
+| `~/ThermalPrinterX3` on Lyre | Present |
+| BT adapter | `hci0` Cypress onboard, powered after `rfkill unblock` |
+| Scans | Multiple passes while operator at printer: no name **`X3`**, ORGBRO, Snap&Tag, or YK/YZW |
+| `bluetoothctl devices Paired` | Empty (no cached X3) |
+| `x3print.detect_mac()` | `''` |
+| Print | **Not attempted** |
+
+**Likely blocker:** Lyre’s Bluetooth radio is inside the **house-display kiosk**; the ORGBRO may need to sit within ~30 cm of the Pi antenna during pairing, not only on the table next to the operator.
+
 ### Blockers
 
 - Printer not visible on devlab-01’s radio during the session. Common causes: printer not
@@ -122,6 +137,7 @@ key `~/.ssh/living-room`). OS: Raspberry Pi OS `6.18.60+rpt-rpi-v8`, Python **3.
 | Session | Scan | Pair |
 |---------|------|------|
 | 2026-11-29 / 30 | No **`X3`** / ORGBRO / Snap&Tag | Not attempted; MAC **unknown** |
+| 2026-11-30 ~02:36 UTC (operator at Lyre, green flash claimed) | **Fail** — 60s + 75s `scan on`, 65s `scan bredr`, 75s `x3print` list, `hcitool inq` (classic: Fire TV + Fosi only on longer passes) | Not attempted; MAC **unknown** |
 
 **Kiosk caveat:** edge worker on Lyre must stay lightweight and must not disturb
 house-display (M2).
@@ -151,8 +167,8 @@ here when known.
 | Tier | Result |
 |------|--------|
 | API → render → virtual **CONFIRMED** | **Pass** — jobs `57a3b4e1-…`, `b8099b5f-…`; notebook artifact `805f6bec-f611-42bb-8b31-34ebe9265fc9` (864×472 1-bit) |
-| Lyre scan for **X3** | **Fail** — no MAC; `x3print.py status` errors |
-| Physical print | **Blocked** until pair |
+| Lyre scan for **X3** | **Fail** — no MAC; `x3print.detect_mac()` `''`; `x3print.py status` not run (no MAC) |
+| Physical print (`lyre-print-artifact.sh` `805f6bec-…`) | **Not run** — blocked on pair |
 
 Silver path after pairing:
 
