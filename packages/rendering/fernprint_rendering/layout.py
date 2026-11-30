@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 from fernprint_templates.schema import (
+    GraphicElement,
     GroupElement,
     LayoutElement,
     QrElement,
@@ -10,7 +11,15 @@ from fernprint_templates.schema import (
     TemplateDefinition,
     TextElement,
 )
+from fernprint_rendering.marks import house_mark_svg
 from fernprint_rendering.media import MediaProfile, mm_to_dots
+
+_FONT_FILES = {
+    ("sans", "normal"): "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    ("sans", "bold"): "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    ("mono", "normal"): "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+    ("mono", "bold"): "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+}
 
 
 def resolve_layout_height_mm(template: TemplateDefinition) -> float:
@@ -47,15 +56,17 @@ def element_to_svg_fragments(
         return x, y, w, h
 
     if isinstance(el, TextElement):
-        text = str(data.get(el.field, ""))
+        text = str(data.get(el.field, "") or "").strip()
+        if not text:
+            return []
         x, y, w, h = box_attrs(el.box)
         size_px = max(6, mm_to_dots(el.size_mm, dpi))
         anchor = {"left": "start", "center": "middle", "right": "end"}[el.align]
         tx = x if el.align == "left" else x + w // 2 if el.align == "center" else x + w
         weight = "bold" if el.weight == "bold" else "normal"
         family = "DejaVu Sans Mono" if el.font == "mono" else "DejaVu Sans"
-        if el.overflow == "shrink" and len(text) > 24:
-            size_px = max(6, int(size_px * 0.75))
+        if el.overflow == "shrink":
+            size_px = _shrink_to_width(text, el.font, weight, size_px, w)
         return [
             f'<text x="{tx}" y="{y + size_px}" font-family="{family}" '
             f'font-size="{size_px}" font-weight="{weight}" text-anchor="{anchor}" '
@@ -69,6 +80,13 @@ def element_to_svg_fragments(
             return [f'<rect x="{x}" y="{y}" width="{w}" height="{th}" fill="black"/>']
         return [f'<rect x="{x}" y="{y}" width="{th}" height="{h}" fill="black"/>']
 
+    if isinstance(el, GraphicElement):
+        if el.name != "house-mark":
+            return []
+        x, y, w, h = box_attrs(el.box)
+        stroke = max(2, mm_to_dots(0.45, dpi))
+        return [house_mark_svg(x, y, w, h, stroke)]
+
     if isinstance(el, QrElement):
         from fernprint_rendering.qr_svg import qr_as_svg_group
 
@@ -79,6 +97,24 @@ def element_to_svg_fragments(
         return qr_as_svg_group(payload, x, y, w, h, el.ec_level)
 
     return []
+
+
+def _shrink_to_width(text: str, font: str, weight: str, size_px: int, max_width: int) -> int:
+    """Reduce the font until the string fits the box. The right edge stays put."""
+    if max_width <= 0:
+        return size_px
+    path = _FONT_FILES.get((font, weight), _FONT_FILES[("sans", "normal")])
+    try:
+        from PIL import ImageFont
+
+        face = ImageFont.truetype(path, size_px)
+    except OSError:
+        return size_px
+    size = size_px
+    while size > 8 and face.getlength(text) > max_width:
+        size -= 1
+        face = ImageFont.truetype(path, size)
+    return size
 
 
 def _xml_escape(text: str) -> str:

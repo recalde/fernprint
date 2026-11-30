@@ -8,6 +8,7 @@ import cairosvg
 from PIL import Image
 
 from fernprint_templates.schema import TemplateDefinition
+from fernprint_rendering.cut_guide import append_cut_guide
 from fernprint_rendering.fields import validate_field_values
 from fernprint_rendering.layout import build_svg
 from fernprint_rendering.media import MediaProfile, default_media_profile, mm_to_dots
@@ -50,7 +51,8 @@ def render_label(
         output_width=profile.printable_width_dots,
         output_height=height_dots,
     )
-    mono = _png_to_mono(png)
+    mono = append_cut_guide(_png_to_mono(png), dpi=profile.dpi)
+    height_dots = Image.open(BytesIO(mono)).height
     checksum = sha256(mono)
     return RenderResult(
         preview_png=mono,

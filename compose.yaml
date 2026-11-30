@@ -13,12 +13,14 @@ services:
       # Durable state on devlab paths (repo-adjacent data dir)
       - /home/recalde/workspaces/fernprint/data:/data
       - /home/recalde/workspaces/fernprint/templates:/app/templates:ro
+      - /home/recalde/workspaces/fernprint/examples:/app/examples:ro
       - /home/recalde/.ssh/living-room:/run/fernprint/living-room:ro
     environment:
       DATABASE_URL: sqlite+aiosqlite:////data/fernprint.db
       ARTIFACT_DIR: /data/artifacts
       FERNPRINT_VIRTUAL_DIR: /data/artifacts/virtual-print
       TEMPLATES_DIR: /app/templates
+      COMPUTERS_DIR: /app/examples/computers
       FERNPRINT_X3_MAC: "05:04:00:00:CF:D6"
       FERNPRINT_X3_SSH_TARGET: lyre@lyre.1fern.com
       FERNPRINT_X3_SSH_IDENTITY: /run/fernprint/living-room

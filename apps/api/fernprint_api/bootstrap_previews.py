@@ -23,8 +23,6 @@ def ensure_template_previews() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     for tpl in get_builtin_templates().values():
         path = preview_path_for(tpl.id)
-        if path.is_file():
-            continue
         result = render_label(tpl, tpl.sample_data)
         png = path
         png.write_bytes(result.preview_png)

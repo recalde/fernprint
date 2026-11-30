@@ -1,0 +1,156 @@
+[
+  {
+    "id": "host-01",
+    "name": "host-01",
+    "fields": {
+      "hostname": "host-01",
+      "ip": "10.1.10.10",
+      "manufacturer": "Minisforum",
+      "model": "UM690",
+      "cpu": "AMD Ryzen 9 6900HX (16 threads)",
+      "ram": "~60 GiB",
+      "os_role": "Proxmox VE",
+      "location": "Server room"
+    }
+  },
+  {
+    "id": "host-02",
+    "name": "host-02",
+    "fields": {
+      "hostname": "host-02",
+      "ip": "10.1.10.11",
+      "manufacturer": "Minisforum",
+      "model": "UM690",
+      "cpu": "AMD Ryzen 9 6900HX (16 threads)",
+      "ram": "~60 GiB",
+      "os_role": "Proxmox VE",
+      "location": "Server room"
+    }
+  },
+  {
+    "id": "host-03",
+    "name": "host-03",
+    "fields": {
+      "hostname": "host-03",
+      "ip": "10.1.10.12",
+      "manufacturer": "Protectli",
+      "model": "FW4B",
+      "cpu": "Intel Celeron J3160",
+      "ram": "~8 GiB",
+      "os_role": "Proxmox VE",
+      "location": ""
+    }
+  },
+  {
+    "id": "n150",
+    "name": "n150 (GMKtec)",
+    "fields": {
+      "hostname": "n150-ubuntu",
+      "ip": "10.1.1.202",
+      "manufacturer": "GMKtec",
+      "model": "NucBox G9",
+      "cpu": "Intel N150",
+      "ram": "12 GB",
+      "os_role": "Ubuntu Server 24.04",
+      "location": "Office"
+    }
+  },
+  {
+    "id": "devlab-01",
+    "name": "devlab-01",
+    "fields": {
+      "hostname": "devlab-01",
+      "ip": "10.1.1.227",
+      "manufacturer": "HP",
+      "model": "ProDesk 600 G6",
+      "cpu": "Intel Core i5-10500T",
+      "ram": "16 GB",
+      "os_role": "Ubuntu Server 24.04",
+      "location": ""
+    }
+  },
+  {
+    "id": "nas",
+    "name": "nas",
+    "fields": {
+      "hostname": "nas",
+      "ip": "10.1.1.201",
+      "manufacturer": "Synology",
+      "model": "DS1522+",
+      "cpu": "AMD Ryzen R1600",
+      "ram": "8 GiB",
+      "os_role": "DSM",
+      "location": "Server room"
+    }
+  },
+  {
+    "id": "homeassistant",
+    "name": "homeassistant",
+    "fields": {
+      "hostname": "homeassistant",
+      "ip": "10.1.1.200",
+      "manufacturer": "ODROID",
+      "model": "",
+      "cpu": "",
+      "ram": "",
+      "os_role": "Home Assistant OS",
+      "location": "Server room"
+    }
+  },
+  {
+    "id": "lyre",
+    "name": "lyre",
+    "fields": {
+      "hostname": "lyre",
+      "ip": "10.1.1.177",
+      "manufacturer": "Raspberry Pi",
+      "model": "Pi 4 Model B",
+      "cpu": "",
+      "ram": "8 GB",
+      "os_role": "Raspberry Pi OS — house display",
+      "location": "Living room"
+    }
+  },
+  {
+    "id": "sentinel",
+    "name": "sentinel",
+    "fields": {
+      "hostname": "sentinel",
+      "ip": "10.1.1.166",
+      "manufacturer": "Raspberry Pi",
+      "model": "Pi 4 Model B",
+      "cpu": "",
+      "ram": "8 GB",
+      "os_role": "Raspberry Pi OS Lite",
+      "location": ""
+    }
+  },
+  {
+    "id": "argon",
+    "name": "argon",
+    "fields": {
+      "hostname": "argon",
+      "ip": "10.1.1.59",
+      "manufacturer": "Raspberry Pi",
+      "model": "Pi 5 / Argon ONE V3",
+      "cpu": "Cortex-A76",
+      "ram": "8 GB",
+      "os_role": "Raspberry Pi OS desktop",
+      "location": "Third-floor desk"
+    }
+  },
+  {
+    "id": "lenovo-300w",
+    "name": "Lenovo 300w",
+    "fields": {
+      "hostname": "lenovo-300w",
+      "ip": "10.1.1.184",
+      "manufacturer": "Lenovo",
+      "model": "300w Gen 3",
+      "cpu": "AMD 3015e",
+      "ram": "3.2 GiB",
+      "os_role": "Arch Linux",
+      "location": ""
+    }
+  }
+]

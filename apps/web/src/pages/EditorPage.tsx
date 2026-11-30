@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import {
+  ComputerRecord,
   createPrintJob,
+  fetchComputers,
   fetchPrinters,
   PrinterOption,
   fetchTemplate,
@@ -75,12 +77,20 @@ export default function EditorPage() {
   const [status, setStatus] = useState<string | null>(null);
   const [printers, setPrinters] = useState<PrinterOption[]>([]);
   const [printerId, setPrinterId] = useState("virtual:default");
+  const [computers, setComputers] = useState<ComputerRecord[]>([]);
+  const [printing, setPrinting] = useState(false);
+  const printingRef = useRef(false);
 
   useEffect(() => {
     fetchPrinters()
       .then(setPrinters)
       .catch(() => setPrinters([{ id: "virtual:default", name: "Virtual printer", kind: "virtual" }]));
   }, []);
+
+  useEffect(() => {
+    if (detail?.category !== "computers") return;
+    fetchComputers().then(setComputers).catch(() => setComputers([]));
+  }, [detail?.category]);
 
   useEffect(() => {
     fetchTemplate(templateId).then((d) => {
@@ -115,6 +125,26 @@ export default function EditorPage() {
       <h1>{detail.name}</h1>
       <div className="editor-layout">
         <div>
+          {detail.category === "computers" && computers.length > 0 && (
+            <label>
+              Machine
+              <select
+                value=""
+                onChange={(e) => {
+                  const record = computers.find((c) => c.id === e.target.value);
+                  if (!record) return;
+                  setData((prev) => ({ ...prev, ...record.fields }));
+                }}
+              >
+                <option value="">Choose a machine…</option>
+                {computers.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           {visibleFields.map((f) =>
             fieldInput(f, data[String(f.key)], (k, v) =>
               setData((prev) => ({ ...prev, [k]: v }))
@@ -132,13 +162,22 @@ export default function EditorPage() {
           </label>
           <button
             type="button"
+            disabled={printing}
             onClick={async () => {
+              if (printingRef.current) return;
+              printingRef.current = true;
+              setPrinting(true);
               setStatus("Printing…");
-              const job = await createPrintJob(templateId, data, undefined, printerId);
-              setStatus(`Job ${job.id} → ${job.state}${job.error ? ` (${job.error})` : ""}`);
+              try {
+                const job = await createPrintJob(templateId, data, undefined, printerId);
+                setStatus(`Job ${job.id} → ${job.state}${job.error ? ` (${job.error})` : ""}`);
+              } finally {
+                printingRef.current = false;
+                setPrinting(false);
+              }
             }}
           >
-            Print
+            {printing ? "Printing…" : "Print"}
           </button>
           {status && <p className="muted">{status}</p>}
         </div>

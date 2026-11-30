@@ -55,6 +55,18 @@ export async function previewRender(
 
 export type PrinterOption = { id: string; name: string; kind: string };
 
+export type ComputerRecord = {
+  id: string;
+  name: string;
+  fields: Record<string, string>;
+};
+
+export async function fetchComputers(): Promise<ComputerRecord[]> {
+  const res = await fetch(`${base}/api/v1/computers`);
+  if (!res.ok) throw new Error("computers failed");
+  return res.json();
+}
+
 export async function fetchPrinters(): Promise<PrinterOption[]> {
   const res = await fetch(`${base}/api/v1/printers`);
   if (!res.ok) throw new Error("printers failed");

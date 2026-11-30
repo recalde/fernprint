@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import json
 from pathlib import Path
 
@@ -18,6 +19,14 @@ from fernprint_api.template_store import get_template
 
 def _virtual_dir() -> Path:
     return resolve_data_path(settings.virtual_print_dir)
+
+
+_x3_gate = asyncio.Lock()
+_x3_inflight: dict[str, asyncio.Future[str]] = {}
+
+
+def _x3_key(template_id: str, data: dict) -> str:
+    return template_id + "\n" + json.dumps(data, sort_keys=True, default=str)
 
 
 async def create_print_job(
@@ -39,6 +48,88 @@ async def create_print_job(
         if existing:
             return existing
 
+    if printer_id == X3_PRINTER_ID:
+        return await _create_x3_once(
+            session,
+            template_id=template_id,
+            data=data,
+            template_version=template_version,
+            printer_id=printer_id,
+            copy_count=copy_count,
+            idempotency_key=idempotency_key,
+        )
+
+    return await _create_and_run(
+        session,
+        template_id=template_id,
+        data=data,
+        template_version=template_version,
+        printer_id=printer_id,
+        copy_count=copy_count,
+        idempotency_key=idempotency_key,
+    )
+
+
+async def _create_x3_once(
+    session: AsyncSession,
+    *,
+    template_id: str,
+    data: dict,
+    template_version: str | None,
+    printer_id: str,
+    copy_count: int,
+    idempotency_key: str | None,
+) -> PrintJob:
+    """One physical copy while an identical X3 job is already on the printer."""
+    key = _x3_key(template_id, data)
+    async with _x3_gate:
+        holder = _x3_inflight.get(key)
+        if holder is None:
+            holder = asyncio.get_running_loop().create_future()
+            _x3_inflight[key] = holder
+            owner = True
+        else:
+            owner = False
+    if not owner:
+        job_id = await holder
+        found = await session.get(PrintJob, job_id)
+        if found is not None:
+            return found
+    try:
+        job = await _create_and_run(
+            session,
+            template_id=template_id,
+            data=data,
+            template_version=template_version,
+            printer_id=printer_id,
+            copy_count=copy_count,
+            idempotency_key=idempotency_key,
+        )
+    except Exception as exc:
+        if owner and not holder.done():
+            holder.set_exception(exc)
+        raise
+    else:
+        if owner and not holder.done():
+            holder.set_result(job.id)
+        return job
+    finally:
+        if owner:
+            async with _x3_gate:
+                if _x3_inflight.get(key) is holder:
+                    _x3_inflight.pop(key, None)
+
+
+async def _create_and_run(
+    session: AsyncSession,
+    *,
+    template_id: str,
+    data: dict,
+    template_version: str | None,
+    printer_id: str,
+    copy_count: int,
+    idempotency_key: str | None,
+) -> PrintJob:
     tpl = get_template(template_id)
     ver = template_version or (tpl.template_version if tpl else "1.0.0")
     artifact = await create_render(session, template_id, data, template_version=ver)

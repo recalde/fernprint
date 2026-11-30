@@ -11,6 +11,20 @@ from pathlib import Path
 from fernprint_printer_drivers.base import PrintOutcome, PrinterDriver
 
 X3_PRINTER_ID = "orgbro:x3"
+# Full 864-dot head. The upstream tool's default window is 500 dots at x=320,
+# which leaves the left of this roll blank and prints the label on the right.
+X3_RASTER_DOTS = 864
+# The tool's default feed (200) leaves a long blank after every label.
+# A short push lets the cut line clear the head.
+X3_FEED_STEPS = 24
+# The printer drops the tail of a label if the Bluetooth link closes as soon
+# as the bytes are accepted. Hold the link so the last lines, including the
+# caption, actually leave the head.
+X3_FINISH_SECONDS = 4
+# x3print sets an 0.8s socket timeout after connect. A long label blocks on
+# flow control longer than that, the send raises "timed out", and the caption
+# at the bottom is never transmitted.
+X3_SEND_TIMEOUT_SECONDS = 120
 _MAC = re.compile(r"^[0-9A-Fa-f]{2}(?::[0-9A-Fa-f]{2}){5}$")
 
 
@@ -31,7 +45,7 @@ class CmdResult:
 
 
 def _run(argv: list[str]) -> CmdResult:
-    proc = subprocess.run(argv, capture_output=True, text=True, timeout=120, check=False)
+    proc = subprocess.run(argv, capture_output=True, text=True, timeout=180, check=False)
     return CmdResult(proc.returncode, proc.stdout or "", proc.stderr or "")
 
 
@@ -78,8 +92,8 @@ class OrgbroX3Driver(PrinterDriver):
                 last_err = (copied.stderr or copied.stdout or "scp failed").strip()
                 break
             remote_cmd = (
-                f"cd {_shell_dir(self.remote_dir)} && "
-                f"python3 x3print.py image {shlex.quote(remote)} --mac {self.mac}"
+                f"cd {_shell_dir(self.remote_dir)} && python3 -c "
+                f"{shlex.quote(self._finish_script(remote))}"
             )
             printed = self.runner(self._ssh_base("ssh") + [self.ssh_target, remote_cmd])
             if printed.returncode != 0:
@@ -94,6 +108,44 @@ class OrgbroX3Driver(PrinterDriver):
         if sent == max(1, copies):
             return PrintOutcome(True, message=f"sent {sent} copy to {self.mac}")
         return PrintOutcome(False, message=last_err or "print failed")
+
+    def _finish_script(self, remote_png: str) -> str:
+        argv = [
+            "x3print.py",
+            "image",
+            remote_png,
+            "--mac",
+            self.mac,
+            "--dots",
+            str(X3_RASTER_DOTS),
+            "--width",
+            str(X3_RASTER_DOTS),
+            "--left",
+            "0",
+            "--no-dither",
+            "--feed",
+            str(X3_FEED_STEPS),
+        ]
+        return (
+            "import importlib.util, time\n"
+            "spec = importlib.util.spec_from_file_location('x3print', 'x3print.py')\n"
+            "mod = importlib.util.module_from_spec(spec)\n"
+            "spec.loader.exec_module(mod)\n"
+            "_connect = mod.X3Printer.connect\n"
+            "def connect(self, *args, **kwargs):\n"
+            "    printer = _connect(self, *args, **kwargs)\n"
+            "    if printer.sock is not None:\n"
+            f"        printer.sock.settimeout({X3_SEND_TIMEOUT_SECONDS})\n"
+            "    return printer\n"
+            "mod.X3Printer.connect = connect\n"
+            "_close = mod.X3Printer.close\n"
+            "def close(self):\n"
+            f"    time.sleep({X3_FINISH_SECONDS})\n"
+            "    return _close(self)\n"
+            "mod.X3Printer.close = close\n"
+            f"mod.sys.argv = {argv!r}\n"
+            "mod.main()\n"
+        )
 
     def _ssh_base(self, program: str) -> list[str]:
         argv = [

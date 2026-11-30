@@ -20,6 +20,10 @@ class Settings(BaseSettings):
             "virtual_print_dir", "FERNPRINT_VIRTUAL_DIR", "VIRTUAL_PRINT_DIR"
         ),
     )
+    computers_dir: Path = Field(
+        default=Path("examples/computers"),
+        validation_alias=AliasChoices("computers_dir", "COMPUTERS_DIR"),
+    )
     templates_dir: Path = Field(
         default=Path("templates"),
         validation_alias=AliasChoices("templates_dir", "TEMPLATES_DIR"),

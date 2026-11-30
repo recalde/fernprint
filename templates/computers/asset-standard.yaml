@@ -17,10 +17,10 @@ fields:
     type: text
     label: Hostname
     required: true
-  - key: asset_id
+  - key: ip
     type: text
-    label: Asset ID
-    required: true
+    label: IP address
+    required: false
   - key: manufacturer
     type: text
     label: Manufacturer
@@ -50,17 +50,17 @@ styles:
   - industrial
 sample_data:
   hostname: host-01
-  asset_id: HL-COMPUTE-01
-  manufacturer: Minisforum / UM690
-  model: Ryzen 9 6900HX platform
+  ip: 10.1.10.10
+  manufacturer: Minisforum
+  model: UM690
   cpu: AMD Ryzen 9 6900HX (16 threads)
   ram: ~60 GiB
-  os_role: Proxmox VE — primary compute
+  os_role: Proxmox VE
   location: Server room
 layout:
   - type: text
     field: hostname
-    box: { x: 4, y: 3, width: 72, height: 9 }
+    box: { x: 4, y: 3, width: 65, height: 9 }
     font: sans
     size_mm: 7
     weight: bold
@@ -69,10 +69,10 @@ layout:
   - type: rule
     orientation: horizontal
     thickness_mm: 0.5
-    box: { x: 4, y: 12, width: 72, height: 0.5 }
+    box: { x: 4, y: 12, width: 65, height: 0.5 }
   - type: text
-    field: asset_id
-    box: { x: 4, y: 14, width: 72, height: 5 }
+    field: ip
+    box: { x: 4, y: 14, width: 65, height: 5 }
     font: mono
     size_mm: 3.5
     weight: normal
@@ -80,7 +80,7 @@ layout:
     overflow: truncate
   - type: text
     field: manufacturer
-    box: { x: 4, y: 20, width: 72, height: 5 }
+    box: { x: 4, y: 20, width: 65, height: 5 }
     font: sans
     size_mm: 3.5
     weight: normal
@@ -88,7 +88,7 @@ layout:
     overflow: truncate
   - type: text
     field: model
-    box: { x: 4, y: 26, width: 72, height: 5 }
+    box: { x: 4, y: 26, width: 65, height: 5 }
     font: sans
     size_mm: 3.5
     weight: normal
@@ -96,7 +96,7 @@ layout:
     overflow: truncate
   - type: text
     field: cpu
-    box: { x: 4, y: 32, width: 72, height: 5 }
+    box: { x: 4, y: 32, width: 65, height: 5 }
     font: mono
     size_mm: 3
     weight: normal
@@ -104,7 +104,7 @@ layout:
     overflow: wrap
   - type: text
     field: ram
-    box: { x: 4, y: 38, width: 36, height: 5 }
+    box: { x: 4, y: 38, width: 20, height: 5 }
     font: mono
     size_mm: 3
     weight: normal
@@ -112,15 +112,15 @@ layout:
     overflow: truncate
   - type: text
     field: os_role
-    box: { x: 40, y: 38, width: 36, height: 5 }
+    box: { x: 24, y: 38, width: 45, height: 5 }
     font: sans
     size_mm: 3
     weight: normal
     align: right
-    overflow: truncate
+    overflow: shrink
   - type: text
     field: location
-    box: { x: 4, y: 44, width: 72, height: 5 }
+    box: { x: 4, y: 44, width: 65, height: 5 }
     font: sans
     size_mm: 3
     weight: normal

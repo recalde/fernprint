@@ -1,0 +1,36 @@
+id: house.mark
+schema_version: 1
+template_version: "1.0.0"
+name: House mark
+description: The 1fern porch logo, dithered for the thermal head, with the site name underneath.
+category: house
+tags:
+  - house
+  - logo
+media:
+  supported_widths_mm: [80]
+  default_height_mm: 96
+  min_height_mm: 70
+  max_height_mm: 100
+fields:
+  - key: caption
+    type: text
+    label: Caption
+    required: false
+    default: 1fern.com
+styles:
+  - technical
+sample_data:
+  caption: 1fern.com
+layout:
+  - type: graphic
+    name: house-mark
+    box: { x: 4, y: 2, width: 65.02, height: 65.36 }
+  - type: text
+    field: caption
+    box: { x: 4, y: 69, width: 65, height: 10 }
+    font: sans
+    size_mm: 5
+    weight: bold
+    align: center
+    overflow: shrink

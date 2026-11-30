@@ -77,6 +77,12 @@ class IconElement(BaseModel):
     box: BoxMM
 
 
+class GraphicElement(BaseModel):
+    type: Literal["graphic"] = "graphic"
+    name: str
+    box: BoxMM
+
+
 class QrElement(BaseModel):
     type: Literal["qr"] = "qr"
     field: str
@@ -107,6 +113,7 @@ LayoutElement = (
     | RuleElement
     | RectElement
     | IconElement
+    | GraphicElement
     | QrElement
     | GroupElement
     | RepeatingElement

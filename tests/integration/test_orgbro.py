@@ -25,6 +25,13 @@ def test_orgbro_sends_raster(tmp_path: Path):
     assert calls[0][0] == "scp"
     assert "05:04:00:00:CF:D6" in calls[1][-1]
     assert "--mac" in calls[1][-1]
+    command = calls[1][-1]
+    assert "--width" in command and "864" in command
+    assert "--left" in command
+    assert "--no-dither" in command
+    assert "--feed" in command and "24" in command
+    assert "time.sleep(4)" in command
+    assert "settimeout(120)" in command
     assert "$HOME/" in calls[1][-1]
     assert "'~/" not in calls[1][-1]
 
