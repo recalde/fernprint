@@ -1,15 +1,170 @@
 # Hardware — ORGBRO X3 (M0 / M2)
 
-MVP uses the **virtual printer** on devlab-01 only. Physical Bluetooth printing is out of
-scope for the vertical slice.
+MVP uses the **virtual printer** on devlab-01 only. Physical Bluetooth printing remains
+**M0/M2 gate** work until pairing and a real print test succeed on an edge host.
 
-## Vendor pin (placeholder)
+## Printer location
 
-Record pinned ThermalPrinterX3 git SHA in `vendor-pin.txt` before M2 vendoring.
+The ORGBRO X3 is at **Lyre** — living-room side table (`10.1.1.x` Wi‑Fi, UniFi client
+`lyre`). It is **not** next to devlab-01.
+
+## Studio vs edge (deployment split)
+
+| Role | Host | Rationale |
+|------|------|-----------|
+| **FernPrint API / Studio** | **devlab-01** | Greenfield repo, Compose on `:8050`, virtual driver, design/render/jobs |
+| **fernprint-edge + BlueZ** | **Lyre (preferred)** | Co-located with the printer; onboard Pi 4 Bluetooth; Python 3.13; stable SSH from devlab |
+| **Alternate edge** | **n150** or basement **sentinel** | Use if Lyre BT is unsuitable, pairing conflicts with kiosk/audio, or edge needs more CPU/disk |
+
+### Edge host decision tree
+
+1. Is the printer within ~3 m of **Lyre**? → **Yes** (living room).
+2. Can Lyre run BlueZ classic BT (SPP/RFCOMM) without breaking house-display kiosk?
+   → **Yes** on current OS (Raspberry Pi OS, BlueZ 5.82); adapter was off by default,
+   power-on is reversible.
+3. Does `bluetoothctl scan` show a device named **`X3`** while the printer flashes green?
+   → If **yes**, pair on **Lyre** and run M0/`x3print.py` there; point M2 edge worker at Lyre.
+4. If **no** after retries (phone still bonded, dead battery, wrong mode): try a **dedicated**
+   Bluetooth host in the same room (small Pi/USB dongle) or temporarily pair from a laptop
+   at Lyre, then document MAC for Lyre `connect`.
+5. **Do not** rely on devlab-01’s Intel AX201 radio for M0 acceptance — devlab is remote
+   from the hardware.
+
+## Vendor reference
+
+Upstream driver: [ThermalPrinterX3](https://github.com/Nr44suessauer/ThermalPrinterX3)
+(Snap & Tag / ORGBRO X3, YK/YZW protocol, classic Bluetooth SPP/RFCOMM, PIN usually
+`0000`). Pinned SHA: see `vendor-pin.txt`.
+
+## M0 discovery procedure (devlab or edge host)
+
+Prerequisites: printer **on**, green light **flashing** (discoverable/pairing mode),
+within ~3 m of the machine’s Bluetooth radio.
+
+1. **Adapter check**
+
+   ```bash
+   rfkill list
+   bluetoothctl show
+   hciconfig -a    # optional
+   bluetoothctl list
+   ```
+
+   Adapter must be powered, not soft/hard blocked (`rfkill`).
+
+2. **Scan** (advertised name is typically `X3`)
+
+   ```bash
+   bluetoothctl power on
+   bluetoothctl pairable on
+   bluetoothctl --timeout 30 scan on
+   # wait until [NEW] Device … X3 appears
+   bluetoothctl devices
+   ```
+
+   Or use upstream helper after cloning ThermalPrinterX3:
+
+   ```bash
+   bluetoothctl scan on   # read MAC for device named X3
+   ./scripts/pair.sh AA:BB:CC:DD:EE:FF
+   python3 x3print.py status
+   ```
+
+3. **Pair / trust / connect** (if `X3` seen)
+
+   ```bash
+   bluetoothctl agent on
+   bluetoothctl pair <MAC>      # PIN 0000 if prompted
+   bluetoothctl trust <MAC>
+   bluetoothctl connect <MAC>
+   ```
+
+4. **Connectivity only** (not hardware acceptance): `python3 x3print.py status` or
+   `x3print.py text 'test'` — **acceptance** requires a verified physical label, not
+   just RFCOMM connect.
+
+## devlab-01 session — 2026-11-30 (M0 urgent)
+
+| Item | Result |
+|------|--------|
+| Bluetooth adapter | **Yes** — Intel AX201 USB (`hci0`), controller `60:DD:8E:75:2E:E2`, HCI 5.2, powered |
+| `rfkill` / soft block | Not blocked |
+| BlueZ on host | Was missing; `bluez` + `rfkill` installed for this session |
+| Scan (~30–40 s × 2 + x3print scan 30 s) | **No device named `X3` / ORGBRO / Snap&Tag** |
+| Nearby devices seen | ~18–24 BLE/BT peripherals (e.g. Fosi Audio, Fire TV, various random IDs) — none matched printer |
+| `x3print.detect_mac()` | `''` (empty) |
+| Pair / trust / connect | **Not attempted** — no candidate MAC |
+| ORGBRO X3 MAC | **Unknown** |
+| Firmware | **Not queried** (no connection) |
+
+### Blockers
+
+- Printer not visible on devlab-01’s radio during the session. Common causes: printer not
+  in the same room as devlab-01, pairing window timed out, or phone/app still bonded (only
+  one central at a time).
+- Repo note: edge worker is intended for a **dedicated Bluetooth host** next to the
+  printer. The ORGBRO X3 is kept in the **living room (Lyre area)** — not at devlab.
+
+## Architecture (prototype)
+
+| Role | Host |
+|------|------|
+| Studio + API + virtual printer | **devlab-01** (`10.1.1.227`, Compose **:8050**) |
+| Physical printer + Bluetooth edge (M0/M2) | **Lyre** living room (`lyre.1fern.com` → `10.1.1.177`) |
+
+## Lyre edge host — M0 sessions (living room)
+
+Printer is co-located with Lyre. SSH from devlab: `ssh living-room` (`lyre@10.1.1.177`,
+key `~/.ssh/living-room`). OS: Raspberry Pi OS `6.18.60+rpt-rpi-v8`, Python **3.13.5**,
+**house-display** kiosk active. Onboard BT: `hci0` `D8:3A:DD:4C:E6:1A`, BlueZ **5.82**
+(default **off** / rfkill-blocked until `sudo rfkill unblock bluetooth`).
+
+| Session | Scan | Pair |
+|---------|------|------|
+| 2026-11-29 / 30 | No **`X3`** / ORGBRO / Snap&Tag | Not attempted; MAC **unknown** |
+
+**Kiosk caveat:** edge worker on Lyre must stay lightweight and must not disturb
+house-display (M2).
+
+### Operator — when X3 is flashing green
+
+Unpair from phone/app first, then from devlab:
+
+```bash
+ssh living-room 'sudo rfkill unblock bluetooth; sudo bluetoothctl power on; bluetoothctl pairable on; bluetoothctl --timeout 45 scan on'
+ssh living-room 'bluetoothctl devices | grep -i x3'
+ssh living-room 'bluetoothctl agent on; bluetoothctl pair <MAC>; bluetoothctl trust <MAC>; bluetoothctl connect <MAC>'
+```
+
+PIN **0000**. Then ThermalPrinterX3 smoke test or **fernprint-edge** (M2). Record MAC
+here when known.
+
+### Next steps (operator)
+
+1. Pair at Lyre (not devlab) with line-of-sight to the printer.
+2. Re-scan until `bluetoothctl devices` lists **`X3`**.
+3. `x3print.py status` and a test print; record firmware and width (ADR-003).
+4. Update this file with MAC and outcome.
+
+## E2E round-trip — 2026-11-30 (devlab + Lyre)
+
+| Tier | Result |
+|------|--------|
+| API → render → virtual **CONFIRMED** | **Pass** — jobs `57a3b4e1-…`, `b8099b5f-…`; notebook artifact `805f6bec-f611-42bb-8b31-34ebe9265fc9` (864×472 1-bit) |
+| Lyre scan for **X3** | **Fail** — no MAC; `x3print.py status` errors |
+| Physical print | **Blocked** until pair |
+
+Silver path after pairing:
+
+```bash
+./scripts/lyre-print-artifact.sh 805f6bec-f611-42bb-8b31-34ebe9265fc9
+```
+
+Gold path (queued edge worker) remains M2.
 
 ## M0 gate checklist
 
-- [ ] Pair X3 from dedicated BT host (not devlab VM)
-- [ ] Document MAC and PIN
-- [ ] `x3print.py` test label
+- [ ] Pair X3 from host with RF line-of-sight to printer
+- [ ] Document MAC and PIN (`0000` unless device differs)
+- [ ] `x3print.py` test label (**required for acceptance**)
 - [ ] Measure printable width vs 80 mm hypothesis (ADR-003)

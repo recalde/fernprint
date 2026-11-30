@@ -46,6 +46,17 @@ uv run pytest -q
 cd apps/web && npm run build
 ```
 
+## Physical print (M0 silver path)
+
+Studio and virtual jobs run on devlab. The ORGBRO X3 is at **Lyre** — pair from
+`ssh living-room`, then:
+
+```bash
+./scripts/lyre-print-artifact.sh <artifact-id>
+```
+
+See [docs/hardware/README.md](docs/hardware/README.md) for Bluetooth pairing (PIN `0000`).
+
 ## Deploy scope
 
 See [docs/architecture/DEPLOY.md](docs/architecture/DEPLOY.md) for **prototype on devlab** vs

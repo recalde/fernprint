@@ -1,3 +1,3 @@
 # ThermalPrinterX3 — pin before M2 import
 # upstream: https://github.com/Nr44suessauer/ThermalPrinterX3
-# sha: TBD
+# sha: 38c1bf2e4351681818408ea974a49e0a89b55313  # cloned 2026-11-30 for M0 pair probe
