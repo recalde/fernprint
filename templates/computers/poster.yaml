@@ -1,0 +1,130 @@
+id: computers.poster
+schema_version: 1
+template_version: "1.0.0"
+name: Poster
+description: Huge machine mark, the IP in a box, and a short spec list.
+category: computers
+tags:
+  - homelab
+  - fun
+media:
+  supported_widths_mm: [80]
+  default_height_mm: 52
+  min_height_mm: 46
+  max_height_mm: 70
+fields:
+  - { key: poster_kicker, type: text, label: Kicker, required: false }
+  - { key: poster_mark, type: text, label: Mark, required: true }
+  - { key: ip, type: text, label: IP address, required: false }
+  - { key: cpu, type: text, label: CPU, required: false }
+  - { key: ram_role, type: text, label: RAM and role, required: false }
+  - { key: maker_model, type: text, label: Machine, required: false }
+  - { key: location, type: text, label: Location, required: false }
+  - { key: label_cpu, type: text, label: CPU label, required: false, default: CPU }
+  - { key: label_ram, type: text, label: RAM label, required: false, default: RAM }
+  - { key: label_box, type: text, label: Box label, required: false, default: BOX }
+  - { key: label_at, type: text, label: Place label, required: false, default: AT }
+styles: [technical]
+sample_data:
+  poster_kicker: HOST
+  poster_mark: "01"
+  ip: 10.1.10.10
+  cpu: Ryzen 9 6900HX
+  ram_role: "~60 GiB  ·  Proxmox VE"
+  maker_model: Minisforum UM690
+  location: Server room
+  label_cpu: CPU
+  label_ram: RAM
+  label_box: BOX
+  label_at: AT
+layout:
+  - type: text
+    field: poster_kicker
+    box: { x: 4, y: 2, width: 30, height: 4 }
+    font: sans
+    size_mm: 3
+    overflow: shrink
+  - type: text
+    field: poster_mark
+    box: { x: 3, y: 5, width: 34, height: 16 }
+    font: sans
+    size_mm: 14
+    weight: bold
+    overflow: shrink
+  - type: rect
+    box: { x: 40, y: 8, width: 29, height: 10 }
+  - type: text
+    field: ip
+    box: { x: 41, y: 10.4, width: 27, height: 6 }
+    font: mono
+    size_mm: 3.4
+    weight: bold
+    align: center
+    overflow: shrink
+  - type: rule
+    thickness_mm: 0.7
+    box: { x: 4, y: 23.5, width: 65, height: 0.7 }
+  - type: rect
+    fill: true
+    stroke: false
+    box: { x: 4, y: 27.2, width: 1.6, height: 1.6 }
+  - type: text
+    field: label_cpu
+    box: { x: 7, y: 26.2, width: 10, height: 4 }
+    font: mono
+    size_mm: 2.6
+    overflow: shrink
+  - type: text
+    field: cpu
+    box: { x: 18, y: 26, width: 51, height: 5 }
+    font: sans
+    size_mm: 3.3
+    overflow: shrink
+  - type: rect
+    fill: true
+    stroke: false
+    box: { x: 4, y: 32.4, width: 1.6, height: 1.6 }
+  - type: text
+    field: label_ram
+    box: { x: 7, y: 31.4, width: 10, height: 4 }
+    font: mono
+    size_mm: 2.6
+    overflow: shrink
+  - type: text
+    field: ram_role
+    box: { x: 18, y: 31.2, width: 51, height: 5 }
+    font: sans
+    size_mm: 3.3
+    overflow: shrink
+  - type: rect
+    fill: true
+    stroke: false
+    box: { x: 4, y: 37.6, width: 1.6, height: 1.6 }
+  - type: text
+    field: label_box
+    box: { x: 7, y: 36.6, width: 10, height: 4 }
+    font: mono
+    size_mm: 2.6
+    overflow: shrink
+  - type: text
+    field: maker_model
+    box: { x: 18, y: 36.4, width: 51, height: 5 }
+    font: sans
+    size_mm: 3.3
+    overflow: shrink
+  - type: rect
+    fill: true
+    stroke: false
+    box: { x: 4, y: 42.8, width: 1.6, height: 1.6 }
+  - type: text
+    field: label_at
+    box: { x: 7, y: 41.8, width: 10, height: 4 }
+    font: mono
+    size_mm: 2.6
+    overflow: shrink
+  - type: text
+    field: location
+    box: { x: 18, y: 41.6, width: 51, height: 5 }
+    font: sans
+    size_mm: 3.3
+    overflow: shrink

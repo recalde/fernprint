@@ -1,0 +1,121 @@
+id: computers.badge
+schema_version: 1
+template_version: "1.0.0"
+name: Spec badge
+description: Rounded frame, server icon, and a spec list with the IP in a box.
+category: computers
+tags:
+  - homelab
+  - fun
+media:
+  supported_widths_mm: [80]
+  default_height_mm: 54
+  min_height_mm: 48
+  max_height_mm: 70
+fields:
+  - { key: hostname, type: text, label: Hostname, required: true }
+  - { key: maker_model, type: text, label: Machine, required: false }
+  - { key: cpu, type: text, label: CPU, required: false }
+  - { key: ram, type: text, label: RAM, required: false }
+  - { key: location, type: text, label: Location, required: false }
+  - { key: ip, type: text, label: IP address, required: false }
+  - { key: os_role, type: text, label: OS / Role, required: false }
+  - { key: label_cpu, type: text, label: CPU label, required: false, default: CPU }
+  - { key: label_ram, type: text, label: RAM label, required: false, default: RAM }
+  - { key: label_where, type: text, label: Place label, required: false, default: WHERE }
+styles: [technical]
+sample_data:
+  hostname: host-01
+  maker_model: Minisforum UM690
+  cpu: AMD Ryzen 9 6900HX (16 threads)
+  ram: ~60 GiB
+  location: Server room
+  ip: 10.1.10.10
+  os_role: Proxmox VE
+  label_cpu: CPU
+  label_ram: RAM
+  label_where: WHERE
+layout:
+  - type: round_rect
+    radius_mm: 2.2
+    box: { x: 2.2, y: 2.2, width: 68.7, height: 49.5 }
+  - type: icon
+    name: server
+    box: { x: 5, y: 4.6, width: 9, height: 9 }
+  - type: text
+    field: hostname
+    box: { x: 16, y: 4.4, width: 52, height: 8 }
+    font: sans
+    size_mm: 7
+    weight: bold
+    overflow: shrink
+  - type: text
+    field: maker_model
+    box: { x: 16, y: 12.2, width: 52, height: 5 }
+    font: sans
+    size_mm: 3.2
+    overflow: shrink
+  - type: icon
+    name: chip
+    box: { x: 5.5, y: 19.5, width: 5.5, height: 5.5 }
+  - type: text
+    field: cpu
+    box: { x: 22, y: 19.6, width: 46, height: 6 }
+    font: sans
+    size_mm: 3.6
+    weight: bold
+    overflow: shrink
+  - type: text
+    field: label_cpu
+    box: { x: 12.2, y: 20.6, width: 9, height: 4 }
+    font: sans
+    size_mm: 2.4
+    overflow: shrink
+  - type: icon
+    name: ram
+    box: { x: 5.5, y: 27.5, width: 5.5, height: 5.5 }
+  - type: text
+    field: label_ram
+    box: { x: 12.2, y: 28.6, width: 9, height: 4 }
+    font: sans
+    size_mm: 2.4
+    overflow: shrink
+  - type: text
+    field: ram
+    box: { x: 22, y: 27.8, width: 46, height: 6 }
+    font: sans
+    size_mm: 3.8
+    weight: bold
+    overflow: shrink
+  - type: icon
+    name: pin
+    box: { x: 5.5, y: 35.5, width: 5.5, height: 5.5 }
+  - type: text
+    field: label_where
+    box: { x: 12.2, y: 36.6, width: 9, height: 4 }
+    font: sans
+    size_mm: 2.2
+    overflow: shrink
+  - type: text
+    field: location
+    box: { x: 22, y: 35.8, width: 46, height: 6 }
+    font: sans
+    size_mm: 3.8
+    weight: bold
+    overflow: shrink
+  - type: rect
+    box: { x: 5, y: 43.6, width: 63, height: 6 }
+  - type: text
+    field: ip
+    box: { x: 6.5, y: 44.6, width: 32, height: 5 }
+    font: mono
+    size_mm: 3.3
+    weight: bold
+    overflow: shrink
+  - type: text
+    field: os_role
+    box: { x: 38, y: 44.8, width: 28, height: 5 }
+    font: sans
+    size_mm: 3
+    align: right
+    overflow: shrink

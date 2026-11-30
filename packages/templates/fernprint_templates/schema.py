@@ -54,6 +54,7 @@ class TextElement(BaseModel):
     weight: Literal["normal", "bold"] = "normal"
     align: Literal["left", "center", "right"] = "left"
     overflow: Literal["wrap", "shrink", "expand_height", "truncate", "error"] = "truncate"
+    fill: Literal["black", "white"] = "black"
 
 
 class RuleElement(BaseModel):
@@ -61,6 +62,7 @@ class RuleElement(BaseModel):
     orientation: Literal["horizontal", "vertical"] = "horizontal"
     thickness_mm: float = 0.3
     box: BoxMM
+    dotted: bool = False
 
 
 class RectElement(BaseModel):
@@ -69,6 +71,7 @@ class RectElement(BaseModel):
     radius_mm: float = 0.0
     stroke: bool = True
     fill: bool = False
+    ink: Literal["black", "white"] = "black"
 
 
 class IconElement(BaseModel):

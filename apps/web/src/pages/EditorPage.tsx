@@ -102,6 +102,7 @@ export default function EditorPage() {
   const visibleFields = useMemo(() => {
     if (!detail) return [];
     return detail.fields.filter((f) => {
+      if (f.key.startsWith("label_") || f.key.startsWith("row_")) return false;
       const sw = f.show_when as Record<string, unknown> | undefined;
       if (!sw) return true;
       return Object.entries(sw).every(([k, v]) => data[k] === v);

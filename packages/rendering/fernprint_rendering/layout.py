@@ -5,12 +5,15 @@ from typing import Any
 from fernprint_templates.schema import (
     GraphicElement,
     GroupElement,
+    IconElement,
     LayoutElement,
     QrElement,
+    RectElement,
     RuleElement,
     TemplateDefinition,
     TextElement,
 )
+from fernprint_rendering.icons import icon_svg
 from fernprint_rendering.marks import house_mark_svg
 from fernprint_rendering.media import MediaProfile, mm_to_dots
 
@@ -70,15 +73,32 @@ def element_to_svg_fragments(
         return [
             f'<text x="{tx}" y="{y + size_px}" font-family="{family}" '
             f'font-size="{size_px}" font-weight="{weight}" text-anchor="{anchor}" '
-            f'fill="black">{_xml_escape(text)}</text>'
+            f'fill="{el.fill}">{_xml_escape(text)}</text>'
         ]
 
     if isinstance(el, RuleElement):
         x, y, w, h = box_attrs(el.box)
         th = max(1, mm_to_dots(el.thickness_mm, dpi))
+        if el.dotted and el.orientation == "horizontal":
+            return _dotted_rule(x, y, w, th)
         if el.orientation == "horizontal":
             return [f'<rect x="{x}" y="{y}" width="{w}" height="{th}" fill="black"/>']
         return [f'<rect x="{x}" y="{y}" width="{th}" height="{h}" fill="black"/>']
+
+    if isinstance(el, RectElement):
+        x, y, w, h = box_attrs(el.box)
+        radius = mm_to_dots(el.radius_mm, dpi) if el.type == "round_rect" else 0
+        sw = max(2, mm_to_dots(0.35, dpi))
+        fill = el.ink if el.fill else "none"
+        stroke = el.ink if el.stroke else "none"
+        return [
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" ry="{radius}" '
+            f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
+        ]
+
+    if isinstance(el, IconElement):
+        x, y, w, h = box_attrs(el.box)
+        return [icon_svg(el.name, x, y, w, h)]
 
     if isinstance(el, GraphicElement):
         if el.name != "house-mark":
@@ -97,6 +117,21 @@ def element_to_svg_fragments(
         return qr_as_svg_group(payload, x, y, w, h, el.ec_level)
 
     return []
+
+
+def _dotted_rule(x: int, y: int, width: int, thickness: int) -> list[str]:
+    dash = max(2, thickness * 2)
+    gap = dash * 2
+    parts: list[str] = []
+    cursor = x
+    end = x + width
+    while cursor < end:
+        parts.append(
+            f'<rect x="{cursor}" y="{y}" width="{min(dash, end - cursor)}" '
+            f'height="{thickness}" fill="black"/>'
+        )
+        cursor += dash + gap
+    return parts
 
 
 def _shrink_to_width(text: str, font: str, weight: str, size_px: int, max_width: int) -> int:

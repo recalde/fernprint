@@ -1,0 +1,119 @@
+id: computers.ticket
+schema_version: 1
+template_version: "1.0.0"
+name: Ticket
+description: Black header, big IP, and chip, memory, and place icons.
+category: computers
+tags:
+  - homelab
+  - fun
+media:
+  supported_widths_mm: [80]
+  default_height_mm: 52
+  min_height_mm: 44
+  max_height_mm: 70
+fields:
+  - { key: hostname, type: text, label: Hostname, required: true }
+  - { key: tag, type: text, label: Tag, required: false }
+  - { key: ip, type: text, label: IP address, required: false }
+  - { key: cpu_short, type: text, label: CPU, required: false }
+  - { key: ram, type: text, label: RAM, required: false }
+  - { key: location, type: text, label: Location, required: false }
+  - { key: maker_model, type: text, label: Machine, required: false }
+  - { key: os_role, type: text, label: OS / Role, required: false }
+styles: [technical]
+sample_data:
+  hostname: host-01
+  tag: SERVER
+  ip: 10.1.10.10
+  cpu_short: 6900HX
+  ram: ~60 GiB
+  location: Server room
+  maker_model: Minisforum UM690
+  os_role: Proxmox VE
+layout:
+  - type: rect
+    fill: true
+    stroke: false
+    box: { x: 0, y: 0, width: 73.15, height: 14 }
+  - type: round_rect
+    fill: true
+    stroke: false
+    ink: white
+    radius_mm: 2
+    box: { x: 0, y: 12, width: 4, height: 4 }
+  - type: round_rect
+    fill: true
+    stroke: false
+    ink: white
+    radius_mm: 2
+    box: { x: 69.15, y: 12, width: 4, height: 4 }
+  - type: text
+    field: hostname
+    fill: white
+    box: { x: 4, y: 2.4, width: 42, height: 10 }
+    font: sans
+    size_mm: 8
+    weight: bold
+    align: left
+    overflow: shrink
+  - type: text
+    field: tag
+    fill: white
+    box: { x: 46, y: 5, width: 23, height: 5 }
+    font: sans
+    size_mm: 3.2
+    weight: normal
+    align: right
+    overflow: shrink
+  - type: text
+    field: ip
+    box: { x: 4, y: 16.2, width: 65, height: 7 }
+    font: mono
+    size_mm: 5.5
+    weight: bold
+    align: left
+    overflow: shrink
+  - type: rule
+    box: { x: 4, y: 24, width: 65, height: 0.4 }
+    thickness_mm: 0.35
+  - type: icon
+    name: chip
+    box: { x: 4, y: 26.2, width: 6, height: 6 }
+  - type: text
+    field: cpu_short
+    box: { x: 11, y: 27.4, width: 14, height: 5 }
+    font: sans
+    size_mm: 2.8
+    overflow: shrink
+  - type: icon
+    name: ram
+    box: { x: 26, y: 26.2, width: 6, height: 6 }
+  - type: text
+    field: ram
+    box: { x: 33, y: 27.4, width: 16, height: 5 }
+    font: sans
+    size_mm: 2.8
+    overflow: shrink
+  - type: icon
+    name: pin
+    box: { x: 50, y: 26.2, width: 6, height: 6 }
+  - type: text
+    field: location
+    box: { x: 56.5, y: 27.4, width: 14, height: 5 }
+    font: sans
+    size_mm: 2.6
+    overflow: shrink
+  - type: text
+    field: maker_model
+    box: { x: 4, y: 35, width: 65, height: 5 }
+    font: sans
+    size_mm: 3.4
+    overflow: shrink
+  - type: text
+    field: os_role
+    box: { x: 4, y: 41, width: 65, height: 6 }
+    font: sans
+    size_mm: 3.6
+    weight: bold
+    overflow: shrink

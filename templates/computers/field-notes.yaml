@@ -1,0 +1,162 @@
+id: computers.field-notes
+schema_version: 1
+template_version: "1.0.0"
+name: Field notes
+description: Side stripe, a small fern mark, and dotted leaders out to each fact.
+category: computers
+tags:
+  - homelab
+  - fun
+media:
+  supported_widths_mm: [80]
+  default_height_mm: 52
+  min_height_mm: 46
+  max_height_mm: 70
+fields:
+  - { key: hostname, type: text, label: Hostname, required: true }
+  - { key: subtitle, type: text, label: Subtitle, required: false, default: a 1fern machine }
+  - { key: ip, type: text, label: IP address, required: false }
+  - { key: cpu, type: text, label: CPU, required: false }
+  - { key: ram, type: text, label: RAM, required: false }
+  - { key: os_role, type: text, label: OS / Role, required: false }
+  - { key: location, type: text, label: Location, required: false }
+  - { key: model, type: text, label: Model, required: false }
+  - { key: row_ip, type: text, label: IP row, required: false, default: ip }
+  - { key: row_cpu, type: text, label: CPU row, required: false, default: cpu }
+  - { key: row_ram, type: text, label: RAM row, required: false, default: ram }
+  - { key: row_role, type: text, label: Role row, required: false, default: role }
+  - { key: row_place, type: text, label: Place row, required: false, default: place }
+  - { key: row_model, type: text, label: Model row, required: false, default: model }
+styles: [technical]
+sample_data:
+  hostname: host-01
+  subtitle: a 1fern machine
+  ip: 10.1.10.10
+  cpu: Ryzen 9 6900HX
+  ram: ~60 GiB
+  os_role: Proxmox VE
+  location: Server room
+  model: UM690
+  row_ip: ip
+  row_cpu: cpu
+  row_ram: ram
+  row_role: role
+  row_place: place
+  row_model: model
+layout:
+  - type: rect
+    fill: true
+    stroke: false
+    box: { x: 0, y: 0, width: 3.2, height: 52 }
+  - type: icon
+    name: leaf
+    box: { x: 5.2, y: 3, width: 8, height: 8 }
+  - type: text
+    field: hostname
+    box: { x: 15, y: 3, width: 54, height: 8 }
+    font: sans
+    size_mm: 7.2
+    weight: bold
+    overflow: shrink
+  - type: text
+    field: subtitle
+    box: { x: 15, y: 11, width: 54, height: 4 }
+    font: sans
+    size_mm: 2.8
+    overflow: shrink
+  - type: text
+    field: row_ip
+    box: { x: 6, y: 17.2, width: 12, height: 4.5 }
+    font: mono
+    size_mm: 2.8
+  - type: text
+    field: ip
+    box: { x: 32, y: 17.2, width: 37, height: 4.5 }
+    font: sans
+    size_mm: 3.2
+    align: right
+    overflow: shrink
+  - type: rule
+    dotted: true
+    thickness_mm: 0.35
+    box: { x: 14, y: 19.6, width: 22, height: 0.4 }
+  - type: text
+    field: row_cpu
+    box: { x: 6, y: 22.4, width: 12, height: 4.5 }
+    font: mono
+    size_mm: 2.8
+  - type: text
+    field: cpu
+    box: { x: 32, y: 22.4, width: 37, height: 4.5 }
+    font: sans
+    size_mm: 3.2
+    align: right
+    overflow: shrink
+  - type: rule
+    dotted: true
+    thickness_mm: 0.35
+    box: { x: 16, y: 24.8, width: 20, height: 0.4 }
+  - type: text
+    field: row_ram
+    box: { x: 6, y: 27.6, width: 12, height: 4.5 }
+    font: mono
+    size_mm: 2.8
+  - type: text
+    field: ram
+    box: { x: 32, y: 27.6, width: 37, height: 4.5 }
+    font: sans
+    size_mm: 3.2
+    align: right
+    overflow: shrink
+  - type: rule
+    dotted: true
+    thickness_mm: 0.35
+    box: { x: 16, y: 30, width: 20, height: 0.4 }
+  - type: text
+    field: row_role
+    box: { x: 6, y: 32.8, width: 12, height: 4.5 }
+    font: mono
+    size_mm: 2.8
+  - type: text
+    field: os_role
+    box: { x: 32, y: 32.8, width: 37, height: 4.5 }
+    font: sans
+    size_mm: 3.2
+    align: right
+    overflow: shrink
+  - type: rule
+    dotted: true
+    thickness_mm: 0.35
+    box: { x: 16, y: 35.2, width: 20, height: 0.4 }
+  - type: text
+    field: row_place
+    box: { x: 6, y: 38, width: 12, height: 4.5 }
+    font: mono
+    size_mm: 2.8
+  - type: text
+    field: location
+    box: { x: 32, y: 38, width: 37, height: 4.5 }
+    font: sans
+    size_mm: 3.2
+    align: right
+    overflow: shrink
+  - type: rule
+    dotted: true
+    thickness_mm: 0.35
+    box: { x: 18, y: 40.4, width: 18, height: 0.4 }
+  - type: text
+    field: row_model
+    box: { x: 6, y: 43.2, width: 12, height: 4.5 }
+    font: mono
+    size_mm: 2.8
+  - type: text
+    field: model
+    box: { x: 32, y: 43.2, width: 37, height: 4.5 }
+    font: sans
+    size_mm: 3.2
+    align: right
+    overflow: shrink
+  - type: rule
+    dotted: true
+    thickness_mm: 0.35
+    box: { x: 18, y: 45.6, width: 18, height: 0.4 }
