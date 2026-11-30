@@ -8,7 +8,7 @@ SCAN_SEC="${SCAN_SEC:-50}"
 echo "==> Enable Lyre Bluetooth (${LYRE})"
 ssh "$LYRE" 'sudo rfkill unblock bluetooth 2>/dev/null || true; sudo bluetoothctl power on; bluetoothctl pairable on'
 
-echo "==> Scan ${SCAN_SEC}s (printer: flashing green, within 30 cm of Lyre top/case)"
+echo "==> Scan ${SCAN_SEC}s (printer ON: solid green, not the charging blink; within 30 cm of Lyre)"
 ssh "$LYRE" "bluetoothctl --timeout ${SCAN_SEC} scan on" || true
 
 echo "==> Candidates (name contains x3 / orgbro / snap / print / thermo):"
@@ -26,7 +26,7 @@ fi
 if [[ -z "$mac" ]]; then
   echo
   echo "No X3 found. Try:"
-  echo "  - Rapid green flash (hold power ~5s), not slow pulse"
+  echo "  - Solid green (printer on). Slow green blink is charging while off — not a pairing mode."
   echo "  - Printer on top of Lyre case (Pi antenna is inside the kiosk)"
   echo "  - Fresh batteries / USB power"
   echo "  - Temporary USB Bluetooth dongle on Lyre if RF is blocked"

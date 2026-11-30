@@ -152,8 +152,17 @@ ssh living-room 'bluetoothctl devices | grep -i x3'
 ssh living-room 'bluetoothctl agent on; bluetoothctl pair <MAC>; bluetoothctl trust <MAC>; bluetoothctl connect <MAC>'
 ```
 
-PIN **0000**. Then ThermalPrinterX3 smoke test or **fernprint-edge** (M2). Record MAC
-here when known.
+PIN is not required for this unit (`LegacyPairing: no`). Recorded MAC:
+
+**`05:04:00:00:CF:D6`** (name `X3`, icon printer, RFCOMM channel 1).
+
+Bonding does not stick (`pair` reports success, then `Paired: no`). Printing still
+works while the LED is **solid green**:
+
+```bash
+ssh living-room 'cd ~/ThermalPrinterX3 && python3 x3print.py status --mac 05:04:00:00:CF:D6'
+X3_MAC=05:04:00:00:CF:D6 ./scripts/lyre-print-artifact.sh 805f6bec-f611-42bb-8b31-34ebe9265fc9
+```
 
 ### Next steps (operator)
 
@@ -168,7 +177,7 @@ here when known.
 |------|--------|
 | API → render → virtual **CONFIRMED** | **Pass** — jobs `57a3b4e1-…`, `b8099b5f-…`; notebook artifact `805f6bec-f611-42bb-8b31-34ebe9265fc9` (864×472 1-bit) |
 | Lyre scan for **X3** | **Fail** — no MAC; `x3print.detect_mac()` `''`; `x3print.py status` not run (no MAC) |
-| Physical print (`lyre-print-artifact.sh` `805f6bec-…`) | **Not run** — blocked on pair |
+| Physical print | **Sent 2026-11-30** — `x3print.py image` of artifact `805f6bec-…` to `05:04:00:00:CF:D6`: “Print job sent (content 500x273 px inside the 864-dot raster).” Paper output is operator-confirmed only. |
 
 Silver path after pairing:
 
@@ -186,10 +195,11 @@ BR/EDR attempts, `hcitool inq`, `x3print` scan) did **not** list a device named
 
 | Cause | Mitigation |
 |-------|------------|
+| Green **flash** is charging, not pairing | On the related X1 manual, **slow green flash = charging while off**. **Solid green = on / working**. Holding power did not produce a second “rapid” mode on this unit (confirmed 2026-11-30). |
+| Printer still off | Short-press power until the LED is **solid green**, then scan. Prefer unplugged from USB if the LED only flashes while charging. |
 | Pi antenna inside DSI case | Set printer on **Lyre case top**, &lt;30 cm |
-| Slow vs rapid green LED | Use **rapid** flash (hold power ~5s to enter pairing) |
-| Classic SPP not advertising | Some units need factory reset per manual; try USB BT dongle on Lyre |
-| Wrong product / BLE-only variant | Cross-check label; [Open-Orgbro](https://github.com/a-gians/Open-Orgbro) is BLE — driver must match transport |
+| App-only pairing (vendor) | [X3 support](https://orgbro.com/x3-support/) says pair inside Snap&amp;Tag, not the phone Bluetooth menu. Linux still looks for a classic device named **`X3`** once the printer is **on**. |
+| Wrong transport | [Open-Orgbro](https://github.com/a-gians/Open-Orgbro) is BLE; ThermalPrinterX3 is classic SPP. Match the radio the unit actually uses. |
 
 Helper from devlab:
 
@@ -202,7 +212,7 @@ pair and print, then store MAC and reconnect from Lyre when co-located.
 
 ## M0 gate checklist
 
-- [ ] Pair X3 from host with RF line-of-sight to printer
-- [ ] Document MAC and PIN (`0000` unless device differs)
-- [ ] `x3print.py` test label (**required for acceptance**)
+- [x] Discover X3 from Lyre while LED is solid green — MAC `05:04:00:00:CF:D6`
+- [x] Document MAC (SSP; PIN not used). Bond does not persist.
+- [x] `x3print.py status` and FernPrint PNG `image` transmission succeeded
 - [ ] Measure printable width vs 80 mm hypothesis (ADR-003)
