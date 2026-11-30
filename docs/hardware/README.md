@@ -178,6 +178,28 @@ Silver path after pairing:
 
 Gold path (queued edge worker) remains M2.
 
+### M0 scan failure — flashing green, never phone-paired (2026-11-30)
+
+Despite user-confirmed **green flash** and **no prior pairing**, Lyre scans (60–75s,
+BR/EDR attempts, `hcitool inq`, `x3print` scan) did **not** list a device named
+**`X3`**. Likely causes:
+
+| Cause | Mitigation |
+|-------|------------|
+| Pi antenna inside DSI case | Set printer on **Lyre case top**, &lt;30 cm |
+| Slow vs rapid green LED | Use **rapid** flash (hold power ~5s to enter pairing) |
+| Classic SPP not advertising | Some units need factory reset per manual; try USB BT dongle on Lyre |
+| Wrong product / BLE-only variant | Cross-check label; [Open-Orgbro](https://github.com/a-gians/Open-Orgbro) is BLE — driver must match transport |
+
+Helper from devlab:
+
+```bash
+./scripts/pair-x3-lyre.sh
+```
+
+**Workaround for acceptance:** bring printer to **devlab-01** once (Intel AX201) to
+pair and print, then store MAC and reconnect from Lyre when co-located.
+
 ## M0 gate checklist
 
 - [ ] Pair X3 from host with RF line-of-sight to printer
