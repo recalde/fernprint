@@ -14,6 +14,15 @@ X3_PRINTER_ID = "orgbro:x3"
 _MAC = re.compile(r"^[0-9A-Fa-f]{2}(?::[0-9A-Fa-f]{2}){5}$")
 
 
+def _shell_dir(path: str) -> str:
+    """Quote a remote directory. A leading ~ must stay unquoted so the shell expands it."""
+    if path == "~":
+        return "$HOME"
+    if path.startswith("~/"):
+        return "$HOME/" + shlex.quote(path[2:])
+    return shlex.quote(path)
+
+
 @dataclass
 class CmdResult:
     returncode: int
@@ -69,7 +78,7 @@ class OrgbroX3Driver(PrinterDriver):
                 last_err = (copied.stderr or copied.stdout or "scp failed").strip()
                 break
             remote_cmd = (
-                f"cd {shlex.quote(self.remote_dir)} && "
+                f"cd {_shell_dir(self.remote_dir)} && "
                 f"python3 x3print.py image {shlex.quote(remote)} --mac {self.mac}"
             )
             printed = self.runner(self._ssh_base("ssh") + [self.ssh_target, remote_cmd])

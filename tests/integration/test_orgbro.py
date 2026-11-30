@@ -25,6 +25,8 @@ def test_orgbro_sends_raster(tmp_path: Path):
     assert calls[0][0] == "scp"
     assert "05:04:00:00:CF:D6" in calls[1][-1]
     assert "--mac" in calls[1][-1]
+    assert "$HOME/" in calls[1][-1]
+    assert "'~/" not in calls[1][-1]
 
 
 def test_orgbro_rejects_bad_mac(tmp_path: Path):
