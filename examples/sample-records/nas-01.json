@@ -1,0 +1,10 @@
+{
+  "hostname": "nas",
+  "asset_id": "HL-STORAGE-01",
+  "manufacturer": "Synology",
+  "model": "NAS (nas.1fern.com)",
+  "cpu": "see packages/synology inventory",
+  "ram": "see packages/synology inventory",
+  "os_role": "DSM — backups and shares",
+  "location": "Server room"
+}

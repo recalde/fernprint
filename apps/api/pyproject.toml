@@ -1,0 +1,29 @@
+[project]
+name = "fernprint-api"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.30,<1",
+    "sqlalchemy[asyncio]>=2.0,<3",
+    "aiosqlite>=0.20,<1",
+    "alembic>=1.13,<2",
+    "pydantic>=2.9,<3",
+    "pydantic-settings>=2.5,<3",
+    "prometheus-client>=0.21,<1",
+    "fernprint-rendering",
+    "fernprint-templates",
+    "fernprint-printer-drivers",
+]
+
+[tool.uv.sources]
+fernprint-rendering = { workspace = true }
+fernprint-templates = { workspace = true }
+fernprint-printer-drivers = { workspace = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["fernprint_api"]

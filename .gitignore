@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Node
+node_modules/
+apps/web/dist/
+
+# Local data
+data/*.db
+data/artifacts/**
+!data/artifacts/.gitkeep
+.env
+
+# IDE
+.idea/
+.vscode/
+
+# Golden update artifacts
+tests/rendering/golden/*.new.png

@@ -1,0 +1,29 @@
+# FernPrint prototype — devlab-01 ONLY (not apps-01 / cluster ingress).
+# Publish: http://devlab-01.1fern.com:8050 or http://10.1.1.227:8050 on house LAN.
+
+services:
+  fernprint:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fernprint
+    ports:
+      - "8050:8000"
+    volumes:
+      # Durable state on devlab paths (repo-adjacent data dir)
+      - /home/recalde/workspaces/fernprint/data:/data
+      - /home/recalde/workspaces/fernprint/templates:/app/templates:ro
+    environment:
+      DATABASE_URL: sqlite+aiosqlite:////data/fernprint.db
+      ARTIFACT_DIR: /data/artifacts
+      FERNPRINT_VIRTUAL_DIR: /data/artifacts/virtual-print
+      TEMPLATES_DIR: /app/templates
+      HOST: 0.0.0.0
+      PORT: "8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped

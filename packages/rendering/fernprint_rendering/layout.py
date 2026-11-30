@@ -1,0 +1,116 @@
+from __future__ import annotations
+
+from typing import Any
+
+from fernprint_templates.schema import (
+    GroupElement,
+    LayoutElement,
+    QrElement,
+    RuleElement,
+    TemplateDefinition,
+    TextElement,
+)
+from fernprint_rendering.media import MediaProfile, mm_to_dots
+
+
+def resolve_layout_height_mm(template: TemplateDefinition) -> float:
+    return template.media.default_height_mm
+
+
+def flatten_elements(
+    elements: list[LayoutElement],
+    data: dict[str, Any],
+) -> list[LayoutElement]:
+    out: list[LayoutElement] = []
+    for el in elements:
+        if isinstance(el, GroupElement):
+            if el.if_field is not None and not data.get(el.if_field):
+                continue
+            out.extend(flatten_elements(el.children, data))
+        else:
+            out.append(el)
+    return out
+
+
+def element_to_svg_fragments(
+    el: LayoutElement,
+    data: dict[str, Any],
+    profile: MediaProfile,
+) -> list[str]:
+    dpi = profile.dpi
+
+    def box_attrs(box) -> tuple[int, int, int, int]:
+        x = mm_to_dots(box.x, dpi)
+        y = mm_to_dots(box.y, dpi)
+        w = mm_to_dots(box.width, dpi)
+        h = mm_to_dots(box.height, dpi)
+        return x, y, w, h
+
+    if isinstance(el, TextElement):
+        text = str(data.get(el.field, ""))
+        x, y, w, h = box_attrs(el.box)
+        size_px = max(6, mm_to_dots(el.size_mm, dpi))
+        anchor = {"left": "start", "center": "middle", "right": "end"}[el.align]
+        tx = x if el.align == "left" else x + w // 2 if el.align == "center" else x + w
+        weight = "bold" if el.weight == "bold" else "normal"
+        family = "DejaVu Sans Mono" if el.font == "mono" else "DejaVu Sans"
+        if el.overflow == "shrink" and len(text) > 24:
+            size_px = max(6, int(size_px * 0.75))
+        return [
+            f'<text x="{tx}" y="{y + size_px}" font-family="{family}" '
+            f'font-size="{size_px}" font-weight="{weight}" text-anchor="{anchor}" '
+            f'fill="black">{_xml_escape(text)}</text>'
+        ]
+
+    if isinstance(el, RuleElement):
+        x, y, w, h = box_attrs(el.box)
+        th = max(1, mm_to_dots(el.thickness_mm, dpi))
+        if el.orientation == "horizontal":
+            return [f'<rect x="{x}" y="{y}" width="{w}" height="{th}" fill="black"/>']
+        return [f'<rect x="{x}" y="{y}" width="{th}" height="{h}" fill="black"/>']
+
+    if isinstance(el, QrElement):
+        from fernprint_rendering.qr_svg import qr_as_svg_group
+
+        payload = str(data.get(el.field, ""))
+        if not payload:
+            return []
+        x, y, w, h = box_attrs(el.box)
+        return qr_as_svg_group(payload, x, y, w, h, el.ec_level)
+
+    return []
+
+
+def _xml_escape(text: str) -> str:
+    return (
+        text.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+    )
+
+
+def build_svg(
+    template: TemplateDefinition,
+    data: dict[str, Any],
+    profile: MediaProfile,
+) -> str:
+    width_dots = profile.printable_width_dots
+    height_mm = resolve_layout_height_mm(template)
+    height_dots = mm_to_dots(height_mm, profile.dpi)
+    width_mm = profile.printable_width_mm
+    height_mm_svg = height_mm
+
+    frags: list[str] = []
+    for el in flatten_elements(template.layout, data):
+        frags.extend(element_to_svg_fragments(el, data, profile))
+
+    body = "\n    ".join(frags)
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="{width_mm}mm" height="{height_mm_svg}mm"
+     viewBox="0 0 {width_dots} {height_dots}">
+  <rect width="100%" height="100%" fill="white"/>
+    {body}
+</svg>
+"""

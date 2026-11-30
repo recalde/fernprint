@@ -1,0 +1,1 @@
+"""M2 edge worker skeleton — poll/claim/print on a Bluetooth host."""

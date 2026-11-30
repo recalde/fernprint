@@ -1,0 +1,10 @@
+{
+  "hostname": "host-01",
+  "asset_id": "HL-COMPUTE-01",
+  "manufacturer": "Minisforum / UM690",
+  "model": "Ryzen 9 6900HX platform",
+  "cpu": "AMD Ryzen 9 6900HX (16 threads)",
+  "ram": "~60 GiB",
+  "os_role": "Proxmox VE — primary compute",
+  "location": "Server room"
+}

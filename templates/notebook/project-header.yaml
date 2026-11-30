@@ -1,0 +1,102 @@
+id: notebook.project-header
+schema_version: 1
+template_version: "1.0.0"
+name: Project Header
+description: Compact notebook tab label with title, code, status, and optional QR.
+category: notebook
+tags:
+  - notebook
+  - project
+media:
+  supported_widths_mm: [80]
+  default_height_mm: 40
+  min_height_mm: 30
+  max_height_mm: 60
+fields:
+  - key: title
+    type: text
+    label: Title
+    required: true
+    validation:
+      max_length: 48
+  - key: project_code
+    type: text
+    label: Project Code
+    required: true
+  - key: status
+    type: enum
+    label: Status
+    required: true
+    options:
+      - Active
+      - Paused
+      - Done
+  - key: date
+    type: date
+    label: Date
+    required: true
+  - key: show_qr
+    type: bool
+    label: Show QR
+    required: false
+    default: false
+  - key: qr_payload
+    type: qr
+    label: QR Content
+    required: false
+    show_when:
+      show_qr: true
+styles:
+  - industrial
+  - minimal
+sample_data:
+  title: FernPrint MVP
+  project_code: FP-001
+  status: Active
+  date: "2026-11-29"
+  show_qr: true
+  qr_payload: "fernprint://notebook/project-header/FP-001"
+layout:
+  - type: text
+    field: title
+    box: { x: 4, y: 4, width: 72, height: 10 }
+    font: sans
+    size_mm: 6
+    weight: bold
+    align: left
+    overflow: shrink
+  - type: rule
+    orientation: horizontal
+    thickness_mm: 0.4
+    box: { x: 4, y: 14, width: 72, height: 0.4 }
+  - type: text
+    field: project_code
+    box: { x: 4, y: 16, width: 40, height: 6 }
+    font: mono
+    size_mm: 4
+    weight: normal
+    align: left
+    overflow: truncate
+  - type: text
+    field: status
+    box: { x: 46, y: 16, width: 30, height: 6 }
+    font: sans
+    size_mm: 4
+    weight: bold
+    align: right
+    overflow: truncate
+  - type: text
+    field: date
+    box: { x: 4, y: 24, width: 40, height: 6 }
+    font: mono
+    size_mm: 3.5
+    weight: normal
+    align: left
+    overflow: truncate
+  - type: group
+    if_field: show_qr
+    children:
+      - type: qr
+        field: qr_payload
+        box: { x: 58, y: 22, width: 16, height: 16 }
+        ec_level: M

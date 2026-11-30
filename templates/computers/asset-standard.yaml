@@ -1,0 +1,128 @@
+id: computers.asset-standard
+schema_version: 1
+template_version: "1.0.0"
+name: Computer Asset Label
+description: Standard homelab compute asset sticker with hostname and hardware summary.
+category: computers
+tags:
+  - homelab
+  - asset
+media:
+  supported_widths_mm: [80]
+  default_height_mm: 50
+  min_height_mm: 40
+  max_height_mm: 80
+fields:
+  - key: hostname
+    type: text
+    label: Hostname
+    required: true
+  - key: asset_id
+    type: text
+    label: Asset ID
+    required: true
+  - key: manufacturer
+    type: text
+    label: Manufacturer
+    required: true
+  - key: model
+    type: text
+    label: Model
+    required: true
+  - key: cpu
+    type: text
+    label: CPU
+    required: true
+  - key: ram
+    type: text
+    label: RAM
+    required: true
+  - key: os_role
+    type: text
+    label: OS / Role
+    required: true
+  - key: location
+    type: text
+    label: Location
+    required: true
+styles:
+  - technical
+  - industrial
+sample_data:
+  hostname: host-01
+  asset_id: HL-COMPUTE-01
+  manufacturer: Minisforum / UM690
+  model: Ryzen 9 6900HX platform
+  cpu: AMD Ryzen 9 6900HX (16 threads)
+  ram: ~60 GiB
+  os_role: Proxmox VE — primary compute
+  location: Server room
+layout:
+  - type: text
+    field: hostname
+    box: { x: 4, y: 3, width: 72, height: 9 }
+    font: sans
+    size_mm: 7
+    weight: bold
+    align: left
+    overflow: shrink
+  - type: rule
+    orientation: horizontal
+    thickness_mm: 0.5
+    box: { x: 4, y: 12, width: 72, height: 0.5 }
+  - type: text
+    field: asset_id
+    box: { x: 4, y: 14, width: 72, height: 5 }
+    font: mono
+    size_mm: 3.5
+    weight: normal
+    align: left
+    overflow: truncate
+  - type: text
+    field: manufacturer
+    box: { x: 4, y: 20, width: 72, height: 5 }
+    font: sans
+    size_mm: 3.5
+    weight: normal
+    align: left
+    overflow: truncate
+  - type: text
+    field: model
+    box: { x: 4, y: 26, width: 72, height: 5 }
+    font: sans
+    size_mm: 3.5
+    weight: normal
+    align: left
+    overflow: truncate
+  - type: text
+    field: cpu
+    box: { x: 4, y: 32, width: 72, height: 5 }
+    font: mono
+    size_mm: 3
+    weight: normal
+    align: left
+    overflow: wrap
+  - type: text
+    field: ram
+    box: { x: 4, y: 38, width: 36, height: 5 }
+    font: mono
+    size_mm: 3
+    weight: normal
+    align: left
+    overflow: truncate
+  - type: text
+    field: os_role
+    box: { x: 40, y: 38, width: 36, height: 5 }
+    font: sans
+    size_mm: 3
+    weight: normal
+    align: right
+    overflow: truncate
+  - type: text
+    field: location
+    box: { x: 4, y: 44, width: 72, height: 5 }
+    font: sans
+    size_mm: 3
+    weight: normal
+    align: left
+    overflow: truncate

@@ -1,0 +1,10 @@
+{
+  "hostname": "host-03",
+  "asset_id": "HL-COMPUTE-03",
+  "manufacturer": "Protectli",
+  "model": "FW4B",
+  "cpu": "Intel Celeron J3160 (4 cores)",
+  "ram": "~8 GiB",
+  "os_role": "Proxmox VE — quorum voter",
+  "location": "Server room"
+}

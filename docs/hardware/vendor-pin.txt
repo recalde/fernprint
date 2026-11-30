@@ -1,0 +1,3 @@
+# ThermalPrinterX3 — pin before M2 import
+# upstream: https://github.com/Nr44suessauer/ThermalPrinterX3
+# sha: TBD
