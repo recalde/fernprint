@@ -2,9 +2,9 @@
 # Edit that registry and regenerate with knowledge/electrical/generate.py.
 id: panel.house-ep-00
 schema_version: 1
-template_version: 1.4.0
+template_version: 1.6.0
 name: EP-00 / West Primary Panel
-description: Compact two-column circuit directory with panel brand and equipment details. Odd positions
+description: 42-space circuit directory with breaker type and equipment identification. Odd positions
   left, even right; shared boxes identify two-pole breakers.
 category: panel
 tags:
@@ -13,9 +13,9 @@ tags:
 media:
   supported_widths_mm:
   - 80
-  default_height_mm: 67.2
-  min_height_mm: 67.2
-  max_height_mm: 67.2
+  default_height_mm: 145.4
+  min_height_mm: 145.4
+  max_height_mm: 145.4
 fields:
 - key: panel_id
   type: text
@@ -36,7 +36,7 @@ fields:
 - key: circuit_1_label_1
   type: text
   label: Circuit 1 label 1
-  default: Panel outlet
+  default: Panel receptacle
 - key: circuit_2_4_position_2
   type: text
   label: Circuit 2 4 position 2
@@ -52,7 +52,7 @@ fields:
 - key: circuit_2_4_label_1
   type: text
   label: Circuit 2 4 label 1
-  default: Generator (unused)
+  default: Generator - unused
 - key: circuit_6_8_position_6
   type: text
   label: Circuit 6 8 position 6
@@ -116,14 +116,18 @@ fields:
 - key: equipment_brand
   type: text
   label: Equipment brand
-  default: Square D / QO
+  default: Square D
 - key: equipment_detail_1
   type: text
   label: Equipment detail 1
-  default: 'Cover: QOC42UF / Series S01'
+  default: 'Breaker type: QO'
 - key: equipment_detail_2
   type: text
   label: Equipment detail 2
+  default: 'Cover: QOC42UF / Series S01'
+- key: equipment_detail_3
+  type: text
+  label: Equipment detail 3
   default: 'Main disconnect: 200A'
 styles:
 - technical
@@ -132,11 +136,11 @@ sample_data:
   panel_name: West Primary Panel
   circuit_1_position_1: '1'
   circuit_1_rating: 20A
-  circuit_1_label_1: Panel outlet
+  circuit_1_label_1: Panel receptacle
   circuit_2_4_position_2: '2'
   circuit_2_4_position_4: '4'
   circuit_2_4_rating: 30A
-  circuit_2_4_label_1: Generator (unused)
+  circuit_2_4_label_1: Generator - unused
   circuit_6_8_position_6: '6'
   circuit_6_8_position_8: '8'
   circuit_6_8_rating: 90A
@@ -152,9 +156,10 @@ sample_data:
   circuit_14_16_rating: 90A
   circuit_14_16_label_1: EP-03 Third Floor
   circuit_14_16_label_2: Subpanel
-  equipment_brand: Square D / QO
-  equipment_detail_1: 'Cover: QOC42UF / Series S01'
-  equipment_detail_2: 'Main disconnect: 200A'
+  equipment_brand: Square D
+  equipment_detail_1: 'Breaker type: QO'
+  equipment_detail_2: 'Cover: QOC42UF / Series S01'
+  equipment_detail_3: 'Main disconnect: 200A'
 layout:
 - type: text
   field: panel_id
@@ -564,11 +569,375 @@ layout:
     y: 54.7
     width: 25.4
     height: 0.18
+- type: rect
+  box:
+    x: 3
+    y: 55.4
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 9
+    y: 60.5
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 55.4
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 60.5
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 3
+    y: 61.2
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 9
+    y: 66.3
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 61.2
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 66.3
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 3
+    y: 67.0
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 9
+    y: 72.1
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 67.0
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 72.1
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 3
+    y: 72.8
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 9
+    y: 77.9
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 72.8
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 77.9
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 3
+    y: 78.6
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 9
+    y: 83.7
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 78.6
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 83.7
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 3
+    y: 84.4
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 9
+    y: 89.5
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 84.4
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 89.5
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 3
+    y: 90.2
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 9
+    y: 95.3
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 90.2
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 95.3
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 3
+    y: 96.0
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 9
+    y: 101.1
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 96.0
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 101.1
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 3
+    y: 101.8
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 9
+    y: 106.9
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 101.8
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 106.9
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 3
+    y: 107.6
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 9
+    y: 112.7
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 107.6
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 112.7
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 3
+    y: 113.4
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 9
+    y: 118.5
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 113.4
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 118.5
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 3
+    y: 119.2
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 9
+    y: 124.3
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 119.2
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 124.3
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 3
+    y: 125.0
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 9
+    y: 130.1
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 125.0
+    width: 32.5
+    height: 5.8
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 130.1
+    width: 25.4
+    height: 0.18
 - type: text
   field: equipment_brand
   box:
     x: 3
-    y: 57.4
+    y: 132.8
     width: 67
     height: 2.7
   size_mm: 2.2
@@ -578,7 +947,7 @@ layout:
   field: equipment_detail_1
   box:
     x: 3
-    y: 60.6
+    y: 136.0
     width: 67
     height: 2.5
   size_mm: 2
@@ -588,7 +957,17 @@ layout:
   field: equipment_detail_2
   box:
     x: 3
-    y: 63.4
+    y: 138.8
+    width: 67
+    height: 2.5
+  size_mm: 2
+  weight: normal
+  overflow: shrink
+- type: text
+  field: equipment_detail_3
+  box:
+    x: 3
+    y: 141.6
     width: 67
     height: 2.5
   size_mm: 2

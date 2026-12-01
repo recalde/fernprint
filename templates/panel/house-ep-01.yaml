@@ -2,9 +2,9 @@
 # Edit that registry and regenerate with knowledge/electrical/generate.py.
 id: panel.house-ep-01
 schema_version: 1
-template_version: 1.4.0
+template_version: 1.6.0
 name: EP-01 / Southeast Subpanel
-description: Compact two-column circuit directory with panel brand and equipment details. Odd positions
+description: 12-space circuit directory with breaker type and equipment identification. Odd positions
   left, even right; shared boxes identify two-pole breakers.
 category: panel
 tags:
@@ -13,9 +13,9 @@ tags:
 media:
   supported_widths_mm:
   - 80
-  default_height_mm: 46.8
-  min_height_mm: 46.8
-  max_height_mm: 46.8
+  default_height_mm: 64.0
+  min_height_mm: 64.0
+  max_height_mm: 64.0
 fields:
 - key: panel_id
   type: text
@@ -49,6 +49,10 @@ fields:
   type: text
   label: Circuit 2 label 1
   default: Washer / dryer
+- key: circuit_2_label_2
+  type: text
+  label: Circuit 2 label 2
+  default: receptacle
 - key: circuit_3_position_3
   type: text
   label: Circuit 3 position 3
@@ -72,7 +76,11 @@ fields:
 - key: circuit_4_label_1
   type: text
   label: Circuit 4 label 1
-  default: Counter outlets
+  default: Kitchen counter
+- key: circuit_4_label_2
+  type: text
+  label: Circuit 4 label 2
+  default: receptacles
 - key: circuit_5_7_position_5
   type: text
   label: Circuit 5 7 position 5
@@ -84,7 +92,7 @@ fields:
 - key: circuit_5_7_label_1
   type: text
   label: Circuit 5 7 label 1
-  default: 40A - Unconfirmed
+  default: 40A -
 - key: circuit_6_position_6
   type: text
   label: Circuit 6 position 6
@@ -96,7 +104,7 @@ fields:
 - key: circuit_6_label_1
   type: text
   label: Circuit 6 label 1
-  default: Freezer / outside
+  default: Freezer / exterior
 - key: circuit_6_label_2
   type: text
   label: Circuit 6 label 2
@@ -104,10 +112,14 @@ fields:
 - key: equipment_brand
   type: text
   label: Equipment brand
-  default: Square D / HOM
+  default: Square D
 - key: equipment_detail_1
   type: text
   label: Equipment detail 1
+  default: 'Breaker type: HOM'
+- key: equipment_detail_2
+  type: text
+  label: Equipment detail 2
   default: 'Cover: HOMC12UC / Series S01'
 styles:
 - technical
@@ -120,21 +132,24 @@ sample_data:
   circuit_2_position_2: '2'
   circuit_2_rating: 20A
   circuit_2_label_1: Washer / dryer
+  circuit_2_label_2: receptacle
   circuit_3_position_3: '3'
   circuit_3_rating: 20A
   circuit_3_label_1: Microwave
   circuit_4_position_4: '4'
   circuit_4_rating: 20A
-  circuit_4_label_1: Counter outlets
+  circuit_4_label_1: Kitchen counter
+  circuit_4_label_2: receptacles
   circuit_5_7_position_5: '5'
   circuit_5_7_position_7: '7'
-  circuit_5_7_label_1: 40A - Unconfirmed
+  circuit_5_7_label_1: 40A -
   circuit_6_position_6: '6'
   circuit_6_rating: 15A
-  circuit_6_label_1: Freezer / outside
+  circuit_6_label_1: Freezer / exterior
   circuit_6_label_2: GFCI
-  equipment_brand: Square D / HOM
-  equipment_detail_1: 'Cover: HOMC12UC / Series S01'
+  equipment_brand: Square D
+  equipment_detail_1: 'Breaker type: HOM'
+  equipment_detail_2: 'Cover: HOMC12UC / Series S01'
 layout:
 - type: text
   field: panel_id
@@ -230,7 +245,17 @@ layout:
   field: circuit_2_label_1
   box:
     x: 38.6
-    y: 10.82
+    y: 9.5
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
+  weight: normal
+  overflow: shrink
+- type: text
+  field: circuit_2_label_2
+  box:
+    x: 38.6
+    y: 12.15
     width: 25.4
     height: 2.85
   size_mm: 2.35
@@ -318,7 +343,17 @@ layout:
   field: circuit_4_label_1
   box:
     x: 38.6
-    y: 18.02
+    y: 16.7
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
+  weight: normal
+  overflow: shrink
+- type: text
+  field: circuit_4_label_2
+  box:
+    x: 38.6
+    y: 19.35
     width: 25.4
     height: 2.85
   size_mm: 2.35
@@ -444,11 +479,67 @@ layout:
     y: 37.1
     width: 25.4
     height: 0.18
+- type: rect
+  box:
+    x: 3
+    y: 37.8
+    width: 32.5
+    height: 7.2
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 9
+    y: 44.3
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 37.8
+    width: 32.5
+    height: 7.2
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 44.3
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 3
+    y: 45.0
+    width: 32.5
+    height: 7.2
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 9
+    y: 51.5
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 45.0
+    width: 32.5
+    height: 7.2
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 51.5
+    width: 25.4
+    height: 0.18
 - type: text
   field: equipment_brand
   box:
     x: 3
-    y: 39.8
+    y: 54.2
     width: 67
     height: 2.7
   size_mm: 2.2
@@ -458,7 +549,17 @@ layout:
   field: equipment_detail_1
   box:
     x: 3
-    y: 43.0
+    y: 57.4
+    width: 67
+    height: 2.5
+  size_mm: 2
+  weight: normal
+  overflow: shrink
+- type: text
+  field: equipment_detail_2
+  box:
+    x: 3
+    y: 60.2
     width: 67
     height: 2.5
   size_mm: 2

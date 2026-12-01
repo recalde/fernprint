@@ -2,9 +2,9 @@
 # Edit that registry and regenerate with knowledge/electrical/generate.py.
 id: panel.house-ep-02
 schema_version: 1
-template_version: 1.5.0
+template_version: 1.6.0
 name: EP-02 / East Subpanel
-description: Compact two-column circuit directory with panel brand and equipment details. Odd positions
+description: 24-space circuit directory with breaker type and equipment identification. Odd positions
   left, even right; shared boxes identify two-pole breakers.
 category: panel
 tags:
@@ -13,9 +13,9 @@ tags:
 media:
   supported_widths_mm:
   - 80
-  default_height_mm: 107.2
-  min_height_mm: 107.2
-  max_height_mm: 107.2
+  default_height_mm: 110.0
+  min_height_mm: 110.0
+  max_height_mm: 110.0
 fields:
 - key: panel_id
   type: text
@@ -41,22 +41,6 @@ fields:
   type: text
   label: Circuit 1 3 label 1
   default: Local disconnect
-- key: circuit_2_position_2
-  type: text
-  label: Circuit 2 position 2
-  default: '2'
-- key: circuit_2_label_1
-  type: text
-  label: Circuit 2 label 1
-  default: Closed
-- key: circuit_4_position_4
-  type: text
-  label: Circuit 4 position 4
-  default: '4'
-- key: circuit_4_label_1
-  type: text
-  label: Circuit 4 label 1
-  default: Closed
 - key: circuit_5_position_5
   type: text
   label: Circuit 5 position 5
@@ -68,7 +52,11 @@ fields:
 - key: circuit_5_label_1
   type: text
   label: Circuit 5 label 1
-  default: Basement / up hall
+  default: Basement / upper
+- key: circuit_5_label_2
+  type: text
+  label: Circuit 5 label 2
+  default: hall
 - key: circuit_6_position_6
   type: text
   label: Circuit 6 position 6
@@ -81,10 +69,10 @@ fields:
   type: text
   label: Circuit 7 position 7
   default: '7'
-- key: circuit_7_rating
+- key: circuit_7_label_1
   type: text
-  label: Circuit 7 rating
-  default: 20A
+  label: Circuit 7 label 1
+  default: 20A -
 - key: circuit_8_position_8
   type: text
   label: Circuit 8 position 8
@@ -92,7 +80,7 @@ fields:
 - key: circuit_8_label_1
   type: text
   label: Circuit 8 label 1
-  default: 20A - Unconfirmed
+  default: 20A -
 - key: circuit_9_position_9
   type: text
   label: Circuit 9 position 9
@@ -100,7 +88,7 @@ fields:
 - key: circuit_9_label_1
   type: text
   label: Circuit 9 label 1
-  default: Hall (stairs) /
+  default: Hall / stairs /
 - key: circuit_9_label_2
   type: text
   label: Circuit 9 label 2
@@ -112,7 +100,7 @@ fields:
 - key: circuit_10_label_1
   type: text
   label: Circuit 10 label 1
-  default: 15A - Unconfirmed
+  default: 15A -
 - key: circuit_11_13_position_11
   type: text
   label: Circuit 11 13 position 11
@@ -124,7 +112,7 @@ fields:
 - key: circuit_11_13_label_1
   type: text
   label: Circuit 11 13 label 1
-  default: 50A - Unconfirmed
+  default: 50A -
 - key: circuit_12_position_12
   type: text
   label: Circuit 12 position 12
@@ -156,7 +144,7 @@ fields:
 - key: circuit_15_label_1
   type: text
   label: Circuit 15 label 1
-  default: 15A - Unconfirmed
+  default: 15A -
 - key: circuit_17_19_position_17
   type: text
   label: Circuit 17 19 position 17
@@ -168,7 +156,7 @@ fields:
 - key: circuit_17_19_label_1
   type: text
   label: Circuit 17 19 label 1
-  default: AC
+  default: Air conditioning
 - key: circuit_18_position_18
   type: text
   label: Circuit 18 position 18
@@ -176,7 +164,7 @@ fields:
 - key: circuit_18_label_1
   type: text
   label: Circuit 18 label 1
-  default: Unconfirmed
+  default: '-'
 - key: circuit_20_position_20
   type: text
   label: Circuit 20 position 20
@@ -184,7 +172,7 @@ fields:
 - key: circuit_20_label_1
   type: text
   label: Circuit 20 label 1
-  default: Unconfirmed
+  default: '-'
 - key: circuit_21_position_21
   type: text
   label: Circuit 21 position 21
@@ -192,7 +180,7 @@ fields:
 - key: circuit_21_label_1
   type: text
   label: Circuit 21 label 1
-  default: Unconfirmed
+  default: '-'
 - key: circuit_22_24_position_22
   type: text
   label: Circuit 22 24 position 22
@@ -204,7 +192,7 @@ fields:
 - key: circuit_22_24_label_1
   type: text
   label: Circuit 22 24 label 1
-  default: Unconfirmed
+  default: '-'
 - key: circuit_23_position_23
   type: text
   label: Circuit 23 position 23
@@ -212,14 +200,18 @@ fields:
 - key: circuit_23_label_1
   type: text
   label: Circuit 23 label 1
-  default: Unconfirmed
+  default: '-'
 - key: equipment_brand
   type: text
   label: Equipment brand
-  default: Cutler-Hammer / CH
+  default: Cutler-Hammer
 - key: equipment_detail_1
   type: text
   label: Equipment detail 1
+  default: 'Breaker type: CH'
+- key: equipment_detail_2
+  type: text
+  label: Equipment detail 2
   default: 'Local disconnect: 100A'
 - key: panel_note_1
   type: text
@@ -234,27 +226,24 @@ sample_data:
   circuit_1_3_position_3: '3'
   circuit_1_3_rating: 100A
   circuit_1_3_label_1: Local disconnect
-  circuit_2_position_2: '2'
-  circuit_2_label_1: Closed
-  circuit_4_position_4: '4'
-  circuit_4_label_1: Closed
   circuit_5_position_5: '5'
   circuit_5_rating: 20A
-  circuit_5_label_1: Basement / up hall
+  circuit_5_label_1: Basement / upper
+  circuit_5_label_2: hall
   circuit_6_position_6: '6'
   circuit_6_label_1: Basement
   circuit_7_position_7: '7'
-  circuit_7_rating: 20A
+  circuit_7_label_1: 20A -
   circuit_8_position_8: '8'
-  circuit_8_label_1: 20A - Unconfirmed
+  circuit_8_label_1: 20A -
   circuit_9_position_9: '9'
-  circuit_9_label_1: Hall (stairs) /
+  circuit_9_label_1: Hall / stairs /
   circuit_9_label_2: living room
   circuit_10_position_10: '10'
-  circuit_10_label_1: 15A - Unconfirmed
+  circuit_10_label_1: 15A -
   circuit_11_13_position_11: '11'
   circuit_11_13_position_13: '13'
-  circuit_11_13_label_1: 50A - Unconfirmed
+  circuit_11_13_label_1: 50A -
   circuit_12_position_12: '12'
   circuit_12_rating: 15A
   circuit_12_label_1: Bathroom floor
@@ -262,23 +251,24 @@ sample_data:
   circuit_14_16_position_16: '16'
   circuit_14_16_label_1: Air conditioner
   circuit_15_position_15: '15'
-  circuit_15_label_1: 15A - Unconfirmed
+  circuit_15_label_1: 15A -
   circuit_17_19_position_17: '17'
   circuit_17_19_position_19: '19'
-  circuit_17_19_label_1: AC
+  circuit_17_19_label_1: Air conditioning
   circuit_18_position_18: '18'
-  circuit_18_label_1: Unconfirmed
+  circuit_18_label_1: '-'
   circuit_20_position_20: '20'
-  circuit_20_label_1: Unconfirmed
+  circuit_20_label_1: '-'
   circuit_21_position_21: '21'
-  circuit_21_label_1: Unconfirmed
+  circuit_21_label_1: '-'
   circuit_22_24_position_22: '22'
   circuit_22_24_position_24: '24'
-  circuit_22_24_label_1: Unconfirmed
+  circuit_22_24_label_1: '-'
   circuit_23_position_23: '23'
-  circuit_23_label_1: Unconfirmed
-  equipment_brand: Cutler-Hammer / CH
-  equipment_detail_1: 'Local disconnect: 100A'
+  circuit_23_label_1: '-'
+  equipment_brand: Cutler-Hammer
+  equipment_detail_1: 'Breaker type: CH'
+  equipment_detail_2: 'Local disconnect: 100A'
   panel_note_1: Trace remaining circuits using the photo directory.
 layout:
 - type: text
@@ -361,26 +351,6 @@ layout:
     y: 9.0
     width: 32.5
     height: 7.2
-- type: text
-  field: circuit_2_position_2
-  box:
-    x: 64.7
-    y: 9.45
-    width: 4.6
-    height: 3.1
-  size_mm: 2.6
-  weight: bold
-  overflow: shrink
-- type: text
-  field: circuit_2_label_1
-  box:
-    x: 38.6
-    y: 10.95
-    width: 25.4
-    height: 2.6
-  size_mm: 2.1
-  weight: normal
-  overflow: shrink
 - type: rule
   thickness_mm: 0.18
   dotted: true
@@ -395,26 +365,6 @@ layout:
     y: 16.2
     width: 32.5
     height: 7.2
-- type: text
-  field: circuit_4_position_4
-  box:
-    x: 64.7
-    y: 16.65
-    width: 4.6
-    height: 3.1
-  size_mm: 2.6
-  weight: bold
-  overflow: shrink
-- type: text
-  field: circuit_4_label_1
-  box:
-    x: 38.6
-    y: 18.15
-    width: 25.4
-    height: 2.6
-  size_mm: 2.1
-  weight: normal
-  overflow: shrink
 - type: rule
   thickness_mm: 0.18
   dotted: true
@@ -453,7 +403,17 @@ layout:
   field: circuit_5_label_1
   box:
     x: 9
-    y: 25.22
+    y: 23.9
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
+  weight: normal
+  overflow: shrink
+- type: text
+  field: circuit_5_label_2
+  box:
+    x: 9
+    y: 26.55
     width: 25.4
     height: 2.85
   size_mm: 2.35
@@ -518,13 +478,13 @@ layout:
   weight: bold
   overflow: shrink
 - type: text
-  field: circuit_7_rating
+  field: circuit_7_label_1
   box:
-    x: 3.6
-    y: 34.4
-    width: 4.6
-    height: 2.15
-  size_mm: 1.65
+    x: 9
+    y: 32.43
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
@@ -1058,10 +1018,20 @@ layout:
   weight: normal
   overflow: shrink
 - type: text
-  field: panel_note_1
+  field: equipment_detail_2
   box:
     x: 3
     y: 103.4
+    width: 67
+    height: 2.5
+  size_mm: 2
+  weight: normal
+  overflow: shrink
+- type: text
+  field: panel_note_1
+  box:
+    x: 3
+    y: 106.2
     width: 67
     height: 2.5
   size_mm: 2
