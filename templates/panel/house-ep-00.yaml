@@ -2,21 +2,20 @@
 # Edit that registry and regenerate with knowledge/electrical/generate.py.
 id: panel.house-ep-00
 schema_version: 1
-template_version: 1.2.0
+template_version: 1.3.0
 name: EP-00 / West Primary Panel
-description: Compact two-column panel label. Odd positions left, even right; shared boxes identify two-pole
-  breakers. Draft / verify circuits.
+description: Compact two-column circuit directory with panel brand and equipment details. Odd positions
+  left, even right; shared boxes identify two-pole breakers.
 category: panel
 tags:
 - electrical
 - house
-- draft
 media:
   supported_widths_mm:
   - 80
-  default_height_mm: 76.4
-  min_height_mm: 76.4
-  max_height_mm: 76.4
+  default_height_mm: 67.2
+  min_height_mm: 67.2
+  max_height_mm: 67.2
 fields:
 - key: panel_id
   type: text
@@ -26,10 +25,6 @@ fields:
   type: text
   label: Panel name
   default: West Primary Panel
-- key: status
-  type: text
-  label: Status
-  default: DRAFT / NOT TRACED / 2026-12-01
 - key: circuit_1_position_1
   type: text
   label: Circuit 1 position 1
@@ -106,32 +101,23 @@ fields:
   type: text
   label: Circuit 14 16 label 1
   default: EP-03 / 3rd floor
-- key: note_1
+- key: equipment_brand
   type: text
-  label: Note 1
-  default: 'Separate main handle: 200A.'
-- key: note_2
+  label: Equipment brand
+  default: Square D / QO
+- key: equipment_detail_1
   type: text
-  label: Note 2
-  default: 'Direct feeds: EP-01 / EP-02 / EP-03.'
-- key: note_3
+  label: Equipment detail 1
+  default: 'Cover: QOC42UF / Series S01'
+- key: equipment_detail_2
   type: text
-  label: Note 3
-  default: Generator unused / not connected.
-- key: note_4
-  type: text
-  label: Note 4
-  default: Shared box = 2-pole.
-- key: note_5
-  type: text
-  label: Note 5
-  default: Not proof a circuit is de-energized.
+  label: Equipment detail 2
+  default: 'Main disconnect: 200A'
 styles:
 - technical
 sample_data:
   panel_id: EP-00
   panel_name: West Primary Panel
-  status: DRAFT / NOT TRACED / 2026-12-01
   circuit_1_position_1: '1'
   circuit_1_rating: 20A
   circuit_1_label_1: Panel outlet
@@ -151,11 +137,9 @@ sample_data:
   circuit_14_16_position_16: '16'
   circuit_14_16_rating: 90A
   circuit_14_16_label_1: EP-03 / 3rd floor
-  note_1: 'Separate main handle: 200A.'
-  note_2: 'Direct feeds: EP-01 / EP-02 / EP-03.'
-  note_3: Generator unused / not connected.
-  note_4: Shared box = 2-pole.
-  note_5: Not proof a circuit is de-energized.
+  equipment_brand: Square D / QO
+  equipment_detail_1: 'Cover: QOC42UF / Series S01'
+  equipment_detail_2: 'Main disconnect: 200A'
 layout:
 - type: text
   field: panel_id
@@ -177,27 +161,17 @@ layout:
   size_mm: 3.1
   weight: bold
   overflow: shrink
-- type: text
-  field: status
-  box:
-    x: 3
-    y: 8
-    width: 67
-    height: 2.7
-  size_mm: 2.2
-  weight: normal
-  overflow: shrink
 - type: rect
   box:
     x: 3
-    y: 13.0
+    y: 9.0
     width: 32.5
     height: 5.8
 - type: text
   field: circuit_1_position_1
   box:
     x: 3.6
-    y: 13.45
+    y: 9.45
     width: 4.6
     height: 3.1
   size_mm: 2.6
@@ -207,7 +181,7 @@ layout:
   field: circuit_1_rating
   box:
     x: 3.6
-    y: 16.8
+    y: 12.8
     width: 4.6
     height: 2.15
   size_mm: 1.65
@@ -217,7 +191,7 @@ layout:
   field: circuit_1_label_1
   box:
     x: 9
-    y: 14.12
+    y: 10.12
     width: 25.4
     height: 2.85
   size_mm: 2.35
@@ -228,20 +202,20 @@ layout:
   dotted: true
   box:
     x: 9
-    y: 18.1
+    y: 14.1
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 37.5
-    y: 13.0
+    y: 9.0
     width: 32.5
     height: 11.6
 - type: text
   field: circuit_2_4_position_2
   box:
     x: 64.7
-    y: 13.45
+    y: 9.45
     width: 4.6
     height: 3.1
   size_mm: 2.6
@@ -251,7 +225,7 @@ layout:
   field: circuit_2_4_position_4
   box:
     x: 64.7
-    y: 19.25
+    y: 15.25
     width: 4.6
     height: 3.1
   size_mm: 2.6
@@ -261,7 +235,7 @@ layout:
   field: circuit_2_4_rating
   box:
     x: 64.7
-    y: 16.8
+    y: 12.8
     width: 4.6
     height: 2.15
   size_mm: 1.65
@@ -271,7 +245,7 @@ layout:
   field: circuit_2_4_label_1
   box:
     x: 38.6
-    y: 17.02
+    y: 13.03
     width: 25.4
     height: 2.85
   size_mm: 2.35
@@ -282,13 +256,13 @@ layout:
   dotted: true
   box:
     x: 38.6
-    y: 23.9
+    y: 19.9
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 3
-    y: 18.8
+    y: 14.8
     width: 32.5
     height: 5.8
 - type: rule
@@ -296,13 +270,13 @@ layout:
   dotted: true
   box:
     x: 9
-    y: 23.9
+    y: 19.9
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 3
-    y: 24.6
+    y: 20.6
     width: 32.5
     height: 5.8
 - type: rule
@@ -310,20 +284,20 @@ layout:
   dotted: true
   box:
     x: 9
-    y: 29.7
+    y: 25.7
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 37.5
-    y: 24.6
+    y: 20.6
     width: 32.5
     height: 11.6
 - type: text
   field: circuit_6_8_position_6
   box:
     x: 64.7
-    y: 25.05
+    y: 21.05
     width: 4.6
     height: 3.1
   size_mm: 2.6
@@ -333,7 +307,7 @@ layout:
   field: circuit_6_8_position_8
   box:
     x: 64.7
-    y: 30.85
+    y: 26.85
     width: 4.6
     height: 3.1
   size_mm: 2.6
@@ -343,7 +317,7 @@ layout:
   field: circuit_6_8_rating
   box:
     x: 64.7
-    y: 28.4
+    y: 24.4
     width: 4.6
     height: 2.15
   size_mm: 1.65
@@ -353,7 +327,7 @@ layout:
   field: circuit_6_8_label_1
   box:
     x: 38.6
-    y: 28.62
+    y: 24.62
     width: 25.4
     height: 2.85
   size_mm: 2.35
@@ -364,13 +338,13 @@ layout:
   dotted: true
   box:
     x: 38.6
-    y: 35.5
+    y: 31.5
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 3
-    y: 30.4
+    y: 26.4
     width: 32.5
     height: 5.8
 - type: rule
@@ -378,13 +352,13 @@ layout:
   dotted: true
   box:
     x: 9
-    y: 35.5
+    y: 31.5
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 3
-    y: 36.2
+    y: 32.2
     width: 32.5
     height: 5.8
 - type: rule
@@ -392,20 +366,20 @@ layout:
   dotted: true
   box:
     x: 9
-    y: 41.3
+    y: 37.3
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 37.5
-    y: 36.2
+    y: 32.2
     width: 32.5
     height: 11.6
 - type: text
   field: circuit_10_12_position_10
   box:
     x: 64.7
-    y: 36.65
+    y: 32.65
     width: 4.6
     height: 3.1
   size_mm: 2.6
@@ -415,7 +389,7 @@ layout:
   field: circuit_10_12_position_12
   box:
     x: 64.7
-    y: 42.45
+    y: 38.45
     width: 4.6
     height: 3.1
   size_mm: 2.6
@@ -425,7 +399,7 @@ layout:
   field: circuit_10_12_rating
   box:
     x: 64.7
-    y: 40.0
+    y: 36.0
     width: 4.6
     height: 2.15
   size_mm: 1.65
@@ -435,7 +409,7 @@ layout:
   field: circuit_10_12_label_1
   box:
     x: 38.6
-    y: 40.23
+    y: 36.23
     width: 25.4
     height: 2.85
   size_mm: 2.35
@@ -446,13 +420,13 @@ layout:
   dotted: true
   box:
     x: 38.6
-    y: 47.1
+    y: 43.1
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 3
-    y: 42.0
+    y: 38.0
     width: 32.5
     height: 5.8
 - type: rule
@@ -460,13 +434,13 @@ layout:
   dotted: true
   box:
     x: 9
-    y: 47.1
+    y: 43.1
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 3
-    y: 47.8
+    y: 43.8
     width: 32.5
     height: 5.8
 - type: rule
@@ -474,20 +448,20 @@ layout:
   dotted: true
   box:
     x: 9
-    y: 52.9
+    y: 48.9
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 37.5
-    y: 47.8
+    y: 43.8
     width: 32.5
     height: 11.6
 - type: text
   field: circuit_14_16_position_14
   box:
     x: 64.7
-    y: 48.25
+    y: 44.25
     width: 4.6
     height: 3.1
   size_mm: 2.6
@@ -497,7 +471,7 @@ layout:
   field: circuit_14_16_position_16
   box:
     x: 64.7
-    y: 54.05
+    y: 50.05
     width: 4.6
     height: 3.1
   size_mm: 2.6
@@ -507,7 +481,7 @@ layout:
   field: circuit_14_16_rating
   box:
     x: 64.7
-    y: 51.6
+    y: 47.6
     width: 4.6
     height: 2.15
   size_mm: 1.65
@@ -517,7 +491,7 @@ layout:
   field: circuit_14_16_label_1
   box:
     x: 38.6
-    y: 51.82
+    y: 47.82
     width: 25.4
     height: 2.85
   size_mm: 2.35
@@ -528,13 +502,13 @@ layout:
   dotted: true
   box:
     x: 38.6
-    y: 58.7
+    y: 54.7
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 3
-    y: 53.6
+    y: 49.6
     width: 32.5
     height: 5.8
 - type: rule
@@ -542,56 +516,36 @@ layout:
   dotted: true
   box:
     x: 9
-    y: 58.7
+    y: 54.7
     width: 25.4
     height: 0.18
 - type: text
-  field: note_1
+  field: equipment_brand
   box:
     x: 3
-    y: 61.4
+    y: 57.4
     width: 67
-    height: 2.4
-  size_mm: 1.9
+    height: 2.7
+  size_mm: 2.2
+  weight: bold
+  overflow: shrink
+- type: text
+  field: equipment_detail_1
+  box:
+    x: 3
+    y: 60.6
+    width: 67
+    height: 2.5
+  size_mm: 2
   weight: normal
   overflow: shrink
 - type: text
-  field: note_2
+  field: equipment_detail_2
   box:
     x: 3
-    y: 64.2
+    y: 63.4
     width: 67
-    height: 2.4
-  size_mm: 1.9
-  weight: normal
-  overflow: shrink
-- type: text
-  field: note_3
-  box:
-    x: 3
-    y: 67.0
-    width: 67
-    height: 2.4
-  size_mm: 1.9
-  weight: normal
-  overflow: shrink
-- type: text
-  field: note_4
-  box:
-    x: 3
-    y: 69.8
-    width: 67
-    height: 2.4
-  size_mm: 1.9
-  weight: normal
-  overflow: shrink
-- type: text
-  field: note_5
-  box:
-    x: 3
-    y: 72.6
-    width: 67
-    height: 2.4
-  size_mm: 1.9
+    height: 2.5
+  size_mm: 2
   weight: normal
   overflow: shrink
