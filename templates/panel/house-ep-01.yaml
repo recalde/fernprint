@@ -1,0 +1,583 @@
+# Generated from home-lab/knowledge/electrical/house-electrical-registry.json.
+# Edit that registry and regenerate with knowledge/electrical/generate.py.
+id: panel.house-ep-01
+schema_version: 1
+template_version: 1.0.0
+name: 'EP-01 / Southeast Subpanel #1'
+description: Prefilled house panel directory, record 2026-11-30. Draft; verify circuits. Two-pole positions
+  share one row.
+category: panel
+tags:
+- electrical
+- house
+- draft
+media:
+  supported_widths_mm:
+  - 80
+  default_height_mm: 117.5
+  min_height_mm: 117.5
+  max_height_mm: 117.5
+fields:
+- key: panel_id
+  type: text
+  label: Panel id
+  default: EP-01
+- key: panel_name
+  type: text
+  label: Panel name
+  default: 'Southeast Subpanel #1'
+- key: location
+  type: text
+  label: Location
+  default: Basement / southeast
+- key: status
+  type: text
+  label: Status
+  default: DRAFT / VERIFY CIRCUITS
+- key: disconnect_1
+  type: text
+  label: Disconnect 1
+  default: No local main visible in source photos.
+- key: feed_1
+  type: text
+  label: Feed 1
+  default: Basement feeder order and source unresolved.
+- key: capacity_1
+  type: text
+  label: Capacity 1
+  default: Feeder capacity unknown.
+- key: heading_positions
+  type: text
+  label: Heading positions
+  default: POS.
+- key: heading_handle
+  type: text
+  label: Heading handle
+  default: HANDLE
+- key: heading_label
+  type: text
+  label: Heading label
+  default: RECORDED CIRCUIT LABEL
+- key: circuit_1_positions
+  type: text
+  label: Circuit 1 positions
+  default: '1'
+- key: circuit_1_rating
+  type: text
+  label: Circuit 1 rating
+  default: 20 A
+- key: circuit_1_label_1
+  type: text
+  label: Circuit 1 label 1
+  default: Refrigerator
+- key: circuit_2_positions
+  type: text
+  label: Circuit 2 positions
+  default: '2'
+- key: circuit_2_rating
+  type: text
+  label: Circuit 2 rating
+  default: 20 A
+- key: circuit_2_label_1
+  type: text
+  label: Circuit 2 label 1
+  default: Washer / dryer outlet
+- key: circuit_3_positions
+  type: text
+  label: Circuit 3 positions
+  default: '3'
+- key: circuit_3_rating
+  type: text
+  label: Circuit 3 rating
+  default: 20 A
+- key: circuit_3_label_1
+  type: text
+  label: Circuit 3 label 1
+  default: Microwave
+- key: circuit_4_positions
+  type: text
+  label: Circuit 4 positions
+  default: '4'
+- key: circuit_4_rating
+  type: text
+  label: Circuit 4 rating
+  default: 20 A
+- key: circuit_4_label_1
+  type: text
+  label: Circuit 4 label 1
+  default: Kitchen counter
+- key: circuit_4_label_2
+  type: text
+  label: Circuit 4 label 2
+  default: outlets
+- key: circuit_5_7_positions
+  type: text
+  label: Circuit 5 7 positions
+  default: 5/7
+- key: circuit_5_7_rating
+  type: text
+  label: Circuit 5 7 rating
+  default: 40 A
+- key: circuit_5_7_label_1
+  type: text
+  label: Circuit 5 7 label 1
+  default: UNIDENTIFIED
+- key: circuit_6_positions
+  type: text
+  label: Circuit 6 positions
+  default: '6'
+- key: circuit_6_rating
+  type: text
+  label: Circuit 6 rating
+  default: 15 A
+- key: circuit_6_label_1
+  type: text
+  label: Circuit 6 label 1
+  default: Basement freezer /
+- key: circuit_6_label_2
+  type: text
+  label: Circuit 6 label 2
+  default: outdoor GFCI
+- key: covered_1
+  type: text
+  label: Covered 1
+  default: 'Covered positions: 8, 9, 10, 11, 12.'
+- key: covered_note_1
+  type: text
+  label: Covered note 1
+  default: Covered spaces do not confirm spare capacity.
+- key: source_1
+  type: text
+  label: Source 1
+  default: Record 2026-11-30. Circuits not traced.
+- key: safety_1
+  type: text
+  label: Safety 1
+  default: Not proof a circuit is de-energized.
+styles:
+- technical
+sample_data:
+  panel_id: EP-01
+  panel_name: 'Southeast Subpanel #1'
+  location: Basement / southeast
+  status: DRAFT / VERIFY CIRCUITS
+  disconnect_1: No local main visible in source photos.
+  feed_1: Basement feeder order and source unresolved.
+  capacity_1: Feeder capacity unknown.
+  heading_positions: POS.
+  heading_handle: HANDLE
+  heading_label: RECORDED CIRCUIT LABEL
+  circuit_1_positions: '1'
+  circuit_1_rating: 20 A
+  circuit_1_label_1: Refrigerator
+  circuit_2_positions: '2'
+  circuit_2_rating: 20 A
+  circuit_2_label_1: Washer / dryer outlet
+  circuit_3_positions: '3'
+  circuit_3_rating: 20 A
+  circuit_3_label_1: Microwave
+  circuit_4_positions: '4'
+  circuit_4_rating: 20 A
+  circuit_4_label_1: Kitchen counter
+  circuit_4_label_2: outlets
+  circuit_5_7_positions: 5/7
+  circuit_5_7_rating: 40 A
+  circuit_5_7_label_1: UNIDENTIFIED
+  circuit_6_positions: '6'
+  circuit_6_rating: 15 A
+  circuit_6_label_1: Basement freezer /
+  circuit_6_label_2: outdoor GFCI
+  covered_1: 'Covered positions: 8, 9, 10, 11, 12.'
+  covered_note_1: Covered spaces do not confirm spare capacity.
+  source_1: Record 2026-11-30. Circuits not traced.
+  safety_1: Not proof a circuit is de-energized.
+layout:
+- type: text
+  field: panel_id
+  box:
+    x: 3
+    y: 2
+    width: 67
+    height: 8
+  size_mm: 7
+  weight: bold
+  overflow: shrink
+- type: text
+  field: panel_name
+  box:
+    x: 3
+    y: 11
+    width: 67
+    height: 5
+  size_mm: 4
+  weight: bold
+  overflow: shrink
+- type: text
+  field: location
+  box:
+    x: 3
+    y: 17
+    width: 67
+    height: 4
+  size_mm: 3
+  weight: normal
+  overflow: shrink
+- type: text
+  field: status
+  box:
+    x: 3
+    y: 23
+    width: 67
+    height: 4.2
+  size_mm: 3.2
+  weight: bold
+  overflow: shrink
+- type: text
+  field: disconnect_1
+  box:
+    x: 3
+    y: 29
+    width: 67
+    height: 3.6
+  size_mm: 2.6
+  weight: normal
+  overflow: shrink
+- type: text
+  field: feed_1
+  box:
+    x: 3
+    y: 32.7
+    width: 67
+    height: 3.6
+  size_mm: 2.6
+  weight: bold
+  overflow: shrink
+- type: text
+  field: capacity_1
+  box:
+    x: 3
+    y: 36.4
+    width: 67
+    height: 3.6
+  size_mm: 2.6
+  weight: normal
+  overflow: shrink
+- type: rule
+  thickness_mm: 0.3
+  box:
+    x: 3
+    y: 41.1
+    width: 67
+    height: 0.3
+- type: text
+  field: heading_positions
+  box:
+    x: 3
+    y: 43.1
+    width: 11
+    height: 3.3
+  size_mm: 2.3
+  weight: bold
+  overflow: shrink
+- type: text
+  field: heading_handle
+  box:
+    x: 15
+    y: 43.1
+    width: 12
+    height: 3.1
+  size_mm: 2.1
+  weight: bold
+  overflow: shrink
+- type: text
+  field: heading_label
+  box:
+    x: 29
+    y: 43.1
+    width: 41
+    height: 3.1
+  size_mm: 2.1
+  weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_1_positions
+  box:
+    x: 3
+    y: 48.1
+    width: 11
+    height: 4.1
+  size_mm: 3.1
+  weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_1_rating
+  box:
+    x: 15
+    y: 48.1
+    width: 12
+    height: 3.9
+  size_mm: 2.9
+  weight: normal
+  overflow: shrink
+- type: text
+  field: circuit_1_label_1
+  box:
+    x: 29
+    y: 48.1
+    width: 41
+    height: 4
+  size_mm: 3
+  weight: normal
+  overflow: shrink
+- type: rule
+  thickness_mm: 0.3
+  box:
+    x: 3
+    y: 53.1
+    width: 67
+    height: 0.3
+- type: text
+  field: circuit_2_positions
+  box:
+    x: 3
+    y: 55.1
+    width: 11
+    height: 4.1
+  size_mm: 3.1
+  weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_2_rating
+  box:
+    x: 15
+    y: 55.1
+    width: 12
+    height: 3.9
+  size_mm: 2.9
+  weight: normal
+  overflow: shrink
+- type: text
+  field: circuit_2_label_1
+  box:
+    x: 29
+    y: 55.1
+    width: 41
+    height: 4
+  size_mm: 3
+  weight: normal
+  overflow: shrink
+- type: rule
+  thickness_mm: 0.3
+  box:
+    x: 3
+    y: 60.1
+    width: 67
+    height: 0.3
+- type: text
+  field: circuit_3_positions
+  box:
+    x: 3
+    y: 62.1
+    width: 11
+    height: 4.1
+  size_mm: 3.1
+  weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_3_rating
+  box:
+    x: 15
+    y: 62.1
+    width: 12
+    height: 3.9
+  size_mm: 2.9
+  weight: normal
+  overflow: shrink
+- type: text
+  field: circuit_3_label_1
+  box:
+    x: 29
+    y: 62.1
+    width: 41
+    height: 4
+  size_mm: 3
+  weight: normal
+  overflow: shrink
+- type: rule
+  thickness_mm: 0.3
+  box:
+    x: 3
+    y: 67.1
+    width: 67
+    height: 0.3
+- type: text
+  field: circuit_4_positions
+  box:
+    x: 3
+    y: 69.1
+    width: 11
+    height: 4.1
+  size_mm: 3.1
+  weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_4_rating
+  box:
+    x: 15
+    y: 69.1
+    width: 12
+    height: 3.9
+  size_mm: 2.9
+  weight: normal
+  overflow: shrink
+- type: text
+  field: circuit_4_label_1
+  box:
+    x: 29
+    y: 69.1
+    width: 41
+    height: 4
+  size_mm: 3
+  weight: normal
+  overflow: shrink
+- type: text
+  field: circuit_4_label_2
+  box:
+    x: 29
+    y: 73.1
+    width: 41
+    height: 4
+  size_mm: 3
+  weight: normal
+  overflow: shrink
+- type: rule
+  thickness_mm: 0.3
+  box:
+    x: 3
+    y: 78.1
+    width: 67
+    height: 0.3
+- type: text
+  field: circuit_5_7_positions
+  box:
+    x: 3
+    y: 80.1
+    width: 11
+    height: 4.1
+  size_mm: 3.1
+  weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_5_7_rating
+  box:
+    x: 15
+    y: 80.1
+    width: 12
+    height: 3.9
+  size_mm: 2.9
+  weight: normal
+  overflow: shrink
+- type: text
+  field: circuit_5_7_label_1
+  box:
+    x: 29
+    y: 80.1
+    width: 41
+    height: 4
+  size_mm: 3
+  weight: normal
+  overflow: shrink
+- type: rule
+  thickness_mm: 0.3
+  box:
+    x: 3
+    y: 85.1
+    width: 67
+    height: 0.3
+- type: text
+  field: circuit_6_positions
+  box:
+    x: 3
+    y: 87.1
+    width: 11
+    height: 4.1
+  size_mm: 3.1
+  weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_6_rating
+  box:
+    x: 15
+    y: 87.1
+    width: 12
+    height: 3.9
+  size_mm: 2.9
+  weight: normal
+  overflow: shrink
+- type: text
+  field: circuit_6_label_1
+  box:
+    x: 29
+    y: 87.1
+    width: 41
+    height: 4
+  size_mm: 3
+  weight: normal
+  overflow: shrink
+- type: text
+  field: circuit_6_label_2
+  box:
+    x: 29
+    y: 91.1
+    width: 41
+    height: 4
+  size_mm: 3
+  weight: normal
+  overflow: shrink
+- type: rule
+  thickness_mm: 0.3
+  box:
+    x: 3
+    y: 96.1
+    width: 67
+    height: 0.3
+- type: text
+  field: covered_1
+  box:
+    x: 3
+    y: 99.1
+    width: 67
+    height: 3.6
+  size_mm: 2.6
+  weight: normal
+  overflow: shrink
+- type: text
+  field: covered_note_1
+  box:
+    x: 3
+    y: 102.8
+    width: 67
+    height: 3.4
+  size_mm: 2.4
+  weight: normal
+  overflow: shrink
+- type: text
+  field: source_1
+  box:
+    x: 3
+    y: 108.3
+    width: 67
+    height: 3.4
+  size_mm: 2.4
+  weight: normal
+  overflow: shrink
+- type: text
+  field: safety_1
+  box:
+    x: 3
+    y: 111.8
+    width: 67
+    height: 3.6
+  size_mm: 2.6
+  weight: bold
+  overflow: shrink
