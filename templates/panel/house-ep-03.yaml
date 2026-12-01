@@ -2,7 +2,7 @@
 # Edit that registry and regenerate with knowledge/electrical/generate.py.
 id: panel.house-ep-03
 schema_version: 1
-template_version: 1.1.0
+template_version: 1.2.0
 name: EP-03 / Third Floor Subpanel
 description: Compact two-column panel label. Odd positions left, even right; shared boxes identify two-pole
   breakers. Draft / verify circuits.
@@ -14,9 +14,9 @@ tags:
 media:
   supported_widths_mm:
   - 80
-  default_height_mm: 93.6
-  min_height_mm: 93.6
-  max_height_mm: 93.6
+  default_height_mm: 92.0
+  min_height_mm: 92.0
+  max_height_mm: 92.0
 fields:
 - key: panel_id
   type: text
@@ -29,7 +29,7 @@ fields:
 - key: status
   type: text
   label: Status
-  default: DRAFT / NOT TRACED / 2026-11-30
+  default: DRAFT / NOT TRACED / 2026-12-01
 - key: circuit_1_3_position_1
   type: text
   label: Circuit 1 3 position 1
@@ -146,14 +146,6 @@ fields:
   type: text
   label: Circuit 10 label 1
   default: Bath floor heat
-- key: circuit_12_position_12
-  type: text
-  label: Circuit 12 position 12
-  default: '12'
-- key: circuit_12_label_1
-  type: text
-  label: Circuit 12 label 1
-  default: Covered
 - key: circuit_13_position_13
   type: text
   label: Circuit 13 position 13
@@ -166,14 +158,6 @@ fields:
   type: text
   label: Circuit 13 label 1
   default: West bathroom
-- key: circuit_14_position_14
-  type: text
-  label: Circuit 14 position 14
-  default: '14'
-- key: circuit_14_label_1
-  type: text
-  label: Circuit 14 label 1
-  default: Covered
 - key: circuit_15_position_15
   type: text
   label: Circuit 15 position 15
@@ -186,14 +170,6 @@ fields:
   type: text
   label: Circuit 15 label 1
   default: East bathroom
-- key: circuit_16_position_16
-  type: text
-  label: Circuit 16 position 16
-  default: '16'
-- key: circuit_16_label_1
-  type: text
-  label: Circuit 16 label 1
-  default: Covered
 - key: circuit_17_position_17
   type: text
   label: Circuit 17 position 17
@@ -205,45 +181,33 @@ fields:
 - key: circuit_17_label_1
   type: text
   label: Circuit 17 label 1
-  default: Floor / 2nd?
-- key: circuit_18_position_18
+  default: 2nd fl bath fan /
+- key: circuit_17_label_2
   type: text
-  label: Circuit 18 position 18
-  default: '18'
-- key: circuit_18_label_1
-  type: text
-  label: Circuit 18 label 1
-  default: Covered
-- key: circuit_19_position_19
-  type: text
-  label: Circuit 19 position 19
-  default: '19'
-- key: circuit_19_label_1
-  type: text
-  label: Circuit 19 label 1
-  default: Covered
-- key: circuit_20_position_20
-  type: text
-  label: Circuit 20 position 20
-  default: '20'
-- key: circuit_20_label_1
-  type: text
-  label: Circuit 20 label 1
-  default: Covered
+  label: Circuit 17 label 2
+  default: outlet?
 - key: note_1
   type: text
   label: Note 1
-  default: Shared box = 2-pole. Covered = no breaker visible.
+  default: From EP-00 14/16 / 90A handle.
 - key: note_2
   type: text
   label: Note 2
+  default: '? tentative reading / circuit assignment.'
+- key: note_3
+  type: text
+  label: Note 3
+  default: Shared box = 2-pole.
+- key: note_4
+  type: text
+  label: Note 4
   default: Not proof a circuit is de-energized.
 styles:
 - technical
 sample_data:
   panel_id: EP-03
   panel_name: Third Floor Subpanel
-  status: DRAFT / NOT TRACED / 2026-11-30
+  status: DRAFT / NOT TRACED / 2026-12-01
   circuit_1_3_position_1: '1'
   circuit_1_3_position_3: '3'
   circuit_1_3_rating: 30A
@@ -273,29 +237,20 @@ sample_data:
   circuit_10_position_10: '10'
   circuit_10_rating: 20A
   circuit_10_label_1: Bath floor heat
-  circuit_12_position_12: '12'
-  circuit_12_label_1: Covered
   circuit_13_position_13: '13'
   circuit_13_rating: 20A
   circuit_13_label_1: West bathroom
-  circuit_14_position_14: '14'
-  circuit_14_label_1: Covered
   circuit_15_position_15: '15'
   circuit_15_rating: 20A
   circuit_15_label_1: East bathroom
-  circuit_16_position_16: '16'
-  circuit_16_label_1: Covered
   circuit_17_position_17: '17'
   circuit_17_rating: 15A
-  circuit_17_label_1: Floor / 2nd?
-  circuit_18_position_18: '18'
-  circuit_18_label_1: Covered
-  circuit_19_position_19: '19'
-  circuit_19_label_1: Covered
-  circuit_20_position_20: '20'
-  circuit_20_label_1: Covered
-  note_1: Shared box = 2-pole. Covered = no breaker visible.
-  note_2: Not proof a circuit is de-energized.
+  circuit_17_label_1: 2nd fl bath fan /
+  circuit_17_label_2: outlet?
+  note_1: From EP-00 14/16 / 90A handle.
+  note_2: '? tentative reading / circuit assignment.'
+  note_3: Shared box = 2-pole.
+  note_4: Not proof a circuit is de-energized.
 layout:
 - type: text
   field: panel_id
@@ -749,26 +704,6 @@ layout:
     y: 49.0
     width: 32.5
     height: 7.2
-- type: text
-  field: circuit_12_position_12
-  box:
-    x: 64.7
-    y: 49.45
-    width: 4.6
-    height: 3.1
-  size_mm: 2.6
-  weight: bold
-  overflow: shrink
-- type: text
-  field: circuit_12_label_1
-  box:
-    x: 38.6
-    y: 50.95
-    width: 25.4
-    height: 2.6
-  size_mm: 2.1
-  weight: normal
-  overflow: shrink
 - type: rule
   thickness_mm: 0.18
   dotted: true
@@ -827,26 +762,6 @@ layout:
     y: 56.2
     width: 32.5
     height: 7.2
-- type: text
-  field: circuit_14_position_14
-  box:
-    x: 64.7
-    y: 56.65
-    width: 4.6
-    height: 3.1
-  size_mm: 2.6
-  weight: bold
-  overflow: shrink
-- type: text
-  field: circuit_14_label_1
-  box:
-    x: 38.6
-    y: 58.15
-    width: 25.4
-    height: 2.6
-  size_mm: 2.1
-  weight: normal
-  overflow: shrink
 - type: rule
   thickness_mm: 0.18
   dotted: true
@@ -905,26 +820,6 @@ layout:
     y: 63.4
     width: 32.5
     height: 7.2
-- type: text
-  field: circuit_16_position_16
-  box:
-    x: 64.7
-    y: 63.85
-    width: 4.6
-    height: 3.1
-  size_mm: 2.6
-  weight: bold
-  overflow: shrink
-- type: text
-  field: circuit_16_label_1
-  box:
-    x: 38.6
-    y: 65.35
-    width: 25.4
-    height: 2.6
-  size_mm: 2.1
-  weight: normal
-  overflow: shrink
 - type: rule
   thickness_mm: 0.18
   dotted: true
@@ -963,7 +858,17 @@ layout:
   field: circuit_17_label_1
   box:
     x: 9
-    y: 72.42
+    y: 71.1
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
+  weight: normal
+  overflow: shrink
+- type: text
+  field: circuit_17_label_2
+  box:
+    x: 9
+    y: 73.75
     width: 25.4
     height: 2.85
   size_mm: 2.35
@@ -983,26 +888,6 @@ layout:
     y: 70.6
     width: 32.5
     height: 7.2
-- type: text
-  field: circuit_18_position_18
-  box:
-    x: 64.7
-    y: 71.05
-    width: 4.6
-    height: 3.1
-  size_mm: 2.6
-  weight: bold
-  overflow: shrink
-- type: text
-  field: circuit_18_label_1
-  box:
-    x: 38.6
-    y: 72.55
-    width: 25.4
-    height: 2.6
-  size_mm: 2.1
-  weight: normal
-  overflow: shrink
 - type: rule
   thickness_mm: 0.18
   dotted: true
@@ -1011,79 +896,11 @@ layout:
     y: 77.1
     width: 25.4
     height: 0.18
-- type: rect
-  box:
-    x: 3
-    y: 77.8
-    width: 32.5
-    height: 7.2
-- type: text
-  field: circuit_19_position_19
-  box:
-    x: 3.6
-    y: 78.25
-    width: 4.6
-    height: 3.1
-  size_mm: 2.6
-  weight: bold
-  overflow: shrink
-- type: text
-  field: circuit_19_label_1
-  box:
-    x: 9
-    y: 79.75
-    width: 25.4
-    height: 2.6
-  size_mm: 2.1
-  weight: normal
-  overflow: shrink
-- type: rule
-  thickness_mm: 0.18
-  dotted: true
-  box:
-    x: 9
-    y: 84.3
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 37.5
-    y: 77.8
-    width: 32.5
-    height: 7.2
-- type: text
-  field: circuit_20_position_20
-  box:
-    x: 64.7
-    y: 78.25
-    width: 4.6
-    height: 3.1
-  size_mm: 2.6
-  weight: bold
-  overflow: shrink
-- type: text
-  field: circuit_20_label_1
-  box:
-    x: 38.6
-    y: 79.75
-    width: 25.4
-    height: 2.6
-  size_mm: 2.1
-  weight: normal
-  overflow: shrink
-- type: rule
-  thickness_mm: 0.18
-  dotted: true
-  box:
-    x: 38.6
-    y: 84.3
-    width: 25.4
-    height: 0.18
 - type: text
   field: note_1
   box:
     x: 3
-    y: 87.0
+    y: 79.8
     width: 67
     height: 2.4
   size_mm: 1.9
@@ -1093,7 +910,27 @@ layout:
   field: note_2
   box:
     x: 3
-    y: 89.8
+    y: 82.6
+    width: 67
+    height: 2.4
+  size_mm: 1.9
+  weight: normal
+  overflow: shrink
+- type: text
+  field: note_3
+  box:
+    x: 3
+    y: 85.4
+    width: 67
+    height: 2.4
+  size_mm: 1.9
+  weight: normal
+  overflow: shrink
+- type: text
+  field: note_4
+  box:
+    x: 3
+    y: 88.2
     width: 67
     height: 2.4
   size_mm: 1.9
