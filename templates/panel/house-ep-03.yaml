@@ -2,7 +2,7 @@
 # Edit that registry and regenerate with knowledge/electrical/generate.py.
 id: panel.house-ep-03
 schema_version: 1
-template_version: 1.3.0
+template_version: 1.4.0
 name: EP-03 / Third Floor Subpanel
 description: Compact two-column circuit directory with panel brand and equipment details. Odd positions
   left, even right; shared boxes identify two-pole breakers.

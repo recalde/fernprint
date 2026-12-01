@@ -2,7 +2,7 @@
 # Edit that registry and regenerate with knowledge/electrical/generate.py.
 id: panel.house-ep-00
 schema_version: 1
-template_version: 1.3.0
+template_version: 1.4.0
 name: EP-00 / West Primary Panel
 description: Compact two-column circuit directory with panel brand and equipment details. Odd positions
   left, even right; shared boxes identify two-pole breakers.
@@ -68,7 +68,11 @@ fields:
 - key: circuit_6_8_label_1
   type: text
   label: Circuit 6 8 label 1
-  default: EP-02 / NE
+  default: EP-02 East
+- key: circuit_6_8_label_2
+  type: text
+  label: Circuit 6 8 label 2
+  default: Subpanel
 - key: circuit_10_12_position_10
   type: text
   label: Circuit 10 12 position 10
@@ -84,7 +88,11 @@ fields:
 - key: circuit_10_12_label_1
   type: text
   label: Circuit 10 12 label 1
-  default: EP-01 / SE
+  default: EP-01 Southeast
+- key: circuit_10_12_label_2
+  type: text
+  label: Circuit 10 12 label 2
+  default: Subpanel
 - key: circuit_14_16_position_14
   type: text
   label: Circuit 14 16 position 14
@@ -100,7 +108,11 @@ fields:
 - key: circuit_14_16_label_1
   type: text
   label: Circuit 14 16 label 1
-  default: EP-03 / 3rd floor
+  default: EP-03 Third Floor
+- key: circuit_14_16_label_2
+  type: text
+  label: Circuit 14 16 label 2
+  default: Subpanel
 - key: equipment_brand
   type: text
   label: Equipment brand
@@ -128,15 +140,18 @@ sample_data:
   circuit_6_8_position_6: '6'
   circuit_6_8_position_8: '8'
   circuit_6_8_rating: 90A
-  circuit_6_8_label_1: EP-02 / NE
+  circuit_6_8_label_1: EP-02 East
+  circuit_6_8_label_2: Subpanel
   circuit_10_12_position_10: '10'
   circuit_10_12_position_12: '12'
   circuit_10_12_rating: 60A
-  circuit_10_12_label_1: EP-01 / SE
+  circuit_10_12_label_1: EP-01 Southeast
+  circuit_10_12_label_2: Subpanel
   circuit_14_16_position_14: '14'
   circuit_14_16_position_16: '16'
   circuit_14_16_rating: 90A
-  circuit_14_16_label_1: EP-03 / 3rd floor
+  circuit_14_16_label_1: EP-03 Third Floor
+  circuit_14_16_label_2: Subpanel
   equipment_brand: Square D / QO
   equipment_detail_1: 'Cover: QOC42UF / Series S01'
   equipment_detail_2: 'Main disconnect: 200A'
@@ -327,7 +342,17 @@ layout:
   field: circuit_6_8_label_1
   box:
     x: 38.6
-    y: 24.62
+    y: 23.3
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
+  weight: normal
+  overflow: shrink
+- type: text
+  field: circuit_6_8_label_2
+  box:
+    x: 38.6
+    y: 25.95
     width: 25.4
     height: 2.85
   size_mm: 2.35
@@ -409,7 +434,17 @@ layout:
   field: circuit_10_12_label_1
   box:
     x: 38.6
-    y: 36.23
+    y: 34.9
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
+  weight: normal
+  overflow: shrink
+- type: text
+  field: circuit_10_12_label_2
+  box:
+    x: 38.6
+    y: 37.55
     width: 25.4
     height: 2.85
   size_mm: 2.35
@@ -491,7 +526,17 @@ layout:
   field: circuit_14_16_label_1
   box:
     x: 38.6
-    y: 47.82
+    y: 46.5
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
+  weight: normal
+  overflow: shrink
+- type: text
+  field: circuit_14_16_label_2
+  box:
+    x: 38.6
+    y: 49.15
     width: 25.4
     height: 2.85
   size_mm: 2.35

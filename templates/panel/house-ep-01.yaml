@@ -2,8 +2,8 @@
 # Edit that registry and regenerate with knowledge/electrical/generate.py.
 id: panel.house-ep-01
 schema_version: 1
-template_version: 1.3.0
-name: 'EP-01 / Southeast Subpanel #1'
+template_version: 1.4.0
+name: EP-01 / Southeast Subpanel
 description: Compact two-column circuit directory with panel brand and equipment details. Odd positions
   left, even right; shared boxes identify two-pole breakers.
 category: panel
@@ -24,7 +24,7 @@ fields:
 - key: panel_name
   type: text
   label: Panel name
-  default: 'Southeast Subpanel #1'
+  default: Southeast Subpanel
 - key: circuit_1_position_1
   type: text
   label: Circuit 1 position 1
@@ -81,10 +81,10 @@ fields:
   type: text
   label: Circuit 5 7 position 7
   default: '7'
-- key: circuit_5_7_rating
+- key: circuit_5_7_label_1
   type: text
-  label: Circuit 5 7 rating
-  default: 40A
+  label: Circuit 5 7 label 1
+  default: 40A - Unconfirmed
 - key: circuit_6_position_6
   type: text
   label: Circuit 6 position 6
@@ -113,7 +113,7 @@ styles:
 - technical
 sample_data:
   panel_id: EP-01
-  panel_name: 'Southeast Subpanel #1'
+  panel_name: Southeast Subpanel
   circuit_1_position_1: '1'
   circuit_1_rating: 20A
   circuit_1_label_1: Refrigerator
@@ -128,7 +128,7 @@ sample_data:
   circuit_4_label_1: Counter outlets
   circuit_5_7_position_5: '5'
   circuit_5_7_position_7: '7'
-  circuit_5_7_rating: 40A
+  circuit_5_7_label_1: 40A - Unconfirmed
   circuit_6_position_6: '6'
   circuit_6_rating: 15A
   circuit_6_label_1: Freezer / outside
@@ -359,13 +359,13 @@ layout:
   weight: bold
   overflow: shrink
 - type: text
-  field: circuit_5_7_rating
+  field: circuit_5_7_label_1
   box:
-    x: 3.6
-    y: 27.2
-    width: 4.6
-    height: 2.15
-  size_mm: 1.65
+    x: 9
+    y: 28.82
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
