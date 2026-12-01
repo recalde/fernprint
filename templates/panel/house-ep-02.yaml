@@ -2,7 +2,7 @@
 # Edit that registry and regenerate with knowledge/electrical/generate.py.
 id: panel.house-ep-02
 schema_version: 1
-template_version: 1.4.0
+template_version: 1.5.0
 name: EP-02 / East Subpanel
 description: Compact two-column circuit directory with panel brand and equipment details. Odd positions
   left, even right; shared boxes identify two-pole breakers.
@@ -13,9 +13,9 @@ tags:
 media:
   supported_widths_mm:
   - 80
-  default_height_mm: 104.4
-  min_height_mm: 104.4
-  max_height_mm: 104.4
+  default_height_mm: 107.2
+  min_height_mm: 107.2
+  max_height_mm: 107.2
 fields:
 - key: panel_id
   type: text
@@ -41,14 +41,34 @@ fields:
   type: text
   label: Circuit 1 3 label 1
   default: Local disconnect
+- key: circuit_2_position_2
+  type: text
+  label: Circuit 2 position 2
+  default: '2'
+- key: circuit_2_label_1
+  type: text
+  label: Circuit 2 label 1
+  default: Closed
+- key: circuit_4_position_4
+  type: text
+  label: Circuit 4 position 4
+  default: '4'
+- key: circuit_4_label_1
+  type: text
+  label: Circuit 4 label 1
+  default: Closed
 - key: circuit_5_position_5
   type: text
   label: Circuit 5 position 5
   default: '5'
+- key: circuit_5_rating
+  type: text
+  label: Circuit 5 rating
+  default: 20A
 - key: circuit_5_label_1
   type: text
   label: Circuit 5 label 1
-  default: 20A - Unconfirmed
+  default: Basement / up hall
 - key: circuit_6_position_6
   type: text
   label: Circuit 6 position 6
@@ -56,15 +76,15 @@ fields:
 - key: circuit_6_label_1
   type: text
   label: Circuit 6 label 1
-  default: Unconfirmed
+  default: Basement
 - key: circuit_7_position_7
   type: text
   label: Circuit 7 position 7
   default: '7'
-- key: circuit_7_label_1
+- key: circuit_7_rating
   type: text
-  label: Circuit 7 label 1
-  default: 20A - Unconfirmed
+  label: Circuit 7 rating
+  default: 20A
 - key: circuit_8_position_8
   type: text
   label: Circuit 8 position 8
@@ -80,7 +100,11 @@ fields:
 - key: circuit_9_label_1
   type: text
   label: Circuit 9 label 1
-  default: Unconfirmed
+  default: Hall (stairs) /
+- key: circuit_9_label_2
+  type: text
+  label: Circuit 9 label 2
+  default: living room
 - key: circuit_10_position_10
   type: text
   label: Circuit 10 position 10
@@ -105,10 +129,14 @@ fields:
   type: text
   label: Circuit 12 position 12
   default: '12'
+- key: circuit_12_rating
+  type: text
+  label: Circuit 12 rating
+  default: 15A
 - key: circuit_12_label_1
   type: text
   label: Circuit 12 label 1
-  default: 15A - Unconfirmed
+  default: Bathroom floor
 - key: circuit_14_16_position_14
   type: text
   label: Circuit 14 16 position 14
@@ -120,7 +148,7 @@ fields:
 - key: circuit_14_16_label_1
   type: text
   label: Circuit 14 16 label 1
-  default: Unconfirmed
+  default: Air conditioner
 - key: circuit_15_position_15
   type: text
   label: Circuit 15 position 15
@@ -193,6 +221,10 @@ fields:
   type: text
   label: Equipment detail 1
   default: 'Local disconnect: 100A'
+- key: panel_note_1
+  type: text
+  label: Panel note 1
+  default: Trace remaining circuits using the photo directory.
 styles:
 - technical
 sample_data:
@@ -202,26 +234,33 @@ sample_data:
   circuit_1_3_position_3: '3'
   circuit_1_3_rating: 100A
   circuit_1_3_label_1: Local disconnect
+  circuit_2_position_2: '2'
+  circuit_2_label_1: Closed
+  circuit_4_position_4: '4'
+  circuit_4_label_1: Closed
   circuit_5_position_5: '5'
-  circuit_5_label_1: 20A - Unconfirmed
+  circuit_5_rating: 20A
+  circuit_5_label_1: Basement / up hall
   circuit_6_position_6: '6'
-  circuit_6_label_1: Unconfirmed
+  circuit_6_label_1: Basement
   circuit_7_position_7: '7'
-  circuit_7_label_1: 20A - Unconfirmed
+  circuit_7_rating: 20A
   circuit_8_position_8: '8'
   circuit_8_label_1: 20A - Unconfirmed
   circuit_9_position_9: '9'
-  circuit_9_label_1: Unconfirmed
+  circuit_9_label_1: Hall (stairs) /
+  circuit_9_label_2: living room
   circuit_10_position_10: '10'
   circuit_10_label_1: 15A - Unconfirmed
   circuit_11_13_position_11: '11'
   circuit_11_13_position_13: '13'
   circuit_11_13_label_1: 50A - Unconfirmed
   circuit_12_position_12: '12'
-  circuit_12_label_1: 15A - Unconfirmed
+  circuit_12_rating: 15A
+  circuit_12_label_1: Bathroom floor
   circuit_14_16_position_14: '14'
   circuit_14_16_position_16: '16'
-  circuit_14_16_label_1: Unconfirmed
+  circuit_14_16_label_1: Air conditioner
   circuit_15_position_15: '15'
   circuit_15_label_1: 15A - Unconfirmed
   circuit_17_19_position_17: '17'
@@ -240,6 +279,7 @@ sample_data:
   circuit_23_label_1: Unconfirmed
   equipment_brand: Cutler-Hammer / CH
   equipment_detail_1: 'Local disconnect: 100A'
+  panel_note_1: Trace remaining circuits using the photo directory.
 layout:
 - type: text
   field: panel_id
@@ -321,6 +361,26 @@ layout:
     y: 9.0
     width: 32.5
     height: 7.2
+- type: text
+  field: circuit_2_position_2
+  box:
+    x: 64.7
+    y: 9.45
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
+  weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_2_label_1
+  box:
+    x: 38.6
+    y: 10.95
+    width: 25.4
+    height: 2.6
+  size_mm: 2.1
+  weight: normal
+  overflow: shrink
 - type: rule
   thickness_mm: 0.18
   dotted: true
@@ -335,6 +395,26 @@ layout:
     y: 16.2
     width: 32.5
     height: 7.2
+- type: text
+  field: circuit_4_position_4
+  box:
+    x: 64.7
+    y: 16.65
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
+  weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_4_label_1
+  box:
+    x: 38.6
+    y: 18.15
+    width: 25.4
+    height: 2.6
+  size_mm: 2.1
+  weight: normal
+  overflow: shrink
 - type: rule
   thickness_mm: 0.18
   dotted: true
@@ -358,6 +438,16 @@ layout:
     height: 3.1
   size_mm: 2.6
   weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_5_rating
+  box:
+    x: 3.6
+    y: 27.2
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
+  weight: normal
   overflow: shrink
 - type: text
   field: circuit_5_label_1
@@ -428,13 +518,13 @@ layout:
   weight: bold
   overflow: shrink
 - type: text
-  field: circuit_7_label_1
+  field: circuit_7_rating
   box:
-    x: 9
-    y: 32.43
-    width: 25.4
-    height: 2.85
-  size_mm: 2.35
+    x: 3.6
+    y: 34.4
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: rule
@@ -499,7 +589,17 @@ layout:
   field: circuit_9_label_1
   box:
     x: 9
-    y: 39.62
+    y: 38.3
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
+  weight: normal
+  overflow: shrink
+- type: text
+  field: circuit_9_label_2
+  box:
+    x: 9
+    y: 40.95
     width: 25.4
     height: 2.85
   size_mm: 2.35
@@ -606,6 +706,16 @@ layout:
     height: 3.1
   size_mm: 2.6
   weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_12_rating
+  box:
+    x: 64.7
+    y: 48.8
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
+  weight: normal
   overflow: shrink
 - type: text
   field: circuit_12_label_1
@@ -942,6 +1052,16 @@ layout:
   box:
     x: 3
     y: 100.6
+    width: 67
+    height: 2.5
+  size_mm: 2
+  weight: normal
+  overflow: shrink
+- type: text
+  field: panel_note_1
+  box:
+    x: 3
+    y: 103.4
     width: 67
     height: 2.5
   size_mm: 2
