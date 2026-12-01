@@ -2,10 +2,10 @@
 # Edit that registry and regenerate with knowledge/electrical/generate.py.
 id: panel.house-ep-02
 schema_version: 1
-template_version: 1.0.0
+template_version: 1.1.0
 name: 'EP-02 / Northeast Subpanel #2'
-description: Prefilled house panel directory, record 2026-11-30. Draft; verify circuits. Two-pole positions
-  share one row.
+description: Compact two-column panel label. Odd positions left, even right; shared boxes identify two-pole
+  breakers. Draft / verify circuits.
 category: panel
 tags:
 - electrical
@@ -14,9 +14,9 @@ tags:
 media:
   supported_widths_mm:
   - 80
-  default_height_mm: 197.0
-  min_height_mm: 197.0
-  max_height_mm: 197.0
+  default_height_mm: 113.6
+  min_height_mm: 113.6
+  max_height_mm: 113.6
 fields:
 - key: panel_id
   type: text
@@ -26,1145 +26,1270 @@ fields:
   type: text
   label: Panel name
   default: 'Northeast Subpanel #2'
-- key: location
-  type: text
-  label: Location
-  default: Basement / northeast
 - key: status
   type: text
   label: Status
-  default: DRAFT / VERIFY CIRCUITS
-- key: disconnect_1
+  default: DRAFT / NOT TRACED / 2026-11-30
+- key: circuit_1_3_position_1
   type: text
-  label: Disconnect 1
-  default: 'Local disconnect handle: 100 A (photo).'
-- key: feed_1
+  label: Circuit 1 3 position 1
+  default: '1'
+- key: circuit_1_3_position_3
   type: text
-  label: Feed 1
-  default: Basement feeder order and source unresolved.
-- key: capacity_1
-  type: text
-  label: Capacity 1
-  default: Feeder capacity unknown.
-- key: heading_positions
-  type: text
-  label: Heading positions
-  default: POS.
-- key: heading_handle
-  type: text
-  label: Heading handle
-  default: HANDLE
-- key: heading_label
-  type: text
-  label: Heading label
-  default: RECORDED CIRCUIT LABEL
-- key: circuit_1_3_positions
-  type: text
-  label: Circuit 1 3 positions
-  default: 1/3
+  label: Circuit 1 3 position 3
+  default: '3'
 - key: circuit_1_3_rating
   type: text
   label: Circuit 1 3 rating
-  default: 100 A
+  default: 100A
 - key: circuit_1_3_label_1
   type: text
   label: Circuit 1 3 label 1
   default: Local disconnect
-- key: circuit_5_positions
+- key: circuit_2_position_2
   type: text
-  label: Circuit 5 positions
+  label: Circuit 2 position 2
+  default: '2'
+- key: circuit_2_label_1
+  type: text
+  label: Circuit 2 label 1
+  default: Covered
+- key: circuit_4_position_4
+  type: text
+  label: Circuit 4 position 4
+  default: '4'
+- key: circuit_4_label_1
+  type: text
+  label: Circuit 4 label 1
+  default: Covered
+- key: circuit_5_position_5
+  type: text
+  label: Circuit 5 position 5
   default: '5'
 - key: circuit_5_rating
   type: text
   label: Circuit 5 rating
-  default: 20 A
+  default: 20A
 - key: circuit_5_label_1
   type: text
   label: Circuit 5 label 1
-  default: UNIDENTIFIED
-- key: circuit_6_positions
+  default: Unidentified
+- key: circuit_6_position_6
   type: text
-  label: Circuit 6 positions
+  label: Circuit 6 position 6
   default: '6'
 - key: circuit_6_rating
   type: text
   label: Circuit 6 rating
-  default: '? A'
+  default: ?A
 - key: circuit_6_label_1
   type: text
   label: Circuit 6 label 1
-  default: UNIDENTIFIED
-- key: circuit_7_positions
+  default: Unidentified
+- key: circuit_7_position_7
   type: text
-  label: Circuit 7 positions
+  label: Circuit 7 position 7
   default: '7'
 - key: circuit_7_rating
   type: text
   label: Circuit 7 rating
-  default: 20 A
+  default: 20A
 - key: circuit_7_label_1
   type: text
   label: Circuit 7 label 1
-  default: UNIDENTIFIED
-- key: circuit_8_positions
+  default: Unidentified
+- key: circuit_8_position_8
   type: text
-  label: Circuit 8 positions
+  label: Circuit 8 position 8
   default: '8'
 - key: circuit_8_rating
   type: text
   label: Circuit 8 rating
-  default: 20 A
+  default: 20A
 - key: circuit_8_label_1
   type: text
   label: Circuit 8 label 1
-  default: UNIDENTIFIED
-- key: circuit_9_positions
+  default: Unidentified
+- key: circuit_9_position_9
   type: text
-  label: Circuit 9 positions
+  label: Circuit 9 position 9
   default: '9'
 - key: circuit_9_rating
   type: text
   label: Circuit 9 rating
-  default: ~20 A
+  default: ~20A
 - key: circuit_9_label_1
   type: text
   label: Circuit 9 label 1
-  default: UNIDENTIFIED
-- key: circuit_10_positions
+  default: Unidentified
+- key: circuit_10_position_10
   type: text
-  label: Circuit 10 positions
+  label: Circuit 10 position 10
   default: '10'
 - key: circuit_10_rating
   type: text
   label: Circuit 10 rating
-  default: 15 A
+  default: 15A
 - key: circuit_10_label_1
   type: text
   label: Circuit 10 label 1
-  default: UNIDENTIFIED
-- key: circuit_11_13_positions
+  default: Unidentified
+- key: circuit_11_13_position_11
   type: text
-  label: Circuit 11 13 positions
-  default: 11/13
+  label: Circuit 11 13 position 11
+  default: '11'
+- key: circuit_11_13_position_13
+  type: text
+  label: Circuit 11 13 position 13
+  default: '13'
 - key: circuit_11_13_rating
   type: text
   label: Circuit 11 13 rating
-  default: 50 A
+  default: 50A
 - key: circuit_11_13_label_1
   type: text
   label: Circuit 11 13 label 1
-  default: UNIDENTIFIED
-- key: circuit_12_positions
+  default: Unidentified
+- key: circuit_12_position_12
   type: text
-  label: Circuit 12 positions
+  label: Circuit 12 position 12
   default: '12'
 - key: circuit_12_rating
   type: text
   label: Circuit 12 rating
-  default: 15 A
+  default: 15A
 - key: circuit_12_label_1
   type: text
   label: Circuit 12 label 1
-  default: UNIDENTIFIED
-- key: circuit_14_16_positions
+  default: Unidentified
+- key: circuit_14_16_position_14
   type: text
-  label: Circuit 14 16 positions
-  default: 14/16
+  label: Circuit 14 16 position 14
+  default: '14'
+- key: circuit_14_16_position_16
+  type: text
+  label: Circuit 14 16 position 16
+  default: '16'
 - key: circuit_14_16_rating
   type: text
   label: Circuit 14 16 rating
-  default: ~30 A
+  default: ~30A
 - key: circuit_14_16_label_1
   type: text
   label: Circuit 14 16 label 1
-  default: UNIDENTIFIED
-- key: circuit_15_positions
+  default: Unidentified
+- key: circuit_15_position_15
   type: text
-  label: Circuit 15 positions
+  label: Circuit 15 position 15
   default: '15'
 - key: circuit_15_rating
   type: text
   label: Circuit 15 rating
-  default: 15 A
+  default: 15A
 - key: circuit_15_label_1
   type: text
   label: Circuit 15 label 1
-  default: UNIDENTIFIED
-- key: circuit_17_19_positions
+  default: Unidentified
+- key: circuit_17_19_position_17
   type: text
-  label: Circuit 17 19 positions
-  default: 17/19
+  label: Circuit 17 19 position 17
+  default: '17'
+- key: circuit_17_19_position_19
+  type: text
+  label: Circuit 17 19 position 19
+  default: '19'
 - key: circuit_17_19_rating
   type: text
   label: Circuit 17 19 rating
-  default: ~30 A
+  default: ~30A
 - key: circuit_17_19_label_1
   type: text
   label: Circuit 17 19 label 1
-  default: Air conditioning
-- key: circuit_18_positions
+  default: AC
+- key: circuit_18_position_18
   type: text
-  label: Circuit 18 positions
+  label: Circuit 18 position 18
   default: '18'
 - key: circuit_18_rating
   type: text
   label: Circuit 18 rating
-  default: ~20 A
+  default: ~20A
 - key: circuit_18_label_1
   type: text
   label: Circuit 18 label 1
-  default: UNIDENTIFIED
-- key: circuit_20_positions
+  default: Unidentified
+- key: circuit_20_position_20
   type: text
-  label: Circuit 20 positions
+  label: Circuit 20 position 20
   default: '20'
 - key: circuit_20_rating
   type: text
   label: Circuit 20 rating
-  default: ~20 A
+  default: ~20A
 - key: circuit_20_label_1
   type: text
   label: Circuit 20 label 1
-  default: UNIDENTIFIED
-- key: circuit_21_positions
+  default: Unidentified
+- key: circuit_21_position_21
   type: text
-  label: Circuit 21 positions
+  label: Circuit 21 position 21
   default: '21'
 - key: circuit_21_rating
   type: text
   label: Circuit 21 rating
-  default: ~15 A
+  default: ~15A
 - key: circuit_21_label_1
   type: text
   label: Circuit 21 label 1
-  default: UNIDENTIFIED
-- key: circuit_22_24_positions
+  default: Unidentified
+- key: circuit_22_24_position_22
   type: text
-  label: Circuit 22 24 positions
-  default: 22/24
+  label: Circuit 22 24 position 22
+  default: '22'
+- key: circuit_22_24_position_24
+  type: text
+  label: Circuit 22 24 position 24
+  default: '24'
 - key: circuit_22_24_rating
   type: text
   label: Circuit 22 24 rating
-  default: '? A'
+  default: ?A
 - key: circuit_22_24_label_1
   type: text
   label: Circuit 22 24 label 1
-  default: UNIDENTIFIED
-- key: circuit_23_positions
+  default: Unidentified
+- key: circuit_23_position_23
   type: text
-  label: Circuit 23 positions
+  label: Circuit 23 position 23
   default: '23'
 - key: circuit_23_rating
   type: text
   label: Circuit 23 rating
-  default: ~20 A
+  default: ~20A
 - key: circuit_23_label_1
   type: text
   label: Circuit 23 label 1
-  default: UNIDENTIFIED
-- key: covered_1
+  default: Unidentified
+- key: note_1
   type: text
-  label: Covered 1
-  default: 'Covered positions: 2, 4.'
-- key: covered_note_1
+  label: Note 1
+  default: Basement feeder order / source unresolved.
+- key: note_2
   type: text
-  label: Covered note 1
-  default: Covered spaces do not confirm spare capacity.
-- key: rating_key_1
+  label: Note 2
+  default: ~ faint rating; ? unknown. Markings unmapped.
+- key: note_3
   type: text
-  label: Rating key 1
-  default: ~ = faint photo reading; ? A = unknown.
-- key: unmapped_1
+  label: Note 3
+  default: Shared box = 2-pole. Covered = no breaker visible.
+- key: note_4
   type: text
-  label: Unmapped 1
-  default: Other legacy markings are unmapped; see
-- key: unmapped_2
-  type: text
-  label: Unmapped 2
-  default: registry. SUB P. is not assigned to a breaker.
-- key: source_1
-  type: text
-  label: Source 1
-  default: Record 2026-11-30. Circuits not traced.
-- key: safety_1
-  type: text
-  label: Safety 1
+  label: Note 4
   default: Not proof a circuit is de-energized.
 styles:
 - technical
 sample_data:
   panel_id: EP-02
   panel_name: 'Northeast Subpanel #2'
-  location: Basement / northeast
-  status: DRAFT / VERIFY CIRCUITS
-  disconnect_1: 'Local disconnect handle: 100 A (photo).'
-  feed_1: Basement feeder order and source unresolved.
-  capacity_1: Feeder capacity unknown.
-  heading_positions: POS.
-  heading_handle: HANDLE
-  heading_label: RECORDED CIRCUIT LABEL
-  circuit_1_3_positions: 1/3
-  circuit_1_3_rating: 100 A
+  status: DRAFT / NOT TRACED / 2026-11-30
+  circuit_1_3_position_1: '1'
+  circuit_1_3_position_3: '3'
+  circuit_1_3_rating: 100A
   circuit_1_3_label_1: Local disconnect
-  circuit_5_positions: '5'
-  circuit_5_rating: 20 A
-  circuit_5_label_1: UNIDENTIFIED
-  circuit_6_positions: '6'
-  circuit_6_rating: '? A'
-  circuit_6_label_1: UNIDENTIFIED
-  circuit_7_positions: '7'
-  circuit_7_rating: 20 A
-  circuit_7_label_1: UNIDENTIFIED
-  circuit_8_positions: '8'
-  circuit_8_rating: 20 A
-  circuit_8_label_1: UNIDENTIFIED
-  circuit_9_positions: '9'
-  circuit_9_rating: ~20 A
-  circuit_9_label_1: UNIDENTIFIED
-  circuit_10_positions: '10'
-  circuit_10_rating: 15 A
-  circuit_10_label_1: UNIDENTIFIED
-  circuit_11_13_positions: 11/13
-  circuit_11_13_rating: 50 A
-  circuit_11_13_label_1: UNIDENTIFIED
-  circuit_12_positions: '12'
-  circuit_12_rating: 15 A
-  circuit_12_label_1: UNIDENTIFIED
-  circuit_14_16_positions: 14/16
-  circuit_14_16_rating: ~30 A
-  circuit_14_16_label_1: UNIDENTIFIED
-  circuit_15_positions: '15'
-  circuit_15_rating: 15 A
-  circuit_15_label_1: UNIDENTIFIED
-  circuit_17_19_positions: 17/19
-  circuit_17_19_rating: ~30 A
-  circuit_17_19_label_1: Air conditioning
-  circuit_18_positions: '18'
-  circuit_18_rating: ~20 A
-  circuit_18_label_1: UNIDENTIFIED
-  circuit_20_positions: '20'
-  circuit_20_rating: ~20 A
-  circuit_20_label_1: UNIDENTIFIED
-  circuit_21_positions: '21'
-  circuit_21_rating: ~15 A
-  circuit_21_label_1: UNIDENTIFIED
-  circuit_22_24_positions: 22/24
-  circuit_22_24_rating: '? A'
-  circuit_22_24_label_1: UNIDENTIFIED
-  circuit_23_positions: '23'
-  circuit_23_rating: ~20 A
-  circuit_23_label_1: UNIDENTIFIED
-  covered_1: 'Covered positions: 2, 4.'
-  covered_note_1: Covered spaces do not confirm spare capacity.
-  rating_key_1: ~ = faint photo reading; ? A = unknown.
-  unmapped_1: Other legacy markings are unmapped; see
-  unmapped_2: registry. SUB P. is not assigned to a breaker.
-  source_1: Record 2026-11-30. Circuits not traced.
-  safety_1: Not proof a circuit is de-energized.
+  circuit_2_position_2: '2'
+  circuit_2_label_1: Covered
+  circuit_4_position_4: '4'
+  circuit_4_label_1: Covered
+  circuit_5_position_5: '5'
+  circuit_5_rating: 20A
+  circuit_5_label_1: Unidentified
+  circuit_6_position_6: '6'
+  circuit_6_rating: ?A
+  circuit_6_label_1: Unidentified
+  circuit_7_position_7: '7'
+  circuit_7_rating: 20A
+  circuit_7_label_1: Unidentified
+  circuit_8_position_8: '8'
+  circuit_8_rating: 20A
+  circuit_8_label_1: Unidentified
+  circuit_9_position_9: '9'
+  circuit_9_rating: ~20A
+  circuit_9_label_1: Unidentified
+  circuit_10_position_10: '10'
+  circuit_10_rating: 15A
+  circuit_10_label_1: Unidentified
+  circuit_11_13_position_11: '11'
+  circuit_11_13_position_13: '13'
+  circuit_11_13_rating: 50A
+  circuit_11_13_label_1: Unidentified
+  circuit_12_position_12: '12'
+  circuit_12_rating: 15A
+  circuit_12_label_1: Unidentified
+  circuit_14_16_position_14: '14'
+  circuit_14_16_position_16: '16'
+  circuit_14_16_rating: ~30A
+  circuit_14_16_label_1: Unidentified
+  circuit_15_position_15: '15'
+  circuit_15_rating: 15A
+  circuit_15_label_1: Unidentified
+  circuit_17_19_position_17: '17'
+  circuit_17_19_position_19: '19'
+  circuit_17_19_rating: ~30A
+  circuit_17_19_label_1: AC
+  circuit_18_position_18: '18'
+  circuit_18_rating: ~20A
+  circuit_18_label_1: Unidentified
+  circuit_20_position_20: '20'
+  circuit_20_rating: ~20A
+  circuit_20_label_1: Unidentified
+  circuit_21_position_21: '21'
+  circuit_21_rating: ~15A
+  circuit_21_label_1: Unidentified
+  circuit_22_24_position_22: '22'
+  circuit_22_24_position_24: '24'
+  circuit_22_24_rating: ?A
+  circuit_22_24_label_1: Unidentified
+  circuit_23_position_23: '23'
+  circuit_23_rating: ~20A
+  circuit_23_label_1: Unidentified
+  note_1: Basement feeder order / source unresolved.
+  note_2: ~ faint rating; ? unknown. Markings unmapped.
+  note_3: Shared box = 2-pole. Covered = no breaker visible.
+  note_4: Not proof a circuit is de-energized.
 layout:
 - type: text
   field: panel_id
   box:
     x: 3
     y: 2
-    width: 67
-    height: 8
-  size_mm: 7
+    width: 15
+    height: 4.6
+  size_mm: 4.1
   weight: bold
   overflow: shrink
 - type: text
   field: panel_name
   box:
-    x: 3
-    y: 11
-    width: 67
-    height: 5
-  size_mm: 4
+    x: 20
+    y: 2.5
+    width: 50
+    height: 3.6
+  size_mm: 3.1
   weight: bold
-  overflow: shrink
-- type: text
-  field: location
-  box:
-    x: 3
-    y: 17
-    width: 67
-    height: 4
-  size_mm: 3
-  weight: normal
   overflow: shrink
 - type: text
   field: status
   box:
     x: 3
-    y: 23
+    y: 8
     width: 67
-    height: 4.2
-  size_mm: 3.2
-  weight: bold
-  overflow: shrink
-- type: text
-  field: disconnect_1
-  box:
-    x: 3
-    y: 29
-    width: 67
-    height: 3.6
-  size_mm: 2.6
+    height: 2.7
+  size_mm: 2.2
   weight: normal
   overflow: shrink
-- type: text
-  field: feed_1
+- type: rect
   box:
     x: 3
-    y: 32.7
-    width: 67
-    height: 3.6
+    y: 13.0
+    width: 32.5
+    height: 14.4
+- type: text
+  field: circuit_1_3_position_1
+  box:
+    x: 3.6
+    y: 13.45
+    width: 4.6
+    height: 3.1
   size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
-  field: capacity_1
+  field: circuit_1_3_position_3
   box:
-    x: 3
-    y: 36.4
-    width: 67
-    height: 3.6
+    x: 3.6
+    y: 20.65
+    width: 4.6
+    height: 3.1
   size_mm: 2.6
-  weight: normal
-  overflow: shrink
-- type: rule
-  thickness_mm: 0.3
-  box:
-    x: 3
-    y: 41.1
-    width: 67
-    height: 0.3
-- type: text
-  field: heading_positions
-  box:
-    x: 3
-    y: 43.1
-    width: 11
-    height: 3.3
-  size_mm: 2.3
-  weight: bold
-  overflow: shrink
-- type: text
-  field: heading_handle
-  box:
-    x: 15
-    y: 43.1
-    width: 12
-    height: 3.1
-  size_mm: 2.1
-  weight: bold
-  overflow: shrink
-- type: text
-  field: heading_label
-  box:
-    x: 29
-    y: 43.1
-    width: 41
-    height: 3.1
-  size_mm: 2.1
-  weight: bold
-  overflow: shrink
-- type: text
-  field: circuit_1_3_positions
-  box:
-    x: 3
-    y: 48.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_1_3_rating
   box:
-    x: 15
-    y: 48.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 3.6
+    y: 16.8
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_1_3_label_1
   box:
-    x: 29
-    y: 48.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 9
+    y: 18.43
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
   box:
-    x: 3
-    y: 53.1
-    width: 67
-    height: 0.3
+    x: 9
+    y: 26.7
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 13.0
+    width: 32.5
+    height: 7.2
 - type: text
-  field: circuit_5_positions
+  field: circuit_2_position_2
+  box:
+    x: 64.7
+    y: 13.45
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
+  weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_2_label_1
+  box:
+    x: 38.6
+    y: 14.95
+    width: 25.4
+    height: 2.6
+  size_mm: 2.1
+  weight: normal
+  overflow: shrink
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 19.5
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 20.2
+    width: 32.5
+    height: 7.2
+- type: text
+  field: circuit_4_position_4
+  box:
+    x: 64.7
+    y: 20.65
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
+  weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_4_label_1
+  box:
+    x: 38.6
+    y: 22.15
+    width: 25.4
+    height: 2.6
+  size_mm: 2.1
+  weight: normal
+  overflow: shrink
+- type: rule
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 26.7
+    width: 25.4
+    height: 0.18
+- type: rect
   box:
     x: 3
-    y: 55.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
+    y: 27.4
+    width: 32.5
+    height: 7.2
+- type: text
+  field: circuit_5_position_5
+  box:
+    x: 3.6
+    y: 27.85
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_5_rating
   box:
-    x: 15
-    y: 55.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 3.6
+    y: 31.2
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_5_label_1
   box:
-    x: 29
-    y: 55.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 9
+    y: 29.22
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
   box:
-    x: 3
-    y: 60.1
-    width: 67
-    height: 0.3
+    x: 9
+    y: 33.9
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 27.4
+    width: 32.5
+    height: 7.2
 - type: text
-  field: circuit_6_positions
+  field: circuit_6_position_6
   box:
-    x: 3
-    y: 62.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
+    x: 64.7
+    y: 27.85
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_6_rating
   box:
-    x: 15
-    y: 62.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 64.7
+    y: 31.2
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_6_label_1
   box:
-    x: 29
-    y: 62.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 38.6
+    y: 29.22
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 33.9
+    width: 25.4
+    height: 0.18
+- type: rect
   box:
     x: 3
-    y: 67.1
-    width: 67
-    height: 0.3
+    y: 34.6
+    width: 32.5
+    height: 7.2
 - type: text
-  field: circuit_7_positions
+  field: circuit_7_position_7
   box:
-    x: 3
-    y: 69.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
+    x: 3.6
+    y: 35.05
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_7_rating
   box:
-    x: 15
-    y: 69.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 3.6
+    y: 38.4
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_7_label_1
   box:
-    x: 29
-    y: 69.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 9
+    y: 36.43
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
   box:
-    x: 3
-    y: 74.1
-    width: 67
-    height: 0.3
+    x: 9
+    y: 41.1
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 34.6
+    width: 32.5
+    height: 7.2
 - type: text
-  field: circuit_8_positions
+  field: circuit_8_position_8
   box:
-    x: 3
-    y: 76.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
+    x: 64.7
+    y: 35.05
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_8_rating
   box:
-    x: 15
-    y: 76.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 64.7
+    y: 38.4
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_8_label_1
   box:
-    x: 29
-    y: 76.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 38.6
+    y: 36.43
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 41.1
+    width: 25.4
+    height: 0.18
+- type: rect
   box:
     x: 3
-    y: 81.1
-    width: 67
-    height: 0.3
+    y: 41.8
+    width: 32.5
+    height: 7.2
 - type: text
-  field: circuit_9_positions
+  field: circuit_9_position_9
   box:
-    x: 3
-    y: 83.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
+    x: 3.6
+    y: 42.25
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_9_rating
   box:
-    x: 15
-    y: 83.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 3.6
+    y: 45.6
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_9_label_1
   box:
-    x: 29
-    y: 83.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 9
+    y: 43.62
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
   box:
-    x: 3
-    y: 88.1
-    width: 67
-    height: 0.3
+    x: 9
+    y: 48.3
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 41.8
+    width: 32.5
+    height: 7.2
 - type: text
-  field: circuit_10_positions
+  field: circuit_10_position_10
   box:
-    x: 3
-    y: 90.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
+    x: 64.7
+    y: 42.25
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_10_rating
   box:
-    x: 15
-    y: 90.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 64.7
+    y: 45.6
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_10_label_1
   box:
-    x: 29
-    y: 90.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 38.6
+    y: 43.62
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 48.3
+    width: 25.4
+    height: 0.18
+- type: rect
   box:
     x: 3
-    y: 95.1
-    width: 67
-    height: 0.3
+    y: 49.0
+    width: 32.5
+    height: 14.4
 - type: text
-  field: circuit_11_13_positions
+  field: circuit_11_13_position_11
   box:
-    x: 3
-    y: 97.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
+    x: 3.6
+    y: 49.45
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
+  weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_11_13_position_13
+  box:
+    x: 3.6
+    y: 56.65
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_11_13_rating
   box:
-    x: 15
-    y: 97.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 3.6
+    y: 52.8
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_11_13_label_1
   box:
-    x: 29
-    y: 97.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 9
+    y: 54.42
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
   box:
-    x: 3
-    y: 102.1
-    width: 67
-    height: 0.3
+    x: 9
+    y: 62.7
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 49.0
+    width: 32.5
+    height: 7.2
 - type: text
-  field: circuit_12_positions
+  field: circuit_12_position_12
   box:
-    x: 3
-    y: 104.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
+    x: 64.7
+    y: 49.45
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_12_rating
   box:
-    x: 15
-    y: 104.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 64.7
+    y: 52.8
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_12_label_1
   box:
-    x: 29
-    y: 104.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 38.6
+    y: 50.83
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
   box:
-    x: 3
-    y: 109.1
-    width: 67
-    height: 0.3
+    x: 38.6
+    y: 55.5
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 56.2
+    width: 32.5
+    height: 14.4
 - type: text
-  field: circuit_14_16_positions
+  field: circuit_14_16_position_14
   box:
-    x: 3
-    y: 111.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
+    x: 64.7
+    y: 56.65
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
+  weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_14_16_position_16
+  box:
+    x: 64.7
+    y: 63.85
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_14_16_rating
   box:
-    x: 15
-    y: 111.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 64.7
+    y: 60.0
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_14_16_label_1
   box:
-    x: 29
-    y: 111.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 38.6
+    y: 61.62
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 69.9
+    width: 25.4
+    height: 0.18
+- type: rect
   box:
     x: 3
-    y: 116.1
-    width: 67
-    height: 0.3
+    y: 63.4
+    width: 32.5
+    height: 7.2
 - type: text
-  field: circuit_15_positions
+  field: circuit_15_position_15
   box:
-    x: 3
-    y: 118.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
+    x: 3.6
+    y: 63.85
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_15_rating
   box:
-    x: 15
-    y: 118.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 3.6
+    y: 67.2
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_15_label_1
   box:
-    x: 29
-    y: 118.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 9
+    y: 65.22
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 9
+    y: 69.9
+    width: 25.4
+    height: 0.18
+- type: rect
   box:
     x: 3
-    y: 123.1
-    width: 67
-    height: 0.3
+    y: 70.6
+    width: 32.5
+    height: 14.4
 - type: text
-  field: circuit_17_19_positions
+  field: circuit_17_19_position_17
   box:
-    x: 3
-    y: 125.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
+    x: 3.6
+    y: 71.05
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
+  weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_17_19_position_19
+  box:
+    x: 3.6
+    y: 78.25
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_17_19_rating
   box:
-    x: 15
-    y: 125.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 3.6
+    y: 74.4
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_17_19_label_1
   box:
-    x: 29
-    y: 125.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 9
+    y: 76.02
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
   box:
-    x: 3
-    y: 130.1
-    width: 67
-    height: 0.3
+    x: 9
+    y: 84.3
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 70.6
+    width: 32.5
+    height: 7.2
 - type: text
-  field: circuit_18_positions
+  field: circuit_18_position_18
   box:
-    x: 3
-    y: 132.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
+    x: 64.7
+    y: 71.05
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_18_rating
   box:
-    x: 15
-    y: 132.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 64.7
+    y: 74.4
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_18_label_1
   box:
-    x: 29
-    y: 132.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 38.6
+    y: 72.42
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
   box:
-    x: 3
-    y: 137.1
-    width: 67
-    height: 0.3
+    x: 38.6
+    y: 77.1
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 77.8
+    width: 32.5
+    height: 7.2
 - type: text
-  field: circuit_20_positions
+  field: circuit_20_position_20
   box:
-    x: 3
-    y: 139.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
+    x: 64.7
+    y: 78.25
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_20_rating
   box:
-    x: 15
-    y: 139.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 64.7
+    y: 81.6
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_20_label_1
   box:
-    x: 29
-    y: 139.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 38.6
+    y: 79.62
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 84.3
+    width: 25.4
+    height: 0.18
+- type: rect
   box:
     x: 3
-    y: 144.1
-    width: 67
-    height: 0.3
+    y: 85.0
+    width: 32.5
+    height: 7.2
 - type: text
-  field: circuit_21_positions
+  field: circuit_21_position_21
   box:
-    x: 3
-    y: 146.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
+    x: 3.6
+    y: 85.45
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_21_rating
   box:
-    x: 15
-    y: 146.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 3.6
+    y: 88.8
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_21_label_1
   box:
-    x: 29
-    y: 146.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 9
+    y: 86.83
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
   box:
-    x: 3
-    y: 151.1
-    width: 67
-    height: 0.3
+    x: 9
+    y: 91.5
+    width: 25.4
+    height: 0.18
+- type: rect
+  box:
+    x: 37.5
+    y: 85.0
+    width: 32.5
+    height: 14.4
 - type: text
-  field: circuit_22_24_positions
+  field: circuit_22_24_position_22
   box:
-    x: 3
-    y: 153.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
+    x: 64.7
+    y: 85.45
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
+  weight: bold
+  overflow: shrink
+- type: text
+  field: circuit_22_24_position_24
+  box:
+    x: 64.7
+    y: 92.65
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_22_24_rating
   box:
-    x: 15
-    y: 153.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 64.7
+    y: 88.8
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_22_24_label_1
   box:
-    x: 29
-    y: 153.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 38.6
+    y: 90.42
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
+  box:
+    x: 38.6
+    y: 98.7
+    width: 25.4
+    height: 0.18
+- type: rect
   box:
     x: 3
-    y: 158.1
-    width: 67
-    height: 0.3
+    y: 92.2
+    width: 32.5
+    height: 7.2
 - type: text
-  field: circuit_23_positions
+  field: circuit_23_position_23
   box:
-    x: 3
-    y: 160.1
-    width: 11
-    height: 4.1
-  size_mm: 3.1
+    x: 3.6
+    y: 92.65
+    width: 4.6
+    height: 3.1
+  size_mm: 2.6
   weight: bold
   overflow: shrink
 - type: text
   field: circuit_23_rating
   box:
-    x: 15
-    y: 160.1
-    width: 12
-    height: 3.9
-  size_mm: 2.9
+    x: 3.6
+    y: 96.0
+    width: 4.6
+    height: 2.15
+  size_mm: 1.65
   weight: normal
   overflow: shrink
 - type: text
   field: circuit_23_label_1
   box:
-    x: 29
-    y: 160.1
-    width: 41
-    height: 4
-  size_mm: 3
+    x: 9
+    y: 94.03
+    width: 25.4
+    height: 2.85
+  size_mm: 2.35
   weight: normal
   overflow: shrink
 - type: rule
-  thickness_mm: 0.3
+  thickness_mm: 0.18
+  dotted: true
   box:
-    x: 3
-    y: 165.1
-    width: 67
-    height: 0.3
+    x: 9
+    y: 98.7
+    width: 25.4
+    height: 0.18
 - type: text
-  field: covered_1
+  field: note_1
   box:
     x: 3
-    y: 168.1
+    y: 101.4
     width: 67
-    height: 3.6
-  size_mm: 2.6
+    height: 2.4
+  size_mm: 1.9
   weight: normal
   overflow: shrink
 - type: text
-  field: covered_note_1
+  field: note_2
   box:
     x: 3
-    y: 171.8
+    y: 104.2
     width: 67
-    height: 3.4
-  size_mm: 2.4
+    height: 2.4
+  size_mm: 1.9
   weight: normal
   overflow: shrink
 - type: text
-  field: rating_key_1
+  field: note_3
   box:
     x: 3
-    y: 175.3
+    y: 107.0
     width: 67
-    height: 3.4
-  size_mm: 2.4
+    height: 2.4
+  size_mm: 1.9
   weight: normal
   overflow: shrink
 - type: text
-  field: unmapped_1
+  field: note_4
   box:
     x: 3
-    y: 178.8
+    y: 109.8
     width: 67
-    height: 3.4
-  size_mm: 2.4
+    height: 2.4
+  size_mm: 1.9
   weight: normal
-  overflow: shrink
-- type: text
-  field: unmapped_2
-  box:
-    x: 3
-    y: 182.3
-    width: 67
-    height: 3.4
-  size_mm: 2.4
-  weight: normal
-  overflow: shrink
-- type: text
-  field: source_1
-  box:
-    x: 3
-    y: 187.8
-    width: 67
-    height: 3.4
-  size_mm: 2.4
-  weight: normal
-  overflow: shrink
-- type: text
-  field: safety_1
-  box:
-    x: 3
-    y: 191.3
-    width: 67
-    height: 3.6
-  size_mm: 2.6
-  weight: bold
   overflow: shrink
