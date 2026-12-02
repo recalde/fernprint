@@ -2,10 +2,9 @@
 # Edit that registry and regenerate with knowledge/electrical/generate.py.
 id: panel.house-ep-00
 schema_version: 1
-template_version: 1.7.0
+template_version: 1.8.0
 name: EP-00 / West Primary Panel
-description: 42-space circuit directory with breaker type and equipment identification. Odd positions
-  left, even right; shared boxes identify two-pole breakers.
+description: 42-space circuit directory; unused tail summarized by position ranges. 2 ruled note lines.
 category: panel
 tags:
 - electrical
@@ -13,9 +12,9 @@ tags:
 media:
   supported_widths_mm:
   - 80
-  default_height_mm: 174.7
-  min_height_mm: 174.7
-  max_height_mm: 174.7
+  default_height_mm: 113.5
+  min_height_mm: 113.5
+  max_height_mm: 113.5
 fields:
 - key: electrical_symbol
   type: text
@@ -125,6 +124,14 @@ fields:
   type: text
   label: Circuit 14 16 label 2
   default: Subpanel
+- key: empty_range_left
+  type: text
+  label: Empty range left
+  default: 17 .. 41
+- key: empty_range_right
+  type: text
+  label: Empty range right
+  default: 18 .. 42
 - key: equipment_brand
   type: text
   label: Equipment brand
@@ -141,6 +148,10 @@ fields:
   type: text
   label: Equipment detail 3
   default: 'Main disconnect: 200A'
+- key: notes_heading
+  type: text
+  label: Notes heading
+  default: NOTES
 styles:
 - technical
 sample_data:
@@ -171,10 +182,13 @@ sample_data:
   circuit_14_16_rating: 90A
   circuit_14_16_label_1: EP-03 Third Floor
   circuit_14_16_label_2: Subpanel
+  empty_range_left: 17 .. 41
+  empty_range_right: 18 .. 42
   equipment_brand: Square D
   equipment_detail_1: 'Breaker type: QO'
   equipment_detail_2: 'Cover: QOC42UF / Series S01'
   equipment_detail_3: 'Main disconnect: 200A'
+  notes_heading: NOTES
 layout:
 - type: rect
   box:
@@ -661,13 +675,24 @@ layout:
     y: 71.8
     width: 32.5
     height: 6.6
+- type: text
+  field: empty_range_left
+  box:
+    x: 4.2
+    y: 72.9
+    width: 30.1
+    height: 3.0
+  size_mm: 2.5
+  weight: normal
+  overflow: shrink
+  fill: black
 - type: rule
   thickness_mm: 0.12
   dotted: true
   box:
-    x: 9
+    x: 4.2
     y: 77.7
-    width: 25.4
+    width: 30.1
     height: 0.18
 - type: rect
   box:
@@ -675,355 +700,30 @@ layout:
     y: 71.8
     width: 32.5
     height: 6.6
+- type: text
+  field: empty_range_right
+  box:
+    x: 38.7
+    y: 72.9
+    width: 30.1
+    height: 3.0
+  size_mm: 2.5
+  weight: normal
+  overflow: shrink
+  fill: black
 - type: rule
   thickness_mm: 0.12
   dotted: true
   box:
-    x: 38.6
+    x: 38.7
     y: 77.7
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 3
-    y: 78.4
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 9
-    y: 84.3
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 37.5
-    y: 78.4
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 38.6
-    y: 84.3
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 3
-    y: 85.0
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 9
-    y: 90.9
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 37.5
-    y: 85.0
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 38.6
-    y: 90.9
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 3
-    y: 91.6
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 9
-    y: 97.5
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 37.5
-    y: 91.6
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 38.6
-    y: 97.5
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 3
-    y: 98.2
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 9
-    y: 104.1
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 37.5
-    y: 98.2
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 38.6
-    y: 104.1
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 3
-    y: 104.8
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 9
-    y: 110.7
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 37.5
-    y: 104.8
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 38.6
-    y: 110.7
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 3
-    y: 111.4
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 9
-    y: 117.3
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 37.5
-    y: 111.4
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 38.6
-    y: 117.3
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 3
-    y: 118.0
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 9
-    y: 123.9
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 37.5
-    y: 118.0
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 38.6
-    y: 123.9
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 3
-    y: 124.6
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 9
-    y: 130.5
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 37.5
-    y: 124.6
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 38.6
-    y: 130.5
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 3
-    y: 131.2
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 9
-    y: 137.1
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 37.5
-    y: 131.2
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 38.6
-    y: 137.1
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 3
-    y: 137.8
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 9
-    y: 143.7
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 37.5
-    y: 137.8
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 38.6
-    y: 143.7
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 3
-    y: 144.4
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 9
-    y: 150.3
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 37.5
-    y: 144.4
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 38.6
-    y: 150.3
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 3
-    y: 151.0
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 9
-    y: 156.9
-    width: 25.4
-    height: 0.18
-- type: rect
-  box:
-    x: 37.5
-    y: 151.0
-    width: 32.5
-    height: 6.6
-- type: rule
-  thickness_mm: 0.12
-  dotted: true
-  box:
-    x: 38.6
-    y: 156.9
-    width: 25.4
+    width: 30.1
     height: 0.18
 - type: text
   field: equipment_brand
   box:
     x: 3
-    y: 160.6
+    y: 81.4
     width: 67
     height: 3.0
   size_mm: 2.5
@@ -1034,7 +734,7 @@ layout:
   field: equipment_detail_1
   box:
     x: 3
-    y: 164.4
+    y: 85.2
     width: 67
     height: 2.6
   size_mm: 2.1
@@ -1045,7 +745,7 @@ layout:
   field: equipment_detail_2
   box:
     x: 3
-    y: 167.5
+    y: 88.3
     width: 67
     height: 2.6
   size_mm: 2.1
@@ -1056,10 +756,37 @@ layout:
   field: equipment_detail_3
   box:
     x: 3
-    y: 170.6
+    y: 91.4
     width: 67
     height: 2.6
   size_mm: 2.1
   weight: normal
   overflow: shrink
   fill: black
+- type: text
+  field: notes_heading
+  box:
+    x: 3
+    y: 96.5
+    width: 67
+    height: 2.5
+  size_mm: 2
+  weight: bold
+  overflow: shrink
+  fill: black
+- type: rule
+  thickness_mm: 0.12
+  dotted: true
+  box:
+    x: 3
+    y: 104.5
+    width: 67
+    height: 0.18
+- type: rule
+  thickness_mm: 0.12
+  dotted: true
+  box:
+    x: 3
+    y: 110.5
+    width: 67
+    height: 0.18
