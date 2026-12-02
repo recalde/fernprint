@@ -34,10 +34,13 @@ def _decorate(row: dict) -> dict:
     fields["cpu_short"] = _cpu_short(str(fields.get("cpu") or ""))
     fields["tag"] = _tag(str(fields.get("os_role") or ""))
     fields["maker_model"] = " ".join(part for part in (maker, model) if part)
-    fields["ram_role"] = "  ·  ".join(
-        part for part in (str(fields.get("ram") or "").strip(), str(fields.get("os_role") or "").strip()) if part
-    )
+    ram = str(fields.get("ram") or "").strip()
+    role = str(fields.get("os_role") or "").strip()
+    fields["ram_role"] = "  ·  ".join(part for part in (ram, role) if part)
+    fields["spec_line"] = " | ".join(part for part in (ram, role) if part)
     fields.setdefault("subtitle", "a 1fern machine")
+    fields.setdefault("banner", "1fern")
+    fields.setdefault("qr", hostname)
     copy = dict(row)
     copy["fields"] = fields
     return copy
