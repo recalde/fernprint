@@ -7,6 +7,9 @@ RUN npm run build
 
 FROM ghcr.io/astral-sh/uv:python3.12-bookworm AS api
 WORKDIR /app
+# Pin the existing MIT-licensed X3 tool and its license; no host checkout dependency.
+ADD --checksum=sha256:7d5ce2d03f243f13ba0b4ff2cbdae8c2aa61280377ae785614b587ca2776fc70 https://raw.githubusercontent.com/Nr44suessauer/ThermalPrinterX3/38c1bf2e4351681818408ea974a49e0a89b55313/x3print.py /opt/thermal-printer-x3/x3print.py
+ADD --checksum=sha256:d8453b235e6d644b5f0599d6f8f4d631a9eada3a8970a185de21db35d2857e72 https://raw.githubusercontent.com/Nr44suessauer/ThermalPrinterX3/38c1bf2e4351681818408ea974a49e0a89b55313/LICENSE /opt/thermal-printer-x3/LICENSE
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libcairo2 libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 \
     fonts-dejavu-core curl openssh-client \

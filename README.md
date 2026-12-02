@@ -46,16 +46,23 @@ uv run pytest -q
 cd apps/web && npm run build
 ```
 
-## Physical print (M0 silver path)
+## Physical printing
 
-Studio and virtual jobs run on devlab. The ORGBRO X3 is at **Lyre** — pair from
-`ssh living-room`, then:
+Studio and the **ORGBRO X3 (devlab-01)** now use devlab's USB Bluetooth dongle
+directly. Open the Studio on port **8050**, choose that printer, and print.
+Adapter **58:D8:12:72:DE:39** is selected explicitly; the printer MAC is
+**05:04:00:00:CF:D6**. Lyre is no longer in the print path.
 
-```bash
-./scripts/lyre-print-artifact.sh <artifact-id>
-```
+Compose uses host networking for Linux RFCOMM sockets and keeps the website on
+port 8050. It does not require a privileged container or an SSH key mount.
+The image includes a checksum-pinned ThermalPrinterX3 tool and its MIT license.
+The native development command above needs `FERNPRINT_X3_TRANSPORT=local`,
+`FERNPRINT_X3_ADAPTER=58:D8:12:72:DE:39`, and a local
+`FERNPRINT_X3_SCRIPT_PATH` pointing to that pinned tool to use this same route.
 
-See [docs/hardware/README.md](docs/hardware/README.md) for Bluetooth pairing (PIN `0000`).
+See [hardware setup and verification](docs/hardware/README.md). The explicitly
+named `lyre-print-artifact.sh` and `pair-x3-lyre.sh` helpers are historical
+rollback tools and still target Lyre when invoked.
 
 ## Deploy scope
 

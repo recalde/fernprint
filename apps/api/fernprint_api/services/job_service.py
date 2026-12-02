@@ -4,17 +4,15 @@ import asyncio
 import json
 from pathlib import Path
 
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
-
-from fernprint_printer_drivers.orgbro import X3_PRINTER_ID, OrgbroX3Driver
-from fernprint_printer_drivers.virtual import VirtualPrinterDriver
-
 from fernprint_api.config import settings
 from fernprint_api.models import PrintJob, PrintJobState
 from fernprint_api.paths import resolve_data_path
 from fernprint_api.services.render_service import create_render
 from fernprint_api.template_store import get_template
+from fernprint_printer_drivers.orgbro import X3_PRINTER_ID, OrgbroX3Driver
+from fernprint_printer_drivers.virtual import VirtualPrinterDriver
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 
 def _virtual_dir() -> Path:
@@ -154,28 +152,36 @@ async def _create_and_run(
     return job
 
 
-def list_printers() -> list[dict[str, str]]:
-    printers = [{"id": "virtual:default", "name": "Virtual printer", "kind": "virtual"}]
-    driver = OrgbroX3Driver(
+def _x3_driver() -> OrgbroX3Driver:
+    return OrgbroX3Driver(
         ssh_target=settings.x3_ssh_target,
         mac=settings.x3_mac,
         remote_dir=settings.x3_remote_dir,
         identity=settings.x3_ssh_identity or None,
+        transport=settings.x3_transport,
+        adapter=settings.x3_adapter,
+        script_path=str(settings.x3_script_path),
     )
+
+
+def list_printers() -> list[dict[str, str]]:
+    printers = [{"id": "virtual:default", "name": "Virtual printer", "kind": "virtual"}]
+    driver = _x3_driver()
     if X3_PRINTER_ID in driver.discover():
         printers.append(
-            {"id": X3_PRINTER_ID, "name": "ORGBRO X3 (Lyre)", "kind": "orgbro-x3"}
+            {
+                "id": X3_PRINTER_ID,
+                "name": "ORGBRO X3 (devlab-01)"
+                if settings.x3_transport == "local"
+                else "ORGBRO X3 (SSH)",
+                "kind": "orgbro-x3",
+            }
         )
     return printers
 
 
 async def _execute_x3(session: AsyncSession, job: PrintJob, print_path: str) -> None:
-    driver = OrgbroX3Driver(
-        ssh_target=settings.x3_ssh_target,
-        mac=settings.x3_mac,
-        remote_dir=settings.x3_remote_dir,
-        identity=settings.x3_ssh_identity or None,
-    )
+    driver = _x3_driver()
     job.state = PrintJobState.SENDING.value
     await session.commit()
     outcome = driver.print_raster(job.printer_id, Path(print_path), job.copy_count)

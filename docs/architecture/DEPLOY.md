@@ -9,10 +9,16 @@
 | House LAN | `10.1.1.227` |
 | Operator account | `recalde` |
 | Repo path | `/home/recalde/workspaces/fernprint` |
-| Compose publish | **8050** → container 8000 |
+| Studio/API port | **8050**, Docker host networking |
 | Data | `/home/recalde/workspaces/fernprint/data` bind-mounted to `/data` |
-| Printer | **Virtual** driver only (`FERNPRINT_VIRTUAL_DIR`) |
+| Printer | Virtual driver plus **ORGBRO X3 (devlab-01)** through USB Bluetooth `58:D8:12:72:DE:39` |
 | Auth | None (slice); see ADR-004 |
+
+Since December 1, 2026, Compose uses the host network namespace for local
+Bluetooth RFCOMM sockets. Uvicorn and the healthcheck use **8050** directly;
+there is no Docker `ports` mapping. No privileged-container setting or SSH key
+mount is needed. Printer configuration and verification are in
+[`../hardware/README.md`](../hardware/README.md).
 
 **Workflow from a remote desk:**
 
@@ -43,4 +49,3 @@ Checklist before cutover (documentation only):
 - No apps-01 / host-01 / host-02 deployment
 - No Cloudflare tunnel or `print.1fern.com` route
 - No Authentik application
-- No Bluetooth from devlab VM for production prints

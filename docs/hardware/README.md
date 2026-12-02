@@ -1,12 +1,45 @@
 # Hardware — ORGBRO X3 (M0 / M2)
 
-MVP uses the **virtual printer** on devlab-01 only. Physical Bluetooth printing remains
-**M0/M2 gate** work until pairing and a real print test succeed on an edge host.
+## Current connection — devlab USB dongle, December 1, 2026
 
-## Printer location
+The ORGBRO X3 now prints **directly from devlab-01**, replacing the Lyre SSH
+bridge. The user confirmed the first test label printed. Its clipped `Active`
+text exposed an existing template-width bug, corrected in
+`notebook.project-header` version **1.0.1**; its title/rule, status and QR now
+stay inside the 864-dot media profile. A corrected test was sent afterward.
 
-The ORGBRO X3 is at **Lyre** — living-room side table (`10.1.1.x` Wi‑Fi, UniFi client
-`lyre`). It is **not** next to devlab-01.
+| Item | Verified value |
+| --- | --- |
+| USB Bluetooth controller | `58:D8:12:72:DE:39`, currently `hci1`, USB `3625:010b` |
+| Built-in controller | `60:DD:8E:75:2E:E2`; not selected for X3 jobs |
+| Printer | `05:04:00:00:CF:D6`, name `X3`, RFCOMM channel 1 |
+| Studio | `http://devlab-01.1fern.com:8050/` |
+| Printer choice | **ORGBRO X3 (devlab-01)**, stable ID `orgbro:x3` |
+| Driver | `FERNPRINT_X3_TRANSPORT=local`; socket bound to the USB controller MAC |
+| Runtime | Docker host network namespace, non-privileged, no Lyre key mount |
+| Bluetooth service | Enabled and active on devlab |
+| Protocol probe | Firmware (`0x11`) and status (`0x10`) replies received from the container |
+
+The adapter is selected by MAC rather than `hci1`, since Linux can assign a
+different index after reboot. A missing adapter/tool fails the job; local mode
+does not fall back to Lyre or the built-in radio. This X3 can communicate
+without a persistent Bluetooth bond, as in the earlier Lyre sessions.
+
+Docker includes `x3print.py` and its license from upstream commit
+`38c1bf2e4351681818408ea974a49e0a89b55313`, with SHA-256 checks in the
+Dockerfile. The existing **864-dot width, 24 feed steps, 120-second send timeout
+and four-second connection hold** remain in use.
+
+Relevant configuration is in `compose.yaml`. SSH transport remains available
+only when explicitly configured with `FERNPRINT_X3_TRANSPORT=ssh` and an SSH
+target, remote directory and identity mount. The sections below are historical
+discovery and Lyre setup records; they do not describe the active print path.
+
+## Historical printer location and discovery
+
+The ORGBRO X3 was previously at **Lyre**, on the living-room side table
+(`10.1.1.x` Wi‑Fi, UniFi client `lyre`). During those earlier sessions it was
+not next to devlab-01.
 
 ## Studio vs edge (deployment split)
 

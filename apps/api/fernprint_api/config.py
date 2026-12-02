@@ -45,6 +45,16 @@ class Settings(BaseSettings):
         default="",
         validation_alias=AliasChoices("x3_ssh_identity", "FERNPRINT_X3_SSH_IDENTITY"),
     )
+    x3_transport: str = Field(
+        default="ssh", validation_alias=AliasChoices("x3_transport", "FERNPRINT_X3_TRANSPORT")
+    )
+    x3_adapter: str = Field(
+        default="", validation_alias=AliasChoices("x3_adapter", "FERNPRINT_X3_ADAPTER")
+    )
+    x3_script_path: str = Field(
+        default="/opt/thermal-printer-x3/x3print.py",
+        validation_alias=AliasChoices("x3_script_path", "FERNPRINT_X3_SCRIPT_PATH"),
+    )
     host: str = "0.0.0.0"
     port: int = 8000
     media_profile: str = "80mm_continuous_adhesive"

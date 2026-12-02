@@ -3,18 +3,19 @@
 
 services:
   fernprint:
+    image: fernprint-fernprint:devlab-bluetooth
     build:
       context: .
       dockerfile: Dockerfile
     container_name: fernprint
-    ports:
-      - "8050:8000"
+    # RFCOMM needs the host Bluetooth network namespace, not USB device passthrough.
+    network_mode: host
+    command: ["uv", "run", "--package", "fernprint-api", "uvicorn", "fernprint_api.main:app", "--host", "0.0.0.0", "--port", "8050"]
     volumes:
       # Durable state on devlab paths (repo-adjacent data dir)
       - /home/recalde/workspaces/fernprint/data:/data
       - /home/recalde/workspaces/fernprint/templates:/app/templates:ro
       - /home/recalde/workspaces/fernprint/examples:/app/examples:ro
-      - /home/recalde/.ssh/living-room:/run/fernprint/living-room:ro
     environment:
       DATABASE_URL: sqlite+aiosqlite:////data/fernprint.db
       ARTIFACT_DIR: /data/artifacts
@@ -22,13 +23,13 @@ services:
       TEMPLATES_DIR: /app/templates
       COMPUTERS_DIR: /app/examples/computers
       FERNPRINT_X3_MAC: "05:04:00:00:CF:D6"
-      FERNPRINT_X3_SSH_TARGET: lyre@lyre.1fern.com
-      FERNPRINT_X3_SSH_IDENTITY: /run/fernprint/living-room
-      FERNPRINT_X3_REMOTE_DIR: ~/ThermalPrinterX3
+      FERNPRINT_X3_TRANSPORT: local
+      FERNPRINT_X3_ADAPTER: "58:D8:12:72:DE:39"
+      FERNPRINT_X3_SSH_TARGET: ""
       HOST: 0.0.0.0
-      PORT: "8000"
+      PORT: "8050"
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/v1/health"]
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8050/api/v1/health"]
       interval: 30s
       timeout: 5s
       retries: 3
