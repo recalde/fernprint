@@ -2,7 +2,7 @@
 # Edit that registry and regenerate with knowledge/electrical/generate.py.
 id: panel.house-ep-01
 schema_version: 1
-template_version: 1.6.0
+template_version: 1.7.0
 name: EP-01 / Southeast Subpanel
 description: 12-space circuit directory with breaker type and equipment identification. Odd positions
   left, even right; shared boxes identify two-pole breakers.
@@ -13,10 +13,14 @@ tags:
 media:
   supported_widths_mm:
   - 80
-  default_height_mm: 64.0
-  min_height_mm: 64.0
-  max_height_mm: 64.0
+  default_height_mm: 83.4
+  min_height_mm: 83.4
+  max_height_mm: 83.4
 fields:
+- key: electrical_symbol
+  type: text
+  label: Electrical symbol
+  default: ⚡
 - key: panel_id
   type: text
   label: Panel id
@@ -25,6 +29,14 @@ fields:
   type: text
   label: Panel name
   default: Southeast Subpanel
+- key: directory_heading
+  type: text
+  label: Directory heading
+  default: CIRCUIT DIRECTORY
+- key: directory_spaces
+  type: text
+  label: Directory spaces
+  default: 12 SPACES
 - key: circuit_1_position_1
   type: text
   label: Circuit 1 position 1
@@ -124,8 +136,11 @@ fields:
 styles:
 - technical
 sample_data:
+  electrical_symbol: ⚡
   panel_id: EP-01
   panel_name: Southeast Subpanel
+  directory_heading: CIRCUIT DIRECTORY
+  directory_spaces: 12 SPACES
   circuit_1_position_1: '1'
   circuit_1_rating: 20A
   circuit_1_label_1: Refrigerator
@@ -151,417 +166,490 @@ sample_data:
   equipment_detail_1: 'Breaker type: HOM'
   equipment_detail_2: 'Cover: HOMC12UC / Series S01'
 layout:
-- type: text
-  field: panel_id
-  box:
-    x: 3
-    y: 2
-    width: 15
-    height: 4.6
-  size_mm: 4.1
-  weight: bold
-  overflow: shrink
-- type: text
-  field: panel_name
-  box:
-    x: 20
-    y: 2.5
-    width: 50
-    height: 3.6
-  size_mm: 3.1
-  weight: bold
-  overflow: shrink
 - type: rect
   box:
     x: 3
-    y: 9.0
+    y: 2
+    width: 9
+    height: 10
+- type: rect
+  fill: true
+  stroke: false
+  box:
+    x: 13
+    y: 2
+    width: 57
+    height: 10
+- type: text
+  field: electrical_symbol
+  box:
+    x: 4.1
+    y: 3.2
+    width: 7
+    height: 6.7
+  size_mm: 6.2
+  weight: normal
+  overflow: shrink
+  fill: black
+- type: text
+  field: panel_id
+  box:
+    x: 15
+    y: 4
+    width: 15
+    height: 4.2
+  size_mm: 3.7
+  weight: bold
+  overflow: shrink
+  fill: white
+- type: text
+  field: panel_name
+  box:
+    x: 32
+    y: 4.6
+    width: 36
+    height: 3.3
+  size_mm: 2.8
+  weight: bold
+  overflow: shrink
+  fill: white
+- type: text
+  field: directory_heading
+  box:
+    x: 3
+    y: 14.2
+    width: 45
+    height: 2.5
+  size_mm: 2
+  weight: bold
+  overflow: shrink
+  fill: black
+- type: text
+  field: directory_spaces
+  box:
+    x: 55
+    y: 14.2
+    width: 15
+    height: 2.5
+  size_mm: 2
+  weight: bold
+  overflow: shrink
+  fill: black
+- type: rect
+  box:
+    x: 3
+    y: 19.0
     width: 32.5
-    height: 7.2
+    height: 8.4
 - type: text
   field: circuit_1_position_1
   box:
     x: 3.6
-    y: 9.45
+    y: 19.45
     width: 4.6
-    height: 3.1
-  size_mm: 2.6
+    height: 3.3
+  size_mm: 2.8
   weight: bold
   overflow: shrink
+  fill: black
 - type: text
   field: circuit_1_rating
   box:
     x: 3.6
-    y: 12.8
+    y: 23.3
     width: 4.6
-    height: 2.15
-  size_mm: 1.65
+    height: 2.3
+  size_mm: 1.8
   weight: normal
   overflow: shrink
+  fill: black
 - type: text
   field: circuit_1_label_1
   box:
     x: 9
-    y: 10.82
+    y: 21.15
     width: 25.4
-    height: 2.85
-  size_mm: 2.35
+    height: 3.1
+  size_mm: 2.6
   weight: normal
   overflow: shrink
+  fill: black
 - type: rule
-  thickness_mm: 0.18
+  thickness_mm: 0.12
   dotted: true
   box:
     x: 9
-    y: 15.5
+    y: 26.7
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 37.5
-    y: 9.0
+    y: 19.0
     width: 32.5
-    height: 7.2
+    height: 8.4
 - type: text
   field: circuit_2_position_2
   box:
     x: 64.7
-    y: 9.45
+    y: 19.45
     width: 4.6
-    height: 3.1
-  size_mm: 2.6
+    height: 3.3
+  size_mm: 2.8
   weight: bold
   overflow: shrink
+  fill: black
 - type: text
   field: circuit_2_rating
   box:
     x: 64.7
-    y: 12.8
+    y: 23.3
     width: 4.6
-    height: 2.15
-  size_mm: 1.65
+    height: 2.3
+  size_mm: 1.8
   weight: normal
   overflow: shrink
+  fill: black
 - type: text
   field: circuit_2_label_1
   box:
     x: 38.6
-    y: 9.5
+    y: 19.65
     width: 25.4
-    height: 2.85
-  size_mm: 2.35
+    height: 3.1
+  size_mm: 2.6
   weight: normal
   overflow: shrink
+  fill: black
 - type: text
   field: circuit_2_label_2
   box:
     x: 38.6
-    y: 12.15
+    y: 22.65
     width: 25.4
-    height: 2.85
-  size_mm: 2.35
+    height: 3.1
+  size_mm: 2.6
   weight: normal
   overflow: shrink
+  fill: black
 - type: rule
-  thickness_mm: 0.18
+  thickness_mm: 0.12
   dotted: true
   box:
     x: 38.6
-    y: 15.5
+    y: 26.7
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 3
-    y: 16.2
+    y: 27.4
     width: 32.5
-    height: 7.2
+    height: 8.4
 - type: text
   field: circuit_3_position_3
   box:
     x: 3.6
-    y: 16.65
+    y: 27.85
     width: 4.6
-    height: 3.1
-  size_mm: 2.6
+    height: 3.3
+  size_mm: 2.8
   weight: bold
   overflow: shrink
+  fill: black
 - type: text
   field: circuit_3_rating
   box:
     x: 3.6
-    y: 20.0
+    y: 31.7
     width: 4.6
-    height: 2.15
-  size_mm: 1.65
+    height: 2.3
+  size_mm: 1.8
   weight: normal
   overflow: shrink
+  fill: black
 - type: text
   field: circuit_3_label_1
   box:
     x: 9
-    y: 18.02
+    y: 29.55
     width: 25.4
-    height: 2.85
-  size_mm: 2.35
+    height: 3.1
+  size_mm: 2.6
   weight: normal
   overflow: shrink
+  fill: black
 - type: rule
-  thickness_mm: 0.18
+  thickness_mm: 0.12
   dotted: true
   box:
     x: 9
-    y: 22.7
+    y: 35.1
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 37.5
-    y: 16.2
+    y: 27.4
     width: 32.5
-    height: 7.2
+    height: 8.4
 - type: text
   field: circuit_4_position_4
   box:
     x: 64.7
-    y: 16.65
+    y: 27.85
     width: 4.6
-    height: 3.1
-  size_mm: 2.6
+    height: 3.3
+  size_mm: 2.8
   weight: bold
   overflow: shrink
+  fill: black
 - type: text
   field: circuit_4_rating
   box:
     x: 64.7
-    y: 20.0
+    y: 31.7
     width: 4.6
-    height: 2.15
-  size_mm: 1.65
+    height: 2.3
+  size_mm: 1.8
   weight: normal
   overflow: shrink
+  fill: black
 - type: text
   field: circuit_4_label_1
   box:
     x: 38.6
-    y: 16.7
+    y: 28.05
     width: 25.4
-    height: 2.85
-  size_mm: 2.35
+    height: 3.1
+  size_mm: 2.6
   weight: normal
   overflow: shrink
+  fill: black
 - type: text
   field: circuit_4_label_2
   box:
     x: 38.6
-    y: 19.35
+    y: 31.05
     width: 25.4
-    height: 2.85
-  size_mm: 2.35
+    height: 3.1
+  size_mm: 2.6
   weight: normal
   overflow: shrink
+  fill: black
 - type: rule
-  thickness_mm: 0.18
+  thickness_mm: 0.12
   dotted: true
   box:
     x: 38.6
-    y: 22.7
+    y: 35.1
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 3
-    y: 23.4
+    y: 35.8
     width: 32.5
-    height: 14.4
+    height: 16.8
 - type: text
   field: circuit_5_7_position_5
   box:
     x: 3.6
-    y: 23.85
+    y: 36.25
     width: 4.6
-    height: 3.1
-  size_mm: 2.6
+    height: 3.3
+  size_mm: 2.8
   weight: bold
   overflow: shrink
+  fill: black
 - type: text
   field: circuit_5_7_position_7
   box:
     x: 3.6
-    y: 31.05
+    y: 44.65
     width: 4.6
-    height: 3.1
-  size_mm: 2.6
+    height: 3.3
+  size_mm: 2.8
   weight: bold
   overflow: shrink
+  fill: black
 - type: text
   field: circuit_5_7_label_1
   box:
     x: 9
-    y: 28.82
+    y: 42.15
     width: 25.4
-    height: 2.85
-  size_mm: 2.35
+    height: 3.1
+  size_mm: 2.6
   weight: normal
   overflow: shrink
+  fill: black
 - type: rule
-  thickness_mm: 0.18
+  thickness_mm: 0.12
   dotted: true
   box:
     x: 9
-    y: 37.1
+    y: 51.9
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 37.5
-    y: 23.4
+    y: 35.8
     width: 32.5
-    height: 7.2
+    height: 8.4
 - type: text
   field: circuit_6_position_6
   box:
     x: 64.7
-    y: 23.85
+    y: 36.25
     width: 4.6
-    height: 3.1
-  size_mm: 2.6
+    height: 3.3
+  size_mm: 2.8
   weight: bold
   overflow: shrink
+  fill: black
 - type: text
   field: circuit_6_rating
   box:
     x: 64.7
-    y: 27.2
+    y: 40.1
     width: 4.6
-    height: 2.15
-  size_mm: 1.65
+    height: 2.3
+  size_mm: 1.8
   weight: normal
   overflow: shrink
+  fill: black
 - type: text
   field: circuit_6_label_1
   box:
     x: 38.6
-    y: 23.9
+    y: 36.45
     width: 25.4
-    height: 2.85
-  size_mm: 2.35
+    height: 3.1
+  size_mm: 2.6
   weight: normal
   overflow: shrink
+  fill: black
 - type: text
   field: circuit_6_label_2
   box:
     x: 38.6
-    y: 26.55
+    y: 39.45
     width: 25.4
-    height: 2.85
-  size_mm: 2.35
+    height: 3.1
+  size_mm: 2.6
   weight: normal
   overflow: shrink
+  fill: black
 - type: rule
-  thickness_mm: 0.18
+  thickness_mm: 0.12
   dotted: true
   box:
     x: 38.6
-    y: 29.9
+    y: 43.5
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 37.5
-    y: 30.6
+    y: 44.2
     width: 32.5
-    height: 7.2
+    height: 8.4
 - type: rule
-  thickness_mm: 0.18
+  thickness_mm: 0.12
   dotted: true
   box:
     x: 38.6
-    y: 37.1
+    y: 51.9
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 3
-    y: 37.8
+    y: 52.6
     width: 32.5
-    height: 7.2
+    height: 8.4
 - type: rule
-  thickness_mm: 0.18
+  thickness_mm: 0.12
   dotted: true
   box:
     x: 9
-    y: 44.3
+    y: 60.3
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 37.5
-    y: 37.8
+    y: 52.6
     width: 32.5
-    height: 7.2
+    height: 8.4
 - type: rule
-  thickness_mm: 0.18
+  thickness_mm: 0.12
   dotted: true
   box:
     x: 38.6
-    y: 44.3
+    y: 60.3
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 3
-    y: 45.0
+    y: 61.0
     width: 32.5
-    height: 7.2
+    height: 8.4
 - type: rule
-  thickness_mm: 0.18
+  thickness_mm: 0.12
   dotted: true
   box:
     x: 9
-    y: 51.5
+    y: 68.7
     width: 25.4
     height: 0.18
 - type: rect
   box:
     x: 37.5
-    y: 45.0
+    y: 61.0
     width: 32.5
-    height: 7.2
+    height: 8.4
 - type: rule
-  thickness_mm: 0.18
+  thickness_mm: 0.12
   dotted: true
   box:
     x: 38.6
-    y: 51.5
+    y: 68.7
     width: 25.4
     height: 0.18
 - type: text
   field: equipment_brand
   box:
     x: 3
-    y: 54.2
+    y: 72.4
     width: 67
-    height: 2.7
-  size_mm: 2.2
+    height: 3.0
+  size_mm: 2.5
   weight: bold
   overflow: shrink
+  fill: black
 - type: text
   field: equipment_detail_1
   box:
     x: 3
-    y: 57.4
+    y: 76.2
     width: 67
-    height: 2.5
-  size_mm: 2
+    height: 2.6
+  size_mm: 2.1
   weight: normal
   overflow: shrink
+  fill: black
 - type: text
   field: equipment_detail_2
   box:
     x: 3
-    y: 60.2
+    y: 79.3
     width: 67
-    height: 2.5
-  size_mm: 2
+    height: 2.6
+  size_mm: 2.1
   weight: normal
   overflow: shrink
+  fill: black
