@@ -3,6 +3,8 @@ from __future__ import annotations
 from typing import Any
 
 from fernprint_templates.schema import (
+    BreakerGridElement,
+    ChecklistElement,
     GraphicElement,
     GroupElement,
     IconElement,
@@ -10,6 +12,7 @@ from fernprint_templates.schema import (
     QrElement,
     RectElement,
     RuleElement,
+    StickerEntriesElement,
     TemplateDefinition,
     TextElement,
 )
@@ -25,8 +28,32 @@ _FONT_FILES = {
 }
 
 
-def resolve_layout_height_mm(template: TemplateDefinition) -> float:
-    return template.media.default_height_mm
+def resolve_layout_height_mm(template: TemplateDefinition, data: dict[str, Any] | None = None) -> float:
+    data = data or {}
+    grown: float | None = None
+    for el in flatten_elements(template.layout, data):
+        if isinstance(el, StickerEntriesElement):
+            from fernprint_rendering.entries import entries_height_mm
+
+            height = el.box.y + entries_height_mm(
+                data.get(el.field, []), el.box.width, bool(data.get(el.writing_lines_field))
+            ) + 3
+            if height > template.media.max_height_mm:
+                raise ValueError("Selected content is too long; shorten the text or choose fewer labels")
+            grown = max(grown or 0, height)
+        elif isinstance(el, ChecklistElement):
+            from fernprint_rendering.sheets import checklist_lines
+
+            count = len(checklist_lines(data.get(el.field), el.min_rows))
+            grown = max(grown or 0, el.box.y + count * el.row_mm + 2.5)
+        elif isinstance(el, BreakerGridElement):
+            from fernprint_rendering.sheets import clamp_rows
+
+            count = clamp_rows(data.get(el.rows_field, 10))
+            grown = max(grown or 0, el.box.y + count * el.row_mm + 2.5)
+    if grown is None:
+        return template.media.default_height_mm
+    return min(template.media.max_height_mm, max(template.media.min_height_mm, grown))
 
 
 def flatten_elements(
@@ -100,6 +127,42 @@ def element_to_svg_fragments(
         x, y, w, h = box_attrs(el.box)
         return [icon_svg(el.name, x, y, w, h)]
 
+    if isinstance(el, ChecklistElement):
+        from fernprint_rendering.sheets import checklist_svg
+
+        return checklist_svg(
+            data.get(el.field),
+            x_mm=el.box.x,
+            y_mm=el.box.y,
+            width_mm=el.box.width,
+            row_mm=el.row_mm,
+            min_rows=el.min_rows,
+            size_mm=el.size_mm,
+            dpi=dpi,
+        )
+
+    if isinstance(el, StickerEntriesElement):
+        from fernprint_rendering.entries import entries_svg
+
+        return entries_svg(
+            data.get(el.field, []), el.box, bool(data.get(el.writing_lines_field)), dpi
+        )
+
+    if isinstance(el, BreakerGridElement):
+        from fernprint_rendering.sheets import breaker_svg, clamp_rows, text_lines
+
+        return breaker_svg(
+            rows=clamp_rows(data.get(el.rows_field, 10)),
+            left=text_lines(data.get(el.left_field)),
+            right=text_lines(data.get(el.right_field)),
+            numbering=str(data.get(el.numbering_field) or "paired"),
+            x_mm=el.box.x,
+            y_mm=el.box.y,
+            width_mm=el.box.width,
+            row_mm=el.row_mm,
+            dpi=dpi,
+        )
+
     if isinstance(el, GraphicElement):
         if el.name != "house-mark":
             return []
@@ -165,9 +228,11 @@ def build_svg(
     template: TemplateDefinition,
     data: dict[str, Any],
     profile: MediaProfile,
+    height_mm: float | None = None,
 ) -> str:
     width_dots = profile.printable_width_dots
-    height_mm = resolve_layout_height_mm(template)
+    if height_mm is None:
+        height_mm = resolve_layout_height_mm(template, data)
     height_dots = mm_to_dots(height_mm, profile.dpi)
     width_mm = profile.printable_width_mm
     height_mm_svg = height_mm

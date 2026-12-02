@@ -1,0 +1,47 @@
+id: notes.qr-card
+schema_version: 1
+template_version: "1.0.0"
+name: QR card
+description: A QR beside a title and two short lines.
+category: notes
+tags:
+  - notes
+media:
+  supported_widths_mm: [80]
+  default_height_mm: 32
+  min_height_mm: 28
+  max_height_mm: 44
+fields:
+  - { key: qr, type: qr, label: QR, required: true }
+  - { key: title, type: text, label: Title, required: true }
+  - { key: line1, type: text, label: Line 1, required: false }
+  - { key: line2, type: text, label: Line 2, required: false }
+styles: [technical]
+sample_data:
+  qr: https://architecture.1fern.com
+  title: HOMELAB DOCS
+  line1: SERVICES · GUIDES
+  line2: RUNBOOKS · NOTES
+layout:
+  - type: qr
+    field: qr
+    box: { x: 2.5, y: 3, width: 24, height: 24 }
+  - type: text
+    field: title
+    box: { x: 29, y: 4, width: 41, height: 12 }
+    font: sans
+    size_mm: 5.4
+    weight: bold
+    overflow: shrink
+  - type: text
+    field: line1
+    box: { x: 29, y: 17, width: 41, height: 4.5 }
+    font: sans
+    size_mm: 2.8
+    overflow: shrink
+  - type: text
+    field: line2
+    box: { x: 29, y: 22, width: 41, height: 4.5 }
+    font: sans
+    size_mm: 2.8
+    overflow: shrink

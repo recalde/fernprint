@@ -77,3 +77,47 @@ async def test_idempotent_print(client):
     assert r1.json()["id"] == r2.json()["id"]
     virtual = list((tmp_path / "virtual").glob("*.png"))
     assert len(virtual) == 1
+
+@pytest.mark.asyncio
+async def test_studio_deep_links_and_unknown_api(client):
+    ac, _ = client
+    from fernprint_api.main import _web_dist
+
+    if not _web_dist.is_dir():
+        pytest.skip("web build is required for static route checks")
+    for path in ("/studio/assets", "/studio/journal", "/edit/computers.badge", "/history"):
+        response = await ac.get(path)
+        assert response.status_code == 200
+        assert '<div id="root">' in response.text
+    response = await ac.get("/api/v1/unknown")
+    assert response.status_code == 404
+
+
+@pytest.mark.asyncio
+async def test_composed_sticker_preview_matches_virtual_print(client):
+    ac, _ = client
+    data = {
+        "title": "My journal",
+        "entries": [
+            {"title": "Small wins", "body": "Shipped a project", "icon": "star"},
+            {"title": "Next", "body": "Take a walk", "icon": "heart"},
+        ],
+        "writing_lines": True,
+    }
+    response = await ac.post("/api/v1/render/preview", json={
+        "template_id": "journal.labels", "data": data,
+    })
+    assert response.status_code == 200
+    preview = await ac.get(response.json()["preview_url"])
+    response = await ac.post("/api/v1/print-jobs", json={
+        "template_id": "journal.labels", "data": data, "printer_id": "virtual:default",
+    })
+    assert response.status_code == 200
+    assert response.json()["state"] == "CONFIRMED"
+    printed = await ac.get(response.json()["preview_url"])
+    assert printed.content == preview.content
+
+    response = await ac.post("/api/v1/render/preview", json={
+        "template_id": "journal.labels", "data": {"entries": []},
+    })
+    assert response.status_code == 422

@@ -1,0 +1,27 @@
+id: dogs.photo
+schema_version: 1
+template_version: "1.0.0"
+name: Photo
+description: Humphrey, Harry, Walter, and Chewy as light photo engravings.
+category: dogs
+tags:
+  - dogs
+media:
+  supported_widths_mm: [80]
+  default_height_mm: 82.973333
+  min_height_mm: 82.973333
+  max_height_mm: 82.973333
+fields:
+  - key: caption
+    type: enum
+    label: Words
+    default: None
+    options: ["None", "Dog name", "Encouragement", "Joke"]
+styles: [thermal]
+sample_data:
+  caption: None
+layout:
+  - type: plate
+    field: caption
+    pack: photo
+    box: { x: 0, y: 0, width: 73.152, height: 82.973333 }

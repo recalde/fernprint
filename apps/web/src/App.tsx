@@ -1,4 +1,4 @@
-import { Link, Route, Routes, useNavigate } from "react-router-dom";
+import { Link, Route, Routes } from "react-router-dom";
 import { useEffect, useState } from "react";
 import GalleryPage from "./pages/GalleryPage";
 import EditorPage from "./pages/EditorPage";
@@ -8,7 +8,6 @@ export default function App() {
   const [theme, setTheme] = useState<"light" | "dark">(
     () => (localStorage.getItem("fp-theme") as "light" | "dark") || "light"
   );
-  const navigate = useNavigate();
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -35,7 +34,8 @@ export default function App() {
       </header>
       <main>
         <Routes>
-          <Route path="/" element={<GalleryPage onEdit={(id) => navigate(`/edit/${id}`)} />} />
+          <Route path="/" element={<GalleryPage />} />
+          <Route path="/studio/:categoryId" element={<EditorPage />} />
           <Route path="/edit/:templateId" element={<EditorPage />} />
           <Route path="/history" element={<HistoryPage />} />
         </Routes>

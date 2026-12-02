@@ -111,6 +111,44 @@ class WritingLinesElement(BaseModel):
     line_count: int = 3
 
 
+class ChecklistElement(BaseModel):
+    type: Literal["checklist"] = "checklist"
+    field: str
+    box: BoxMM
+    row_mm: float = 6.2
+    min_rows: int = 1
+    size_mm: float = 3.5
+
+
+class StickerEntriesElement(BaseModel):
+    """A stack of editable labels sharing a continuous sticker."""
+
+    type: Literal["sticker_entries"] = "sticker_entries"
+    field: str = "entries"
+    writing_lines_field: str = ""
+    box: BoxMM
+
+
+class PlateElement(BaseModel):
+    """A finished 1-bit sticker plate. `name` is a fixed picture; `field` picks one."""
+
+    type: Literal["plate"] = "plate"
+    field: str = ""
+    name: str = ""
+    pack: str
+    box: BoxMM
+
+
+class BreakerGridElement(BaseModel):
+    type: Literal["breaker_grid"] = "breaker_grid"
+    rows_field: str = "rows"
+    left_field: str = "left"
+    right_field: str = "right"
+    numbering_field: str = "numbering"
+    box: BoxMM
+    row_mm: float = 6.4
+
+
 LayoutElement = (
     TextElement
     | RuleElement
@@ -121,6 +159,10 @@ LayoutElement = (
     | GroupElement
     | RepeatingElement
     | WritingLinesElement
+    | ChecklistElement
+    | StickerEntriesElement
+    | BreakerGridElement
+    | PlateElement
 )
 
 

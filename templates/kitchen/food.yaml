@@ -1,0 +1,54 @@
+id: kitchen.food
+schema_version: 1
+template_version: "1.0.0"
+name: Food card
+description: A jar or container card with two pen lines. Change the title for leftovers, coffee, or the freezer.
+category: kitchen
+tags:
+  - kitchen
+media:
+  supported_widths_mm: [80]
+  default_height_mm: 36
+  min_height_mm: 30
+  max_height_mm: 48
+fields:
+  - { key: title, type: text, label: Title, required: true }
+  - { key: prompt_a, type: text, label: First prompt, required: false, default: "Prepared:" }
+  - { key: prompt_b, type: text, label: Second prompt, required: false, default: "Use by:" }
+styles: [minimal]
+sample_data:
+  title: LEFTOVERS
+  prompt_a: "Prepared:"
+  prompt_b: "Use by:"
+layout:
+  - type: round_rect
+    radius_mm: 2
+    box: { x: 2, y: 2, width: 69.1, height: 32 }
+  - type: text
+    field: title
+    box: { x: 5, y: 4, width: 63, height: 7 }
+    font: sans
+    size_mm: 5.2
+    weight: bold
+    overflow: shrink
+  - type: rule
+    thickness_mm: 0.4
+    box: { x: 5, y: 12.2, width: 63, height: 0.4 }
+  - type: text
+    field: prompt_a
+    box: { x: 5, y: 16, width: 28, height: 5 }
+    font: sans
+    size_mm: 3.2
+    overflow: shrink
+  - type: rule
+    thickness_mm: 0.3
+    box: { x: 32, y: 19.6, width: 36, height: 0.3 }
+  - type: text
+    field: prompt_b
+    box: { x: 5, y: 23.5, width: 28, height: 5 }
+    font: sans
+    size_mm: 3.2
+    overflow: shrink
+  - type: rule
+    thickness_mm: 0.3
+    box: { x: 32, y: 27.1, width: 36, height: 0.3 }

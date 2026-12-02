@@ -1,0 +1,37 @@
+id: kitchen.grocery
+schema_version: 1
+template_version: "1.0.0"
+name: Grocery list
+description: Checkbox lines for a shopping list. Leave a row blank for a pen line.
+category: kitchen
+tags:
+  - kitchen
+media:
+  supported_widths_mm: [80]
+  default_height_mm: 62
+  min_height_mm: 36
+  max_height_mm: 160
+fields:
+  - { key: title, type: text, label: Title, required: true, default: GROCERY LIST }
+  - { key: items, type: multiline, label: Items, required: false }
+styles: [minimal]
+sample_data:
+  title: GROCERY LIST
+  items: "\n\n\n\n\n"
+layout:
+  - type: text
+    field: title
+    box: { x: 4, y: 2.5, width: 65, height: 7 }
+    font: sans
+    size_mm: 5.2
+    weight: bold
+    overflow: shrink
+  - type: rule
+    thickness_mm: 0.4
+    box: { x: 4, y: 10.5, width: 65, height: 0.4 }
+  - type: checklist
+    field: items
+    row_mm: 7
+    min_rows: 6
+    size_mm: 3.4
+    box: { x: 4, y: 14, width: 65, height: 7 }

@@ -1,0 +1,41 @@
+id: lab.port
+schema_version: 1
+template_version: "1.0.0"
+name: Port
+description: Plug icon with a port name and where it lands.
+category: lab
+tags:
+  - homelab
+media:
+  supported_widths_mm: [80]
+  default_height_mm: 24
+  min_height_mm: 20
+  max_height_mm: 36
+fields:
+  - { key: title, type: text, label: Name, required: true }
+  - { key: detail, type: text, label: Detail, required: false }
+styles: [technical]
+sample_data:
+  title: PORT
+  detail: Switch and port
+layout:
+  - type: icon
+    name: ethernet
+    box: { x: 3, y: 4, width: 13, height: 14 }
+  - type: rule
+    orientation: vertical
+    thickness_mm: 0.45
+    box: { x: 18, y: 4, width: 0.5, height: 15 }
+  - type: text
+    field: title
+    box: { x: 21, y: 3.5, width: 48, height: 8 }
+    font: sans
+    size_mm: 6.5
+    weight: bold
+    overflow: shrink
+  - type: text
+    field: detail
+    box: { x: 21, y: 12.5, width: 48, height: 5 }
+    font: sans
+    size_mm: 3.4
+    overflow: shrink

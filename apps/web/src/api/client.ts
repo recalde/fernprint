@@ -49,7 +49,7 @@ export async function previewRender(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ template_id: templateId, data }),
   });
-  if (!res.ok) throw new Error("preview failed");
+  if (!res.ok) throw new Error(await errorMessage(res, "Preview failed"));
   return res.json();
 }
 
@@ -89,7 +89,7 @@ export async function createPrintJob(
       printer_id: printerId,
     }),
   });
-  if (!res.ok) throw new Error("print job failed");
+  if (!res.ok) throw new Error(await errorMessage(res, "Print job failed"));
   return res.json();
 }
 
@@ -97,4 +97,13 @@ export async function fetchPrintJobs(): Promise<PrintJobSummary[]> {
   const res = await fetch(`${base}/api/v1/print-jobs`);
   if (!res.ok) throw new Error("jobs failed");
   return res.json();
+}
+
+async function errorMessage(response: Response, fallback: string): Promise<string> {
+  try {
+    const body = await response.json();
+    return typeof body.detail === "string" ? body.detail : fallback;
+  } catch {
+    return fallback;
+  }
 }

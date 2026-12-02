@@ -7,10 +7,11 @@ from pathlib import Path
 import cairosvg
 from PIL import Image
 
-from fernprint_templates.schema import TemplateDefinition
+from fernprint_templates.schema import PlateElement, TemplateDefinition
 from fernprint_rendering.cut_guide import append_cut_guide
+from fernprint_rendering.dogs import plate_path
 from fernprint_rendering.fields import validate_field_values
-from fernprint_rendering.layout import build_svg
+from fernprint_rendering.layout import build_svg, resolve_layout_height_mm
 from fernprint_rendering.media import MediaProfile, default_media_profile, mm_to_dots
 from fernprint_rendering.mono import sha256
 
@@ -44,14 +45,16 @@ def render_label(
     del style  # style tokens reserved for M1+ theming
     profile = profile or default_media_profile()
     values = validate_field_values(template, data)
-    svg = build_svg(template, values, profile)
-    height_dots = mm_to_dots(template.media.default_height_mm, profile.dpi)
+    height_mm = resolve_layout_height_mm(template, values)
+    svg = build_svg(template, values, profile, height_mm)
+    height_dots = mm_to_dots(height_mm, profile.dpi)
     png = cairosvg.svg2png(
         bytestring=svg.encode("utf-8"),
         output_width=profile.printable_width_dots,
         output_height=height_dots,
     )
-    mono = append_cut_guide(_png_to_mono(png), dpi=profile.dpi)
+    mono = _paste_plates(_png_to_mono(png), template, values, profile)
+    mono = append_cut_guide(mono, dpi=profile.dpi)
     height_dots = Image.open(BytesIO(mono)).height
     checksum = sha256(mono)
     return RenderResult(
@@ -62,6 +65,29 @@ def render_label(
         height_dots=height_dots,
         checksum=checksum,
     )
+
+
+def _paste_plates(png_bytes: bytes, template: TemplateDefinition, values: dict, profile: MediaProfile) -> bytes:
+    plates = [el for el in template.layout if isinstance(el, PlateElement)]
+    if not plates:
+        return png_bytes
+    img = Image.open(BytesIO(png_bytes)).convert("1")
+    for el in plates:
+        label = el.name or str(values.get(el.field) or "")
+        path = plate_path(el.pack, label)
+        if not path.is_file():
+            continue
+        plate = Image.open(path).convert("1")
+        x = mm_to_dots(el.box.x, profile.dpi)
+        y = mm_to_dots(el.box.y, profile.dpi)
+        w = mm_to_dots(el.box.width, profile.dpi)
+        h = mm_to_dots(el.box.height, profile.dpi)
+        if plate.size != (w, h):
+            plate = plate.resize((max(1, w), max(1, h)), Image.Resampling.NEAREST)
+        img.paste(plate, (x, y))
+    out = BytesIO()
+    img.save(out, format="PNG")
+    return out.getvalue()
 
 
 def write_artifacts(result: RenderResult, out_dir: Path, stem: str) -> dict[str, Path]:

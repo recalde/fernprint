@@ -1,0 +1,63 @@
+id: lists.ideas
+schema_version: 1
+template_version: 1.0.0
+name: Ideas
+description: An editable list with checkboxes and blank writing rows.
+category: list
+tags:
+- notes
+media:
+  supported_widths_mm:
+  - 80
+  default_height_mm: 48
+  min_height_mm: 28
+  max_height_mm: 160
+fields:
+- key: title
+  type: text
+  label: Title
+  required: true
+- key: items
+  type: multiline
+  label: Items
+  required: false
+styles:
+- minimal
+sample_data:
+  title: IDEAS
+  items: '
+
+
+
+
+
+    '
+layout:
+- type: icon
+  name: crate
+  box:
+    x: 3
+    y: 2.2
+    width: 10
+    height: 10
+- type: text
+  field: title
+  box:
+    x: 15
+    y: 3.2
+    width: 54
+    height: 8
+  font: sans
+  size_mm: 5.6
+  weight: bold
+  overflow: shrink
+- type: checklist
+  field: items
+  row_mm: 6.4
+  min_rows: 3
+  size_mm: 3.5
+  box:
+    x: 4
+    y: 14
+    width: 65
+    height: 6
